@@ -99,17 +99,17 @@ Compila la tabella per ogni tipologia di utente/ruolo (aggiungi o rimuovi righe 
 
 | Ruolo / Tipo utente | Chi è | Cosa può fare in sintesi | Deve fare login? |
 |---|---|---|---|
-| `Scrum Muster / Moderatore` | `Utente che modera una sessione` | `Può moderare una sessione creata da lui` | `No` |
-| ` Utente standard` | `Utente giocatore del poker` | `Può accedere a una sessione tramite link e votare` | `No` |
-| `Amministratore` | `Staff interno` | `Vede le statistiche e può pulire dalle vecchie sessioni o leggere i messaggi.` | `Sì` |
+| `Moderatore (Scrum Master)` | Creatore della sessione di Planning Poker | Configura e avvia la sessione (Semplificata o Completa), condivide il link, vota, gira le carte, resetta il turno, banna partecipanti; in modalità Completa crea/gestisce i turni, naviga avanti/indietro, accetta il voto finale ed esporta i risultati (CSV/JSON) | No (identificato da token sessione GUID + token utente in `localStorage`) |
+| `Partecipante` *(EN: Participant, ES: Participante, FR: Participant)* | Giocatore che accede tramite link condiviso | Sceglie il proprio nome, visualizza la stanza e la lista partecipanti, vota con le carte del mazzo attivo, consulta risultati/statistiche, guida, changelog e pagina contatti | No (token utente generato automaticamente in `localStorage`) |
+| `Amministratore` | Staff interno (utente admin unico cablato, password autogenerata alla prima installazione in configurazione) | Accede alla Dashboard Admin per consultare statistiche e dati su sessioni/ingressi/utilizzo, pulire vecchie sessioni scadute, leggere/gestire i messaggi ricevuti dalla pagina contatti e consultare l'audit log | Sì |
 
 ### 3.2 Come accedono gli utenti?
-- [x] Nessun login richiesto (app pubblica o strumento locale monoutente)
+- [x] Nessun login richiesto per **Moderatore** e **Partecipante** (accesso diretto via link con GUID di sessione + token utente automatico salvato in `localStorage` per 30 giorni; ogni API invia entrambi i token)
 - [ ] Registrazione autonoma aperta a tutti
-- [x] Accesso solo su invito o creazione da parte di un amministratore
+- [x] Accesso riservato con login per il solo **Amministratore** (utente cablato con password sicura autogenerata alla prima installazione nel file di configurazione)
 - [ ] Login aziendale / SSO (es. Google Workspace, Microsoft Entra ID, Okta)
 - [ ] Social login (es. Google, Apple, GitHub)
-- [ ] Altro / proponi tu: [...]
+- [ ] Altro / proponi tu: nessun altro metodo previsto
 
 ### 3.3 L'applicazione è multi-organizzazione / multi-tenant?
 *(Es. più aziende/clienti usano la stessa app, ma ognuno deve vedere solo i propri dati)*
@@ -128,28 +128,48 @@ Elenca tutto ciò che l'applicazione deve fare, indicando la priorità:
 
 | # | Area / Modulo | Descrizione della funzionalità | Chi la usa | Priorità |
 |---|---|---|---|---|
-| 1 | `[es. Autenticazione]` | `[es. Registrazione, login, recupero password]` | `[Tutti]` | `[MVP]` |
-| 2 | `[es. ...]` | `[...]` | `[...]` | `[MVP / Importante / Futuro]` |
-| 3 | `[es. ...]` | `[...]` | `[...]` | `[MVP / Importante / Futuro]` |
+| 1 | Home, SEO & Creazione Sessione | Landing page SEO-friendly (*SprintDeck — Planning Poker*) con pulsante "Crea nuova sessione" e spiegazione introduttiva; wizard di configurazione con scelta modalità (**Semplificata** vs **Completa**), titolo, descrizione, sistema di voto (5 mazzi: Fibonacci modificato default, Fibonacci classico, Potenze di 2, Sequenziale/Lineare, T-Shirt), toggle `0`, valore massimo modificabile, toggle `?` e carta pausa `☕`; salvataggio ultime impostazioni in `localStorage` (120 gg) e pulsante reset default | Moderatore, Tutti | MVP |
+| 2 | Stanza Live & Votazione | Accesso via link condivisibile (con pulsante copia link) tramite GUID sessione + token utente (`localStorage` 30 gg); scelta nome; elenco partecipanti connessi a destra con stato online/offline (timeout 15s) e indicatore di voto; carte coperte al centro con grafica `.webp` professionale e valore sovrapposto via CSS; sincronizzazione tramite polling HTTP completo ogni 3s (configurabile) | Moderatore, Partecipante | MVP |
+| 3 | Svelamento, Statistiche & Controlli Moderatore | Svelamento automatico quando tutti i partecipanti *online* hanno votato oppure manuale dal Moderatore ("Gira carte"); blocco voti a carte scoperte; calcolo automatico di media aritmetica, valore più vicino nella scala (per mazzi numerici), moda/distribuzione e consigli discreti non vincolanti in caso di dispersione; controlli Moderatore sempre disponibili: Gira carte, Resetta turno, Banna partecipante | Moderatore, Partecipante | MVP |
+| 4 | Modalità Completa (Multi-turno) & Export | Pre-creazione dei turni con titolo/descrizione alla creazione e aggiunta di nuovi turni durante la sessione; navigazione avanti/indietro tra i turni (con possibilità di riaprire e rivotare un turno già chiuso); accettazione del voto finale del turno scegliendo qualsiasi carta del mazzo (pre-selezionata sul valore consigliato ma modificabile) con salvataggio di voti e risultato; export dell'intera sessione in **CSV** e **JSON** | Moderatore, Partecipante (export Moderatore) | MVP |
+| 5 | Guida Planning Poker Integrata | Guida completa al Planning Poker sempre accessibile da qualsiasi schermata (modale o pannello apribile) con spiegazione dei passaggi e focus sull'importanza di discutere voti discordanti e rivotare invece di limitarsi alla media | Tutti | MVP |
+| 6 | Esperienza UI, Multilingua & Changelog | Interfaccia professionale desktop + mobile responsive con tema Light/Dark selezionabile; supporto multilingua (IT, EN, ES, FR); pagina/modale Changelog integrata alimentata da `changelog.json` e indicazione della versione corrente | Tutti | MVP |
+| 7 | Pagina Contatti | Form contatti pubblico con validazione/sanitizzazione rigorosa, salvataggio del messaggio nel database (visibile in Dashboard Admin) e invio automatico via email SMTP a un indirizzo configurato | Tutti | MVP |
+| 8 | Dashboard Amministrazione | Accesso protetto con login dedicato (link nel footer); statistiche su sessioni, ingressi, utilizzo e trend; elenco e pulizia manuale/automatica delle sessioni scadute (default 60 gg dall'ultimo accesso, configurabile); consultazione/gestione messaggi della pagina contatti; visualizzazione Audit Log | Amministratore | MVP |
+| 9 | Notifiche Push & Real-time Avanzato | Notifiche push web e passaggio/opzione WebSocket/SSE per aggiornamenti istantanei | Tutti | Futuro |
 
 ### 4.1 Flussi utente chiave (User Journeys) `[CONSIGLIATO]`
 Racconta 2–4 scenari d'uso concreti passo dopo passo (dal punto di vista di chi usa l'app). Questo aiuta enormemente l'AI a capire come funzionano insieme le schermate e i dati.
 
-- **Flusso 1 — `[Nome flusso, es. Prenotazione visita]`:**
-  1. [...]
-  2. [...]
-  3. [...]
-- **Flusso 2 — `[Nome flusso]`:**
-  1. [...]
-  2. [...]
-  3. [...]
+- **Flusso 1 — Creazione e avvio sessione (Moderatore):**
+  1. L'utente apre la home di `SprintDeck — Planning Poker`, legge eventualmente l'introduzione e clicca su **"Crea nuova sessione"**.
+  2. Il sistema genera il GUID della sessione e il token utente (salvato in `localStorage` per 30 gg) associato al ruolo `Moderatore`.
+  3. Il Moderatore sceglie modalità (**Semplificata** o **Completa**), inserisce titolo e descrizione, configura il mazzo (riproposto dalle preferenze salvate 120 gg in `localStorage`, con opzione *Reset default*) e — in modalità Completa — aggiunge opzionalmente i turni iniziali con le rispettive descrizioni.
+  4. Avvia la sessione, copia il link tramite il pulsante dedicato e lo invia al team.
+- **Flusso 2 — Partecipazione, votazione e svelamento (Partecipante + Moderatore):**
+  1. Un Partecipante apre il link condiviso, riceve automaticamente un token utente (`localStorage` 30 gg) e inserisce il proprio nome.
+  2. Nella stanza vede il turno attivo, la propria mano di carte `.webp` (con valore in CSS), il tavolo centrale e la lista partecipanti a destra (online/offline e spunta di chi ha votato), aggiornata via polling ogni 3s.
+  3. Tutti (Moderatore incluso) scelgono una carta; al centro appaiono le carte coperte.
+  4. Quando tutti i partecipanti *online* hanno votato — oppure quando il Moderatore clicca **"Gira carte"** — il voto si blocca, le carte vengono svelate e il sistema mostra media aritmetica, valore più vicino nella scala, moda e un consiglio discreto se i voti sono discordanti.
+  5. Il Moderatore può resettare il turno per rivotare oppure, in modalità Completa, accettare un voto finale (pre-selezionato o scelto liberamente dal mazzo), passare al turno successivo/precedente, aggiungere nuovi turni ed esportare i risultati in CSV/JSON.
+- **Flusso 3 — Contatto e gestione amministrativa (Utente + Amministratore):**
+  1. Un visitatore apre la pagina Contatti dal footer, compila e invia il messaggio; il backend valida/sanitizza i dati, salva il messaggio in MariaDB e lo invia via SMTP all'indirizzo configurato.
+  2. L'Amministratore accede alla Dashboard dal link in footer inserendo le credenziali configurate, consulta le statistiche di utilizzo/sessioni/ingressi, legge o elimina i messaggi ricevuti, verifica l'audit log e avvia la pulizia delle sessioni scadute.
 
 ### 4.2 Regole di business e casi particolari `[CONSIGLIATO]`
 Ci sono calcoli specifici, stati/approvazioni, limiti o regole che l'app DEVE rispettare?
 
-> *Esempi:* "Un appuntamento non può essere annullato a meno di 24 ore dall'orario", "Gli importi includono IVA al 22%", "Ogni documento passa dagli stati Bozza → In Revisione → Approvato".
-
-- [...]
+- **Token e persistenza client:** ogni chiamata API di stanza trasmette sia il `session_token` (GUID) sia lo `user_token`. Il `user_token` dura **30 giorni** in `localStorage`; le preferenze di creazione sessione durano **120 giorni** in `localStorage` (con pulsante *Reset default*).
+- **Polling e stato online/offline:** il FE esegue polling dello stato completo ogni **3 secondi** (default configurabile in `config/`). Ogni richiesta aggiorna `last_seen_at` del partecipante; dopo **15 secondi** senza richieste l'utente passa a stato `offline`. Gli utenti `offline` restano visibili in lista ma **non bloccano** lo svelamento automatico delle carte.
+- **Ban partecipante:** il Moderatore può bannare un partecipante in qualsiasi momento; il suo `user_token` viene marcato come bannato per quella sessione (non può rientrare né inviare voti) e l'eventuale voto sul turno aperto viene rimosso.
+- **Mazzi di voto e statistiche:**
+  - 5 mazzi predefiniti: **Fibonacci modificato (default)** (`0, 0.5, 1, 2, 3, 5, 8, 13, 20, 40, 100`), **Fibonacci classico** (`0, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89`), **Potenze di 2** (`0, 1, 2, 4, 8, 16, 32, 64`), **Sequenziale/Lineare** (`0..10`), **T-Shirt** (`XS, S, M, L, XL, XXL`).
+  - Configurabili: attivazione `0`, valore massimo della scala (con default modificabile), attivazione `?` e carta pausa `☕`.
+  - I voti `?` e `☕` sono esclusi dal calcolo di media e valore più vicino, ma conteggiati e mostrati nel riepilogo; per le **T-Shirt** si calcolano solo moda/distribuzione e consigli (nessuna media numerica).
+  - I consigli mostrati allo svelamento sono sempre **discreti e non vincolanti** (es. in caso di dispersione ≥ 2 step sulla scala, invitano a discutere gli estremi e rivotare invece di accettare passivamente la media).
+- **Modalità Completa (multi-turno):** i turni possono essere creati in avvio o aggiunti in corsa; il Moderatore può navigare liberamente avanti/indietro, anche riaprendo un turno già accettato per rivotarlo; all'accettazione può confermare qualsiasi carta del mazzo come risultato finale salvato insieme ai voti del turno.
+- **Scadenza sessioni:** una sessione scade dopo **60 giorni** (default configurabile) dall'ultimo accesso (`last_activity_at`).
+- **Sicurezza input universale:** ogni campo inviato al BE (titoli, descrizioni, nomi utente, voti, form contatti, header/token) deve essere rigorosamente validato, normalizzato e sanitizzato lato server contro SQL injection, XSS (anche verso altri client FE), CSRF e payload malformati.
 
 ---
 
@@ -180,16 +200,22 @@ Elenca gli "oggetti" principali del tuo dominio e le informazioni più important
 
 > *Esempio:* "Pazienti (nome, codice fiscale, email, telefono), Medici (nome, specializzazione, disponibilità oraria), Prenotazioni (paziente, medico, data/ora, stato, note)."
 
-- [...]
+- **Sessioni (`sessions`):** id intero, `session_token` (GUID univoco), modalità (`simplified` | `complete`), titolo, descrizione, configurazione mazzo (tipo scala, `allow_zero`, `max_value`, `allow_question`, `allow_coffee`), `active_round_id`, stato, `last_activity_at`, `created_at`, `updated_at`.
+- **Turni / Storie (`rounds`):** id intero, `session_id`, ordine (`position`), titolo/descrizione del turno, stato (`voting` | `revealed` | `accepted`), voto finale accettato (`accepted_vote`), statistiche salvate al momento dell'accettazione, `created_at`, `updated_at`. *(La modalità Semplificata usa un singolo turno riciclabile/resettato; la Completa gestisce N turni ordinati.)*
+- **Partecipanti (`participants`):** id intero, `session_id`, `user_token`, nome scelto, ruolo (`moderator` | `participant`), `is_banned`, `last_seen_at` (per stato online/offline a 15s), `created_at`, `updated_at`.
+- **Voti (`votes`):** id intero, `round_id`, `participant_id`, valore carta votato, `created_at`, `updated_at` (univoco per coppia `round_id` + `participant_id`).
+- **Messaggi di contatto (`contact_messages`):** id intero, nome mittente, email mittente, oggetto, messaggio, stato (`unread` | `read` | `archived`), esito invio SMTP, `created_at`, `updated_at`.
+- **Audit Log & Metriche utilizzo (`audit_logs` / `usage_events`):** id intero, tipo evento (creazione sessione, ingresso partecipante, svelamento, accettazione turno, ban, login admin, pulizia sessioni, invio contatto), metadati sintetici non sensibili, `created_at`.
+- **Amministratore:** utente unico cablato autenticato tramite password sicura autogenerata alla prima installazione (salvata come hash/configurazione dedicata in `config/`).
 
 ### 6.2 File, immagini, documenti o media
 L'app deve gestire upload, download, anteprime o generazione di file?
-- [x] No, solo dati testuali/numerici
+- [x] No, nessun upload da parte degli utenti (le illustrazioni delle carte in formato `.webp` sono asset statici forniti dall'applicazione, con il valore della carta renderizzato via CSS)
 - [ ] Immagini / foto (es. avatar, gallerie)
 - [ ] Documenti (es. PDF, DOCX, CSV, Excel)
 - [ ] Audio / Video
-- [ ] Generazione automatica di report / PDF / export CSV-Excel
-- **Dettagli (dimensione massima stimata, chi può vederli):** [...]
+- [x] Generazione automatica di export **CSV / JSON** dei risultati della sessione (modalità Completa)
+- **Dettagli (dimensione massima stimata, chi può vederli):** nessun file caricato dagli utenti sul server; l'export CSV/JSON è generato al volo e scaricabile dal Moderatore (e opzionalmente dai Partecipanti della sessione).
 
 ### 6.3 Importazione o migrazione di dati esistenti `[FACOLTATIVO]`
 Esistono già fogli Excel, vecchi database o sistemi da cui importare dati iniziali?
