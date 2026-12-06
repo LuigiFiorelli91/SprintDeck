@@ -211,5 +211,37 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
       array (
       ),
     ),
+    'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\ContactAndAdminApiTest.php' => 
+    array (
+      0 => '5be411b32c1d2f6d6c963aa07ed7c0daca696546',
+      1 => 
+      array (
+        0 => 'sprintdeck\\tests\\unit\\contactandadminapitest',
+      ),
+      2 => 
+      array (
+        0 => 'sprintdeck\\tests\\unit\\createconfig',
+        1 => 'sprintdeck\\tests\\unit\\testcontactsubmissionsmtpfallbackhoneypotandadminmanagement',
+        2 => 'sprintdeck\\tests\\unit\\now',
+        3 => 'sprintdeck\\tests\\unit\\hit',
+        4 => 'sprintdeck\\tests\\unit\\create',
+        5 => 'sprintdeck\\tests\\unit\\updateemaildelivery',
+        6 => 'sprintdeck\\tests\\unit\\paginate',
+        7 => 'sprintdeck\\tests\\unit\\updatestatus',
+        8 => 'sprintdeck\\tests\\unit\\delete',
+        9 => 'sprintdeck\\tests\\unit\\getdashboardstats',
+        10 => 'sprintdeck\\tests\\unit\\paginatesessions',
+        11 => 'sprintdeck\\tests\\unit\\countexpiredsessions',
+        12 => 'sprintdeck\\tests\\unit\\cleanupexpiredsessions',
+        13 => 'sprintdeck\\tests\\unit\\create',
+        14 => 'sprintdeck\\tests\\unit\\findvalidbytokenhash',
+        15 => 'sprintdeck\\tests\\unit\\deletebytokenhash',
+        16 => 'sprintdeck\\tests\\unit\\purgeexpired',
+        17 => 'sprintdeck\\tests\\unit\\sendcontactnotification',
+      ),
+      3 => 
+      array (
+      ),
+    ),
   ),
 ));

@@ -21,12 +21,21 @@ use SprintDeck\Common\Security\RateLimiterInterface;
 use SprintDeck\Common\SystemClock;
 use SprintDeck\Config\AppConfig;
 use SprintDeck\Config\VersionProvider;
+use SprintDeck\Integrations\Mail\MailerInterface;
+use SprintDeck\Integrations\Mail\PhpMailerAdapter;
 use SprintDeck\Modules\Admin\AdminAuthController;
 use SprintDeck\Modules\Admin\AdminAuthMiddleware;
 use SprintDeck\Modules\Admin\AdminAuthService;
+use SprintDeck\Modules\Admin\AdminDashboardController;
+use SprintDeck\Modules\Admin\AdminRepositoryInterface;
 use SprintDeck\Modules\Admin\AdminSessionRepositoryInterface;
+use SprintDeck\Modules\Admin\DatabaseAdminRepository;
 use SprintDeck\Modules\Admin\DatabaseAdminSessionRepository;
 use SprintDeck\Modules\Audit\AuditRepository;
+use SprintDeck\Modules\Contact\ContactController;
+use SprintDeck\Modules\Contact\ContactRepositoryInterface;
+use SprintDeck\Modules\Contact\ContactService;
+use SprintDeck\Modules\Contact\DatabaseContactRepository;
 use SprintDeck\Modules\Round\RoundController;
 use SprintDeck\Modules\Round\RoundService;
 use SprintDeck\Modules\Session\DatabasePlanningPokerRepository;
@@ -52,6 +61,9 @@ final class AppFactory
         ?AdminSessionRepositoryInterface $adminSessions = null,
         ?AuditRepository $auditRepository = null,
         ?PlanningPokerRepositoryInterface $pokerRepo = null,
+        ?ContactRepositoryInterface $contactRepo = null,
+        ?AdminRepositoryInterface $adminRepo = null,
+        ?MailerInterface $mailer = null,
     ): App {
         $app = SlimAppFactory::create();
 
@@ -63,9 +75,14 @@ final class AppFactory
         $db = $database ?? new Database($config);
         $clk = $clock ?? new SystemClock();
         $limiter = $rateLimiter ?? new DatabaseRateLimiter($db, $clk);
-        $adminRepo = $adminSessions ?? new DatabaseAdminSessionRepository($db);
+        $adminSessionRepo = $adminSessions ?? new DatabaseAdminSessionRepository($db);
         $ppRepo = $pokerRepo ?? new DatabasePlanningPokerRepository($db);
-        $audit = $auditRepository ?? (($adminSessions === null && $pokerRepo === null) ? new AuditRepository($db) : null);
+        $contacts = $contactRepo ?? new DatabaseContactRepository($db);
+        $adminDataRepo = $adminRepo ?? new DatabaseAdminRepository($db);
+        $mailAdapter = $mailer ?? new PhpMailerAdapter($config);
+
+        $usesInMemoryDoubles = $adminSessions !== null || $pokerRepo !== null || $contactRepo !== null || $adminRepo !== null;
+        $audit = $auditRepository ?? ($usesInMemoryDoubles ? null : new AuditRepository($db));
 
         $healthController = new HealthController($versionProvider, $db);
         $publicConfigController = new PublicConfigController($config, $versionProvider);
@@ -78,15 +95,20 @@ final class AppFactory
         $roundService = new RoundService($ppRepo, $sessionService, $config, $clk, $audit);
         $roundController = new RoundController($roundService);
 
-        $adminAuthService = new AdminAuthService($config, $adminRepo, $limiter, $clk, $audit);
+        $contactService = new ContactService($contacts, $mailAdapter, $limiter, $logger, $audit);
+        $contactController = new ContactController($contactService);
+
+        $adminAuthService = new AdminAuthService($config, $adminSessionRepo, $limiter, $clk, $audit);
         $adminAuthController = new AdminAuthController($adminAuthService, $config);
+        $adminDashboardController = new AdminDashboardController($adminDataRepo, $contacts, $config, $clk, $audit);
         $adminAuthMiddleware = new AdminAuthMiddleware($adminAuthService);
 
-        // System routes
+        // System & Public routes
         $app->get('/api/v1/health/live', [$healthController, 'live']);
         $app->get('/api/v1/health/ready', [$healthController, 'ready']);
         $app->get('/api/v1/config/public', [$publicConfigController, 'show']);
         $app->get('/api/v1/changelog', [$changelogController, 'index']);
+        $app->post('/api/v1/contact', [$contactController, 'submit']);
 
         // Planning Poker Session & Round routes
         $app->post('/api/v1/sessions', [$sessionController, 'create']);
@@ -102,11 +124,18 @@ final class AppFactory
         $app->post('/api/v1/sessions/{sessionToken}/rounds/{roundId}/activate', [$roundController, 'activate']);
         $app->post('/api/v1/sessions/{sessionToken}/rounds/{roundId}/accept', [$roundController, 'accept']);
 
-        // Admin Auth routes
+        // Admin Auth & Dashboard routes
         $app->post('/api/v1/admin/login', [$adminAuthController, 'login']);
-        $app->group('/api/v1/admin', static function (RouteCollectorProxy $group) use ($adminAuthController): void {
+        $app->group('/api/v1/admin', static function (RouteCollectorProxy $group) use ($adminAuthController, $adminDashboardController): void {
             $group->get('/me', [$adminAuthController, 'me']);
             $group->post('/logout', [$adminAuthController, 'logout']);
+            $group->get('/dashboard', [$adminDashboardController, 'dashboard']);
+            $group->get('/sessions', [$adminDashboardController, 'sessions']);
+            $group->post('/sessions/cleanup', [$adminDashboardController, 'cleanupSessions']);
+            $group->get('/contacts', [$adminDashboardController, 'contacts']);
+            $group->patch('/contacts/{id}', [$adminDashboardController, 'updateContactStatus']);
+            $group->delete('/contacts/{id}', [$adminDashboardController, 'deleteContact']);
+            $group->get('/audit-logs', [$adminDashboardController, 'auditLogs']);
         })->add($adminAuthMiddleware);
 
         $app->addRoutingMiddleware();

@@ -230,17 +230,20 @@
       "title": "Pagina Contatti con validazione/sanitizzazione rigorosa, salvataggio DB e invio SMTP",
       "priority": "MVP",
       "milestone": "M3",
-      "status": "pending",
+      "status": "verified",
       "businessRules": ["BR-011"],
       "acceptanceCriteria": [
         "Dato un form Contatti valido Quando viene inviato Allora il BE sanitizza i campi, salva in contact_messages, tenta invio email SMTP e risponde 201 Created.",
         "Dato un errore SMTP temporaneo Quando il form viene inviato Allora il messaggio resta salvato su DB con email_sent = 0 senza perdita dati."
       ],
       "verificationEvidence": {
-        "tests": [],
-        "runtimeCheck": "",
-        "lastVerifiedCommit": "",
-        "lastVerifiedAt": "",
+        "tests": [
+          "backend/tests/Unit/ContactAndAdminApiTest.php",
+          "backend/tests/Unit/InputSanitizerTest.php"
+        ],
+        "runtimeCheck": "PHPUnit 30/30 OK — honeypot, XSS sanitization, SMTP failure fallback (emailSent=false preserved in DB) verified",
+        "lastVerifiedCommit": "working-tree-m3",
+        "lastVerifiedAt": "2026-12-06",
         "reviewerStatus": "pending"
       }
     },
@@ -271,17 +274,17 @@
       "title": "Dashboard Amministratore: KPI, trend, gestione/pulizia sessioni scadute (60gg), messaggi contatti e audit log",
       "priority": "MVP",
       "milestone": "M3",
-      "status": "pending",
+      "status": "verified",
       "businessRules": ["BR-010"],
       "acceptanceCriteria": [
         "Dato l'admin autenticato su /admin Quando consulta la dashboard Allora vede KPI, trend 30 giorni, sessioni paginate, messaggi contatti gestibili/eliminabili (GDPR) e audit log.",
         "Dato sessioni inattive da oltre 60 giorni Quando l'admin avvia la pulizia (o CLI cleanup-sessions.php) Allora le sessioni scadute sono eliminate con audit log."
       ],
       "verificationEvidence": {
-        "tests": [],
-        "runtimeCheck": "",
-        "lastVerifiedCommit": "",
-        "lastVerifiedAt": "",
+        "tests": ["backend/tests/Unit/ContactAndAdminApiTest.php"],
+        "runtimeCheck": "PHPUnit 30/30 OK — /admin/dashboard, /sessions, /sessions/cleanup, /contacts PATCH/DELETE GDPR, /audit-logs + 401/403 verified",
+        "lastVerifiedCommit": "working-tree-m3",
+        "lastVerifiedAt": "2026-12-06",
         "reviewerStatus": "pending"
       }
     }

@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.4.0",
+    "date": "2026-12-06",
+    "title": "Milestone 3 — Backend Contatti (SMTP) e Dashboard Amministrativa",
+    "changes": [
+      "Implementato adapter PHPMailer 7 (driver configurabile smtp, mail o null) con timeout 10s e invio plain-text sicuro.",
+      "Implementato endpoint POST /api/v1/contact (FR-012) con validazione/sanitizzazione rigorosa, honeypot anti-bot, rate limit 5/15min e salvataggio garantito su MariaDB anche in caso di errore SMTP.",
+      "Implementate tutte le API della Dashboard Amministrativa (FR-014): KPI e trend 30 giorni, sessioni paginate/filtrabili, pulizia sessioni scadute (60 gg), gestione/eliminazione GDPR messaggi contatti e audit log.",
+      "Implementato script CLI backend/bin/cleanup-sessions.php (con supporto --dry-run) schedulabile via cron sul VPS."
+    ]
+  },
+  {
     "version": "0.3.0",
     "date": "2026-12-06",
     "title": "Milestone 2 — Core Backend Planning Poker (Sessioni, Votazione, Statistiche, Completa & Export)",

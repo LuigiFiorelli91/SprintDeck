@@ -126,11 +126,11 @@ PlanningPoker/
 - **Obiettivo:** Completare API Contatti con `PhpMailerAdapter` e tutti gli endpoint della Dashboard Amministratore + script CLI `cleanup-sessions.php`.
 - **Requisiti coperti:** `FR-012`, `FR-014`, `BR-010`.
 - **Task:**
-  - [ ] Implementare `MailerInterface`, `PhpMailerAdapter` (`smtp`/`mail` configurabile) e `InMemoryMailer`
-  - [ ] Implementare `POST /api/v1/contact` (sanitizzazione, anti-header-injection, honeypot, rate limit `5/15min`, salvataggio DB + invio SMTP con fallback)
-  - [ ] Implementare `GET /api/v1/admin/dashboard`, `GET /admin/sessions`, `POST /admin/sessions/cleanup`, `GET/PATCH/DELETE /admin/contacts`, `GET /admin/audit-logs`
-  - [ ] Implementare `backend/bin/cleanup-sessions.php` (`--dry-run`)
-  - [ ] Scrivere integration & security test per contatti (incluso fallback errore SMTP e header injection) e tutte le API Admin
+  - [x] Implementare `MailerInterface`, `PhpMailerAdapter` (`smtp`/`mail` configurabile) e `InMemoryMailer`
+  - [x] Implementare `POST /api/v1/contact` (sanitizzazione, anti-header-injection, honeypot, rate limit `5/15min`, salvataggio DB + invio SMTP con fallback)
+  - [x] Implementare `GET /api/v1/admin/dashboard`, `GET /admin/sessions`, `POST /admin/sessions/cleanup`, `GET/PATCH/DELETE /admin/contacts`, `GET /admin/audit-logs`
+  - [x] Implementare `backend/bin/cleanup-sessions.php` (`--dry-run`)
+  - [x] Scrivere integration & security test per contatti (incluso fallback errore SMTP e header injection) e tutte le API Admin
 - **Criteri di verifica (Gate M3):**
   - Tutti i test BE verdi; `cleanup-sessions.php --dry-run` ed esecuzione reale verificati su MariaDB.
 

@@ -7,7 +7,7 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
   array (
     'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\AppFactory.php' => 
     array (
-      0 => '21862fd2c67d193f30e93a9674343f1cc4567319',
+      0 => '166596e8669af60c2b9aa580019fef5dfe819ea1',
       1 => 
       array (
         0 => 'sprintdeck\\appfactory',
@@ -714,6 +714,173 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
         1 => 'sprintdeck\\modules\\stats\\findnearestdeckvalue',
         2 => 'sprintdeck\\modules\\stats\\computemode',
         3 => 'sprintdeck\\modules\\stats\\determineadvice',
+      ),
+      3 => 
+      array (
+      ),
+    ),
+    'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Integrations\\Mail\\MailerInterface.php' => 
+    array (
+      0 => 'e21b275d17555165fc6de9fa508e325278691e05',
+      1 => 
+      array (
+        0 => 'sprintdeck\\integrations\\mail\\mailerinterface',
+      ),
+      2 => 
+      array (
+        0 => 'sprintdeck\\integrations\\mail\\sendcontactnotification',
+      ),
+      3 => 
+      array (
+      ),
+    ),
+    'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Integrations\\Mail\\PhpMailerAdapter.php' => 
+    array (
+      0 => '90d393595d349b186a79e3e72d8b880f0bc59414',
+      1 => 
+      array (
+        0 => 'sprintdeck\\integrations\\mail\\phpmaileradapter',
+      ),
+      2 => 
+      array (
+        0 => 'sprintdeck\\integrations\\mail\\__construct',
+        1 => 'sprintdeck\\integrations\\mail\\sendcontactnotification',
+      ),
+      3 => 
+      array (
+      ),
+    ),
+    'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Admin\\AdminDashboardController.php' => 
+    array (
+      0 => '742c40593aced69404174d761eec5732f5280d24',
+      1 => 
+      array (
+        0 => 'sprintdeck\\modules\\admin\\admindashboardcontroller',
+      ),
+      2 => 
+      array (
+        0 => 'sprintdeck\\modules\\admin\\__construct',
+        1 => 'sprintdeck\\modules\\admin\\dashboard',
+        2 => 'sprintdeck\\modules\\admin\\sessions',
+        3 => 'sprintdeck\\modules\\admin\\cleanupsessions',
+        4 => 'sprintdeck\\modules\\admin\\contacts',
+        5 => 'sprintdeck\\modules\\admin\\updatecontactstatus',
+        6 => 'sprintdeck\\modules\\admin\\deletecontact',
+        7 => 'sprintdeck\\modules\\admin\\auditlogs',
+        8 => 'sprintdeck\\modules\\admin\\paginationparams',
+        9 => 'sprintdeck\\modules\\admin\\paginatedresponse',
+        10 => 'sprintdeck\\modules\\admin\\requirepositiveint',
+        11 => 'sprintdeck\\modules\\admin\\clientip',
+      ),
+      3 => 
+      array (
+      ),
+    ),
+    'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Admin\\AdminRepositoryInterface.php' => 
+    array (
+      0 => '73aceb377f345d3a58dee8b55fb14bf1f2b03a02',
+      1 => 
+      array (
+        0 => 'sprintdeck\\modules\\admin\\adminrepositoryinterface',
+      ),
+      2 => 
+      array (
+        0 => 'sprintdeck\\modules\\admin\\getdashboardstats',
+        1 => 'sprintdeck\\modules\\admin\\paginatesessions',
+        2 => 'sprintdeck\\modules\\admin\\countexpiredsessions',
+        3 => 'sprintdeck\\modules\\admin\\cleanupexpiredsessions',
+      ),
+      3 => 
+      array (
+      ),
+    ),
+    'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Admin\\DatabaseAdminRepository.php' => 
+    array (
+      0 => 'dc9a724dacd12619d85be844c7f7f4c4932b11ad',
+      1 => 
+      array (
+        0 => 'sprintdeck\\modules\\admin\\databaseadminrepository',
+      ),
+      2 => 
+      array (
+        0 => 'sprintdeck\\modules\\admin\\__construct',
+        1 => 'sprintdeck\\modules\\admin\\getdashboardstats',
+        2 => 'sprintdeck\\modules\\admin\\paginatesessions',
+        3 => 'sprintdeck\\modules\\admin\\countexpiredsessions',
+        4 => 'sprintdeck\\modules\\admin\\cleanupexpiredsessions',
+        5 => 'sprintdeck\\modules\\admin\\countbyday',
+        6 => 'sprintdeck\\modules\\admin\\scalarint',
+      ),
+      3 => 
+      array (
+      ),
+    ),
+    'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Contact\\ContactController.php' => 
+    array (
+      0 => '62cb67757e5793f37cbd5a6e293f4c2cade2ee27',
+      1 => 
+      array (
+        0 => 'sprintdeck\\modules\\contact\\contactcontroller',
+      ),
+      2 => 
+      array (
+        0 => 'sprintdeck\\modules\\contact\\__construct',
+        1 => 'sprintdeck\\modules\\contact\\submit',
+      ),
+      3 => 
+      array (
+      ),
+    ),
+    'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Contact\\ContactRepositoryInterface.php' => 
+    array (
+      0 => 'a1e1bbcffe1474222502c8a47cf6e73cae45dffe',
+      1 => 
+      array (
+        0 => 'sprintdeck\\modules\\contact\\contactrepositoryinterface',
+      ),
+      2 => 
+      array (
+        0 => 'sprintdeck\\modules\\contact\\create',
+        1 => 'sprintdeck\\modules\\contact\\updateemaildelivery',
+        2 => 'sprintdeck\\modules\\contact\\paginate',
+        3 => 'sprintdeck\\modules\\contact\\updatestatus',
+        4 => 'sprintdeck\\modules\\contact\\delete',
+      ),
+      3 => 
+      array (
+      ),
+    ),
+    'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Contact\\ContactService.php' => 
+    array (
+      0 => '9c81ef28da2a214772ea3ea3724f0e12686d4637',
+      1 => 
+      array (
+        0 => 'sprintdeck\\modules\\contact\\contactservice',
+      ),
+      2 => 
+      array (
+        0 => 'sprintdeck\\modules\\contact\\__construct',
+        1 => 'sprintdeck\\modules\\contact\\submit',
+      ),
+      3 => 
+      array (
+      ),
+    ),
+    'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Contact\\DatabaseContactRepository.php' => 
+    array (
+      0 => 'af3f77dcb29d1bd9ed3169c4c4a778d505a8ef8c',
+      1 => 
+      array (
+        0 => 'sprintdeck\\modules\\contact\\databasecontactrepository',
+      ),
+      2 => 
+      array (
+        0 => 'sprintdeck\\modules\\contact\\__construct',
+        1 => 'sprintdeck\\modules\\contact\\create',
+        2 => 'sprintdeck\\modules\\contact\\updateemaildelivery',
+        3 => 'sprintdeck\\modules\\contact\\paginate',
+        4 => 'sprintdeck\\modules\\contact\\updatestatus',
+        5 => 'sprintdeck\\modules\\contact\\delete',
       ),
       3 => 
       array (
