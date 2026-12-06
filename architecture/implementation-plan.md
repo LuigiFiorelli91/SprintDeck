@@ -99,12 +99,12 @@ PlanningPoker/
 - **Obiettivo:** Schema MariaDB completo con PK intere e `created_at`/`updated_at` automatici, runner `migrate.php` con test `up -> down -> up`, seed idempotente, `InputSanitizer` universale, `RateLimiter`, autenticazione Admin (`FR-013`) e middleware RBAC.
 - **Requisiti coperti:** `FR-013`, `BR-011` (`database-schema.md`, `security.md`).
 - **Task:**
-  - [ ] Implementare `backend/bin/migrate.php` (`up`, `down`, `status`, `verify`) con `GET_LOCK` e tabella `schema_migrations`
-  - [ ] Scrivere `migrations/000001_init_schema.up.sql` e `.down.sql` con tutte le 8 tabelle applicative (`PK BIGINT UNSIGNED`, `created_at`/`updated_at` automatici MariaDB)
-  - [ ] Implementare `backend/bin/seed.php` idempotente e `backend/bin/hash-password.php`
-  - [ ] Implementare `InputSanitizer`, `CsvSanitizer`, `RateLimiter` (su `rate_limits`) e `AuditRepository`
-  - [ ] Implementare `POST /api/v1/admin/login`, `POST /api/v1/admin/logout`, `GET /api/v1/admin/me` (Argon2id, cookie `HttpOnly; SameSite=Strict`, CSRF, rate limit `5/15min`)
-  - [ ] Scrivere unit test `InputSanitizer`/`CsvSanitizer` + integration/security test auth Admin (`401`, rate limit, CSRF, verifica aggiornamento automatico `updated_at`)
+  - [x] Implementare `backend/bin/migrate.php` (`up`, `down`, `status`, `verify`) con `GET_LOCK` e tabella `schema_migrations`
+  - [x] Scrivere `migrations/000001_init_schema.up.sql` e `.down.sql` con tutte le 8 tabelle applicative (`PK BIGINT UNSIGNED`, `created_at`/`updated_at` automatici MariaDB)
+  - [x] Implementare `backend/bin/seed.php` idempotente e `backend/bin/hash-password.php`
+  - [x] Implementare `InputSanitizer`, `CsvSanitizer`, `RateLimiter` (su `rate_limits`) e `AuditRepository`
+  - [x] Implementare `POST /api/v1/admin/login`, `POST /api/v1/admin/logout`, `GET /api/v1/admin/me` (Argon2id, cookie `HttpOnly; SameSite=Strict`, CSRF, rate limit `5/15min`)
+  - [x] Scrivere unit test `InputSanitizer`/`CsvSanitizer` + integration/security test auth Admin (`401`, rate limit, CSRF, verifica aggiornamento automatico `updated_at`)
 - **Criteri di verifica (Gate M1):**
   - `php backend/bin/migrate.php verify` (`up -> down -> up` + riesecuzione idempotente) verde su MariaDB pulito; `seed.php` eseguito 2 volte senza duplicati.
   - Suite PHPUnit auth + sicurezza verde al 100%.

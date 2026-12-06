@@ -19,6 +19,7 @@ backend/logs/*.log
 .phpunit.cache/
 backend/.phpunit.cache/
 backend/.php-cs-fixer.cache
+backend/.phpstan-cache/
 frontend/coverage/
 frontend/playwright-report/
 frontend/test-results/

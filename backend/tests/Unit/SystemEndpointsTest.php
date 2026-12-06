@@ -35,8 +35,9 @@ final class SystemEndpointsTest extends TestCase
 
         $body = json_decode((string) $response->getBody(), true, 16, JSON_THROW_ON_ERROR);
         self::assertIsArray($body);
+        $expectedVersion = trim((string) file_get_contents(dirname(__DIR__, 3) . '/VERSION'));
         self::assertSame('ok', $body['status']);
-        self::assertSame('0.1.0', $body['version']);
+        self::assertSame($expectedVersion, $body['version']);
     }
 
     public function testPublicConfigReturnsPollingAndPresets(): void
@@ -62,8 +63,9 @@ final class SystemEndpointsTest extends TestCase
         self::assertSame(200, $response->getStatusCode());
         $body = json_decode((string) $response->getBody(), true, 16, JSON_THROW_ON_ERROR);
         self::assertIsArray($body);
+        $expectedVersion = trim((string) file_get_contents(dirname(__DIR__, 3) . '/VERSION'));
         self::assertNotEmpty($body['data']);
-        self::assertSame('0.1.0', $body['data'][0]['version']);
+        self::assertSame($expectedVersion, $body['data'][0]['version']);
     }
 
     public function testUnknownRouteReturnsStandard404Envelope(): void

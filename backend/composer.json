@@ -34,7 +34,7 @@
   "scripts": {
     "lint": "php-cs-fixer fix --dry-run --diff",
     "format": "php-cs-fixer fix",
-    "typecheck": "phpstan analyse --no-progress",
+    "typecheck": "phpstan analyse --no-progress --memory-limit=512M",
     "test:unit": "phpunit --testsuite Unit",
     "test:integration": "phpunit --testsuite Integration",
     "test": "phpunit"

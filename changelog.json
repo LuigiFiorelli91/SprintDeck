@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.2.0",
+    "date": "2026-12-06",
+    "title": "Milestone 1 — Schema MariaDB, Migrazioni up/down, Sanitizer e Auth Admin",
+    "changes": [
+      "Aggiunta migrazione iniziale idempotente 000001_init_schema.{up,down}.sql con 8 tabelle MariaDB (PK intere BIGINT UNSIGNED e timestamp automatici created_at/updated_at UTC).",
+      "Implementati runner CLI backend/bin/migrate.php (up/down/status/verify con GET_LOCK), backend/bin/seed.php e backend/bin/hash-password.php.",
+      "Implementati InputSanitizer (anti-XSS/control-char/email-header-injection), CsvSanitizer (anti-formula injection), DatabaseRateLimiter e AuditRepository.",
+      "Implementata autenticazione Amministratore (FR-013) con Argon2id, cookie HttpOnly SameSite=Strict, protezione CSRF e rate limiting 5/15min."
+    ]
+  },
+  {
     "version": "0.1.0",
     "date": "2026-12-06",
     "title": "Bootstrap iniziale SprintDeck — Planning Poker",

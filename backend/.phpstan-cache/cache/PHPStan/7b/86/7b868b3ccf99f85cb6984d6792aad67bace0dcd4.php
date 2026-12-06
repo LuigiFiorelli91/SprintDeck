@@ -7,7 +7,7 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
   array (
     'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\AppFactory.php' => 
     array (
-      0 => '3b558f486764f920c1e00459d6167478bfdcec8b',
+      0 => '3e9c849ad9b3108cf429281dacd54cacc11cfed9',
       1 => 
       array (
         0 => 'sprintdeck\\appfactory',
@@ -249,6 +249,235 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
       array (
         0 => 'sprintdeck\\modules\\system\\__construct',
         1 => 'sprintdeck\\modules\\system\\show',
+      ),
+      3 => 
+      array (
+      ),
+    ),
+    'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\ClockInterface.php' => 
+    array (
+      0 => 'c36aaa03df5d253830957eb1660c18e83d6a429d',
+      1 => 
+      array (
+        0 => 'sprintdeck\\common\\clockinterface',
+      ),
+      2 => 
+      array (
+        0 => 'sprintdeck\\common\\now',
+      ),
+      3 => 
+      array (
+      ),
+    ),
+    'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\MigrationRunner.php' => 
+    array (
+      0 => '51877853004d3c63dd0be4c680184cbe2a5471ed',
+      1 => 
+      array (
+        0 => 'sprintdeck\\common\\migrationrunner',
+      ),
+      2 => 
+      array (
+        0 => 'sprintdeck\\common\\__construct',
+        1 => 'sprintdeck\\common\\up',
+        2 => 'sprintdeck\\common\\down',
+        3 => 'sprintdeck\\common\\status',
+        4 => 'sprintdeck\\common\\verify',
+        5 => 'sprintdeck\\common\\ensuretrackingtable',
+        6 => 'sprintdeck\\common\\getappliedversions',
+        7 => 'sprintdeck\\common\\discovermigrations',
+        8 => 'sprintdeck\\common\\executesqlfile',
+        9 => 'sprintdeck\\common\\splitsqlstatements',
+        10 => 'sprintdeck\\common\\withlock',
+      ),
+      3 => 
+      array (
+      ),
+    ),
+    'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\Security\\CsvSanitizer.php' => 
+    array (
+      0 => '6343b2baa0fdd33636e4744248d4451ee1f06ee8',
+      1 => 
+      array (
+        0 => 'sprintdeck\\common\\security\\csvsanitizer',
+      ),
+      2 => 
+      array (
+        0 => 'sprintdeck\\common\\security\\sanitizecell',
+      ),
+      3 => 
+      array (
+      ),
+    ),
+    'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\Security\\DatabaseRateLimiter.php' => 
+    array (
+      0 => '7945388f5485b1569dce1d862851925ad91bf717',
+      1 => 
+      array (
+        0 => 'sprintdeck\\common\\security\\databaseratelimiter',
+      ),
+      2 => 
+      array (
+        0 => 'sprintdeck\\common\\security\\__construct',
+        1 => 'sprintdeck\\common\\security\\hit',
+      ),
+      3 => 
+      array (
+      ),
+    ),
+    'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\Security\\InputSanitizer.php' => 
+    array (
+      0 => 'e4d9f418766dbc33bf50e9f77ae4bbdd1ed07835',
+      1 => 
+      array (
+        0 => 'sprintdeck\\common\\security\\inputsanitizer',
+      ),
+      2 => 
+      array (
+        0 => 'sprintdeck\\common\\security\\sanitizesingleline',
+        1 => 'sprintdeck\\common\\security\\sanitizemultiline',
+        2 => 'sprintdeck\\common\\security\\sanitizeemail',
+        3 => 'sprintdeck\\common\\security\\requireuuid',
+        4 => 'sprintdeck\\common\\security\\normalizeutf8',
+      ),
+      3 => 
+      array (
+      ),
+    ),
+    'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\Security\\RateLimiterInterface.php' => 
+    array (
+      0 => '1867f58c347de4bc48cf2c6d7f8907ac16bf788b',
+      1 => 
+      array (
+        0 => 'sprintdeck\\common\\security\\ratelimiterinterface',
+      ),
+      2 => 
+      array (
+        0 => 'sprintdeck\\common\\security\\hit',
+      ),
+      3 => 
+      array (
+      ),
+    ),
+    'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\SystemClock.php' => 
+    array (
+      0 => '2e3295246f619aa781adb628cd4fddbd7d3e3eec',
+      1 => 
+      array (
+        0 => 'sprintdeck\\common\\systemclock',
+      ),
+      2 => 
+      array (
+        0 => 'sprintdeck\\common\\now',
+      ),
+      3 => 
+      array (
+      ),
+    ),
+    'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Admin\\AdminAuthController.php' => 
+    array (
+      0 => '893b34cf18bcdb2e15285651f4a041744ac36ff6',
+      1 => 
+      array (
+        0 => 'sprintdeck\\modules\\admin\\adminauthcontroller',
+      ),
+      2 => 
+      array (
+        0 => 'sprintdeck\\modules\\admin\\__construct',
+        1 => 'sprintdeck\\modules\\admin\\login',
+        2 => 'sprintdeck\\modules\\admin\\me',
+        3 => 'sprintdeck\\modules\\admin\\logout',
+        4 => 'sprintdeck\\modules\\admin\\parsejsonbody',
+        5 => 'sprintdeck\\modules\\admin\\clientip',
+        6 => 'sprintdeck\\modules\\admin\\buildcookieheader',
+      ),
+      3 => 
+      array (
+      ),
+    ),
+    'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Admin\\AdminAuthMiddleware.php' => 
+    array (
+      0 => 'febd5ef1b5eab64e5f9d5d37b5d775f46e1be894',
+      1 => 
+      array (
+        0 => 'sprintdeck\\modules\\admin\\adminauthmiddleware',
+      ),
+      2 => 
+      array (
+        0 => 'sprintdeck\\modules\\admin\\__construct',
+        1 => 'sprintdeck\\modules\\admin\\process',
+      ),
+      3 => 
+      array (
+      ),
+    ),
+    'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Admin\\AdminAuthService.php' => 
+    array (
+      0 => 'fe0a5c6484f07a6c80a2e0e92230713b77e25b33',
+      1 => 
+      array (
+        0 => 'sprintdeck\\modules\\admin\\adminauthservice',
+      ),
+      2 => 
+      array (
+        0 => 'sprintdeck\\modules\\admin\\__construct',
+        1 => 'sprintdeck\\modules\\admin\\login',
+        2 => 'sprintdeck\\modules\\admin\\authenticatecookie',
+        3 => 'sprintdeck\\modules\\admin\\logout',
+      ),
+      3 => 
+      array (
+      ),
+    ),
+    'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Admin\\AdminSessionRepositoryInterface.php' => 
+    array (
+      0 => 'f414d2062e474930314bcdbafa9bf5416a131c4d',
+      1 => 
+      array (
+        0 => 'sprintdeck\\modules\\admin\\adminsessionrepositoryinterface',
+      ),
+      2 => 
+      array (
+        0 => 'sprintdeck\\modules\\admin\\create',
+        1 => 'sprintdeck\\modules\\admin\\findvalidbytokenhash',
+        2 => 'sprintdeck\\modules\\admin\\deletebytokenhash',
+        3 => 'sprintdeck\\modules\\admin\\purgeexpired',
+      ),
+      3 => 
+      array (
+      ),
+    ),
+    'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Admin\\DatabaseAdminSessionRepository.php' => 
+    array (
+      0 => '02ce1707fde1e2c34d7fb2a8fea4b388db8d9153',
+      1 => 
+      array (
+        0 => 'sprintdeck\\modules\\admin\\databaseadminsessionrepository',
+      ),
+      2 => 
+      array (
+        0 => 'sprintdeck\\modules\\admin\\__construct',
+        1 => 'sprintdeck\\modules\\admin\\create',
+        2 => 'sprintdeck\\modules\\admin\\findvalidbytokenhash',
+        3 => 'sprintdeck\\modules\\admin\\deletebytokenhash',
+        4 => 'sprintdeck\\modules\\admin\\purgeexpired',
+      ),
+      3 => 
+      array (
+      ),
+    ),
+    'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Audit\\AuditRepository.php' => 
+    array (
+      0 => 'b89c31bff5df8b7a28bdcb2e3b592eca79a619d8',
+      1 => 
+      array (
+        0 => 'sprintdeck\\modules\\audit\\auditrepository',
+      ),
+      2 => 
+      array (
+        0 => 'sprintdeck\\modules\\audit\\__construct',
+        1 => 'sprintdeck\\modules\\audit\\record',
+        2 => 'sprintdeck\\modules\\audit\\paginate',
       ),
       3 => 
       array (

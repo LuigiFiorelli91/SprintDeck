@@ -240,17 +240,20 @@
       "title": "Autenticazione Amministratore dedicata (Argon2id, cookie HttpOnly, CSRF, rate limit)",
       "priority": "MVP",
       "milestone": "M1",
-      "status": "pending",
+      "status": "verified",
       "businessRules": ["BR-011"],
       "acceptanceCriteria": [
         "Dato credenziali admin valide Quando si chiama POST /api/v1/admin/login Allora imposta cookie HttpOnly Secure SameSite=Strict e registra audit log.",
         "Dato credenziali errate o richieste senza cookie su /admin/* Allora risponde 401 UNAUTHORIZED e applica rate limit 5 tentativi / 15 min."
       ],
       "verificationEvidence": {
-        "tests": [],
-        "runtimeCheck": "",
-        "lastVerifiedCommit": "",
-        "lastVerifiedAt": "",
+        "tests": [
+          "backend/tests/Unit/AdminAuthTest.php",
+          "backend/tests/Unit/InputSanitizerTest.php"
+        ],
+        "runtimeCheck": "PHPUnit 18/18 OK (Argon2id, HttpOnly SameSite=Strict, CSRF 403, unauth 401, rate limit 429) + hash-password.php CLI verified",
+        "lastVerifiedCommit": "working-tree-m1",
+        "lastVerifiedAt": "2026-12-06",
         "reviewerStatus": "pending"
       }
     },

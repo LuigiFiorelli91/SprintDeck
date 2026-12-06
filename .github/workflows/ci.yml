@@ -17,8 +17,23 @@ jobs:
       - run: python harness/scripts/validate_harness.py --mode all --require-approved
 
   backend:
-    name: Backend (PHP 8.3)
+    name: Backend (PHP 8.3 + MariaDB 10.11)
     runs-on: ubuntu-latest
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_ROOT_PASSWORD: root
+          MARIADB_DATABASE: sprintdeck_test
+          MARIADB_USER: sprintdeck
+          MARIADB_PASSWORD: change-me-local
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
@@ -30,6 +45,12 @@ jobs:
       - run: composer --working-dir=backend run lint
       - run: composer --working-dir=backend run typecheck
       - run: composer --working-dir=backend run test:unit
+      - run: |
+          cp backend/config/config.template.json backend/config/config.json
+          sed -i 's/sprintdeck_dev/sprintdeck_test/g' backend/config/config.json
+          php backend/bin/migrate.php verify
+          php backend/bin/seed.php
+          php backend/bin/seed.php
       - run: composer --working-dir=backend audit
 
   frontend:
