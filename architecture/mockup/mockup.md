@@ -34,18 +34,16 @@
 
 ## Elenco dei file mockup
 
-*(Sostituisci gli esempi qui sotto con i tuoi file reali presenti in `architecture/mockup/`, oppure lascia vuoto se vuoi che sia l'AI a proporre i mockup delle schermate principali.)*
+*(Nessun mockup caricato dall'utente: l'AI proporrà wireframe/mockup delle schermate chiave — Home, Stanza live e Dashboard Admin — prima dell'avvio dello sviluppo, inserendoli in questa cartella e aggiornando questa tabella.)*
 
 | Nome file (`architecture/mockup/`) | Origine (`Utente` / `Proposta AI`) | Pagina / Funzione di riferimento | Stato (`Riferimento` / `Da confermare` / `Approvato`) | Descrizione e note |
 |---|---|---|---|---|
-| `[es. dashboard-wireframe.png]` | `[Utente]` | `[es. Dashboard principale]` | `[Riferimento]` | `[es. Schema in B/N della disposizione di KPI in alto, grafico centrale e tabella attività recenti]` |
-| `[es. ai-prenotazione.svg]` | `[Proposta AI]` | `[es. Flusso prenotazione (FR-002)]` | `[Da confermare]` | `[es. Proposta wireframe 3 step: scelta servizio, data/ora, conferma dati]` |
-| `[...]` | `[...]` | `[...]` | `[...]` | `[...]` |
+| *(In attesa di generazione Proposte AI in Fase 1)* | `Proposta AI` | Home, Stanza live, Dashboard Admin | `Da confermare` | Proposte wireframe da validare prima dello sviluppo |
 
 ---
 
 ## Note generali sui mockup `[FACOLTATIVO]`
 
-*(Indica qui eventuali elementi che consideri vincolanti rispetto ad altri puramente indicativi, oppure se preferisci che l'AI generi proposte di mockup per le schermate MVP.)*
-
-[...]
+- Stile professionale, moderno e pulito con tema **Light + Dark** selezionabile.
+- Brand **`SprintDeck`** sempre accompagnato da un sottotitolo che includa **"Planning Poker"** per coerenza SEO.
+- Carte del Planning Poker con illustrazioni `.webp` e valore numerico/simbolico renderizzato via CSS ben leggibile su desktop e mobile.

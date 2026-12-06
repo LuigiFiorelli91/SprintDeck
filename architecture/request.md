@@ -226,24 +226,23 @@ No
 
 ## 7. Esperienza utente (UX), stile visivo e comunicazioni `[CONSIGLIATO]`
 
-- **Stile grafico desiderato:** (es. minimal/pulito, dashboard aziendale densa di dati, consumer moderno, stile simile a `[prodotto]`, o `proponi tu`)
-  [...]
+- **Stile grafico desiderato:** Stile **professionale, moderno e pulito** con illustrazioni curate e piacevoli; le carte del Planning Poker usano immagini dedicate in formato `.webp` coerenti con il design system, con il **valore della carta renderizzato via CSS** (ben leggibile su desktop e mobile).
 - **Tema:**
   - [ ] Solo Light mode
   - [ ] Solo Dark mode
   - [x] Light + Dark mode selezionabile dall'utente
-  - [x] Proponi tu
+  - [ ] Proponi tu
 - **Identità visiva e mockup già esistenti?** (logo, colori brand, font, Figma):
-  - Se hai immagini, schizzi o wireframe di pagine/funzioni, puoi inserirli nella cartella **`architecture/mockup/`** e descriverli in **`architecture/mockup/mockup.md`** *(facoltativo)*. I mockup non verranno presi alla lettera (possono essere anche in bianco e nero o solo indicativi per il layout): l'AI li userà come guida generale e potrà ottimizzarli. Se non inserisci mockup e l'app ha una UI, anche l'AI può proporne lì dentro prima dello sviluppo.
-  - Note o link aggiuntivi: [...]
+  - Nessun mockup caricato dall'utente: l'utente richiede che **l'AI generi proposte di wireframe/mockup** per le schermate chiave (Home, Stanza live, Dashboard Admin) in `architecture/mockup/` (censite in `architecture/mockup/mockup.md`) da approvare prima dello sviluppo.
+  - Note o link aggiuntivi: Il brand `SprintDeck` deve sempre accompagnarsi a un sottotitolo che includa **"Planning Poker"** (es. *SprintDeck — Planning Poker*) per coerenza SEO e chiarezza immediata.
 - **Notifiche verso gli utenti:**
-  - [ ] Email transazionali (conferme, reset password, avvisi)
+  - [x] Email transazionali (invio dei messaggi della pagina Contatti all'indirizzo configurato dell'amministratore)
   - [ ] Notifiche in-app (campanella / centro notifiche)
-  - [ ] Notifiche push (web o mobile)
+  - [ ] Notifiche push (web o mobile) *(previste solo per evoluzioni future — Out of Scope v1)*
   - [ ] SMS / WhatsApp
   - [ ] Nessuna / proponi tu
 - **Aggiornamenti in tempo reale (real-time)?** (es. chat, dashboard live, modifica collaborativa, notifiche istantanee senza ricaricare la pagina):
-  - [ ] Sì — descrivere dove: [...]
+  - [x] Sì — tramite **polling HTTP** dal FE al BE ogni **3 secondi** (default configurabile in `config/config.json`), con ritorno dell'intero stato della sessione (titolo, descrizione, turno attivo, partecipanti online/offline, voti, stato carte). WebSocket/SSE esclusi dalla v1.
   - [ ] No, è sufficiente il normale caricamento delle pagine
   - [ ] Proponi tu
 
@@ -253,14 +252,14 @@ No
 
 Seleziona eventuali servizi esterni o capacità speciali richieste:
 
-- [ ] **Pagamenti / Abbonamenti** (es. Stripe, PayPal, bonifico, fatturazione): [...]
-- [ ] **Email / Newsletter / SMS** (es. Resend, SendGrid, Postmark, Twilio): [...]
-- [ ] **Mappe / Geolocalizzazione** (es. Google Maps, Mapbox, OpenStreetMap): [...]
-- [ ] **Calendari / Produttività** (es. Google Calendar, Outlook, Slack, Notion): [...]
-- [ ] **ERP / CRM / Gestionali aziendali** (es. SAP, Salesforce, HubSpot, API custom): [...]
-- [ ] **Analytics / Tracciamento** (es. Plausible, PostHog, Google Analytics): [...]
-- [ ] **Funzionalità AI / LLM** (es. chatbot, riassunti, ricerca semantica/RAG, estrazione dati da documenti, generazione immagini): [...]
-- [ ] **Altre API esterne o webhook (in ingresso o in uscita):** [...]
+- [ ] **Pagamenti / Abbonamenti** (es. Stripe, PayPal, bonifico, fatturazione): nessuna
+- [x] **Email / Newsletter / SMS:** invio email per i messaggi della pagina Contatti verso un indirizzo configurato, adottando la **stessa modalità di invio già attiva sul VPS** nel progetto di riferimento `C:\Users\luigi\Documents\Lavoro\Progetti\LuigiFiorelli` (parametri configurabili in `backend/config/config.json`).
+- [ ] **Mappe / Geolocalizzazione** (es. Google Maps, Mapbox, OpenStreetMap): nessuna
+- [ ] **Calendari / Produttività** (es. Google Calendar, Outlook, Slack, Notion): nessuna *(Out of Scope v1)*
+- [ ] **ERP / CRM / Gestionali aziendali** (es. SAP, Salesforce, HubSpot, API custom): nessuna
+- [ ] **Analytics / Tracciamento** (es. Plausible, PostHog, Google Analytics): nessuna *(statistiche gestite internamente nella Dashboard Admin)*
+- [ ] **Funzionalità AI / LLM** (es. chatbot, riassunti, ricerca semantica/RAG, estrazione dati da documenti, generazione immagini): nessuna a runtime *(eventuale generazione asset statici `.webp` in fase di design/build)*
+- [ ] **Altre API esterne o webhook (in ingresso o in uscita):** nessuna
 - [ ] **Nessuna integrazione esterna prevista**
 
 ---
@@ -274,18 +273,18 @@ Seleziona eventuali servizi esterni o capacità speciali richieste:
   - [ ] Solo in locale sul mio computer (nessun deploy pubblico per ora)
   - [ ] PaaS gestito semplice (es. Vercel, Railway, Render, Fly.io, Supabase)
   - [ ] Cloud provider (es. AWS, Google Cloud, Azure, DigitalOcean, Hetzner)
-  - [ ] Server aziendale / VPS / On-premise con Docker
+  - [x] Server aziendale / VPS / On-premise (Linux condiviso con più applicativi, stack **Nginx + PHP-FPM + MariaDB**, senza Docker — deploy tramite pacchetto `dist/` auto-installante non invasivo)
   - [ ] Proponi tu
 - **Esiste già un dominio, account cloud o infrastruttura aziendale da riutilizzare?**
-  [...]
+  Sì, è già attivo un **server VPS Linux** dell'utente (dove girano anche altri applicativi, tra cui `C:\Users\luigi\Documents\Lavoro\Progetti\LuigiFiorelli`).
 - **Budget mensile indicativo per l'infrastruttura (hosting, DB, servizi terzi):**
   - [ ] Gratis / Free tier (0 €/mese)
-  - [ ] Contenuto (< 30–50 €/mese)
+  - [x] Contenuto (< 30–50 €/mese — VPS già disponibile, nessun costo aggiuntivo per servizi terzi)
   - [ ] Medio (50–300 €/mese)
   - [ ] Enterprise / senza vincolo stretto
   - [ ] Proponi tu
 - **Esigenze di manutenzione / team operativo:**
-  - [ ] Gestita da una sola persona o piccolo team (preferire semplicità operativa)
+  - [x] Gestita da una sola persona o piccolo team (preferire semplicità operativa)
   - [ ] Team DevOps / IT dedicato
 
 ### 9.1 Sistema di deploy e rilascio `[CONSIGLIATO]`
@@ -320,7 +319,7 @@ Seleziona eventuali servizi esterni o capacità speciali richieste:
   - [ ] **Altro / personalizzato (proponi il tuo schema):** [...]
   - [ ] **Proponi tu** *(l'AI proporrà la modalità di gestione configurazioni più coerente con stack, deploy e preset di sicurezza)*
 - **Formato preferito e note sulle configurazioni (es. JSON, YAML, TOML, `.env`, nomi file o vincoli specifici):**
-  [...]
+  **JSON** — `backend/config/config.json` accompagnato dal template versionato `backend/config/config.template.json` (non distruttivo all'installazione; protetto fuori dalla webroot pubblica Nginx). Contiene credenziali MariaDB, parametri invio email, intervallo polling (default `3` secondi), timeout offline (`15` secondi), scadenza sessioni (default `60` giorni) e hash Argon2id della password admin autogenerata alla prima installazione.
 
 ---
 
@@ -342,9 +341,9 @@ Hai già deciso o hai vincoli obbligatori su uno di questi punti? (Se no, scrivi
   - [x] Migrazioni SQL esplicite scritte/modificabili a mano con `up` e `down` (es. `golang-migrate`, `Flyway`, `Liquibase`, `dbmate`, `node-pg-migrate`) *(Raccomandato per controllo totale e retrocompatibilità)*
   - [ ] Migrazioni generate da ORM ma **con file SQL/script modificabili a mano e coppia `up`/`down` esplicita** (es. `Alembic`, `Knex`, `TypeORM`/`Drizzle` con rollback verificato)
   - [ ] Proponi tu in base allo stack scelto (garantendo sempre idempotenza e `up`/`down` retrocompatibili)
-- **Tecnologie da EVITARE assolutamente:** [...]
-- **Struttura repository:** (es. monorepo unico vs repo separati, o `proponi tu`): [...]
-- **Licenza / Tipo codice:** (proprietario chiuso, open source MIT/Apache/GPL, ecc.): [...]
+- **Tecnologie da EVITARE assolutamente:** nessuna specifica oltre a evitare stack pesanti o invasivi sul VPS condiviso (no Docker/Kubernetes, no modifiche automatiche a file di sistema condivisi Nginx/systemd).
+- **Struttura repository:** Monorepo unico (`backend/`, `frontend/`, `migrations/`, `scripts/` + script di build nella root per generare il pacchetto `dist/` auto-installante).
+- **Licenza / Tipo codice:** Open Source — **MIT**.
 - **Lingua in cui scrivere il codice (nomi variabili, commenti, commit):**
   - [x] Inglese (raccomandato per standard internazionali)
   - [ ] Italiano
@@ -369,7 +368,7 @@ Hai già deciso o hai vincoli obbligatori su uno di questi punti? (Se no, scrivi
   - [x] Strutturato (`changelog.json` o `changelog.yaml`, ideale se prevedi di leggerlo e mostrarlo in UI/API)
   - [ ] Proponi tu
 - **Mostrare il numero di versione corrente nell'app?** (es. nel footer, pagina Info, risposta `/health` o `--version` in CLI):
-  - [x] Sì (indica dove, se hai preferenze): [...]
+  - [x] Sì: nel **footer** (cliccabile per aprire la modale/pagina **"Novità / Changelog"** letta da `changelog.json`), accanto ai link *Guida*, *Contatti* e *Dashboard Admin*, oltre che esposta nell'endpoint tecnico `/api/health`.
   - [ ] Solo su endpoint tecnico / CLI / interno
   - [ ] Proponi tu
 
@@ -422,8 +421,8 @@ Seleziona l'opzione più vicina al tuo scenario (o scrivi `proponi tu`):
 - [ ] **Proponi tu** il preset più adatto in base ai dati e all'uso descritti.
 
 ### 12.2 Tipo di dati trattati
-- [x] Solo dati pubblici o non personali
-- [ ] Dati personali comuni (nome, email, indirizzo, telefono)
+- [ ] Solo dati pubblici o non personali
+- [x] Dati personali comuni *(limitatamente a nome ed email inviati volontariamente dagli utenti nel form Contatti, salvati in DB e inoltrati via email, più log tecnici/IP per sicurezza e rate limiting)*
 - [ ] Dati sensibili / particolari (salute, dati finanziari, minori, documenti d'identità)
 - [ ] Segreti aziendali / proprietà intellettuale riservata
 
@@ -434,18 +433,18 @@ Seleziona l'opzione più vicina al tuo scenario (o scrivi `proponi tu`):
   - [ ] Obbligatoria per gli amministratori
   - [ ] Opzionale per tutti gli utenti
   - [ ] Obbligatoria per tutti gli utenti
-  - [ ] Non necessaria / proponi tu
+  - [x] Non necessaria in v1 *(login Admin protetto da password forte autogenerata alla prima installazione con hash Argon2id, rate limiting e cookie HttpOnly sicuro)*
 - [x] **Registro attività (Audit Log):** tracciare chi ha creato/modificato/eliminato dati critici e quando
-- [ ] **Controllo rigoroso sugli upload file** (limite peso, verifica tipo reale file, archivio privato)
-- [ ] **Privacy GDPR integrata:** export dei propri dati e cancellazione/anonimizzazione account su richiesta
+- [ ] **Controllo rigoroso sugli upload file** (limite peso, verifica tipo reale file, archivio privato) *(nessun upload file utente previsto)*
+- [x] **Privacy GDPR base integrata:** informativa privacy sintetica nel form Contatti e possibilità di cancellazione dei messaggi dalla Dashboard Admin
 - [ ] **Protezione dati verso AI esterne** *(se l'app usa LLM)*: mascherare/non inviare dati sensibili a modelli di terze parti
 
 ### 12.4 Normative applicabili (seleziona se note)
-- [ ] GDPR (utenti in Unione Europea)
+- [x] GDPR (utenti in Unione Europea — livello base per form Contatti e log tecnici)
 - [ ] PCI-DSS (gestione carte di pagamento — consigliato delegare a Stripe/PSP)
 - [ ] HIPAA / dati sanitari
 - [ ] ISO 27001 / SOC 2 / audit aziendali
-- [x] Nessuna normativa speciale nota / proponi tu
+- [ ] Nessuna normativa speciale nota / proponi tu
 
 ### 12.5 Altre esigenze specifiche di sicurezza (o deroghe desiderate rispetto al preset)
 Tutto quello che viene passato al BE deve essere controllato per essere sicuro sia dal punto di vista del BE, del database e della renderizzazione su altri sistemi frontend, oltre che ogni altra cosa.
@@ -455,13 +454,11 @@ Tutto quello che viene passato al BE deve essere controllato per essere sicuro s
 ## 13. Tempistiche, fasi di rilascio e riferimenti `[FACOLTATIVO]`
 
 - **Tempistiche o scadenze (es. demo, lancio MVP, fasi successive):**
-  [...]
+  Nessuna scadenza rigida; rilascio MVP completo e pronto per la produzione sul VPS dell'utente.
 - **Applicazioni simili, competitor o riferimenti di ispirazione:**
-  *(Indica cosa ti piace e cosa NON ti piace di questi esempi)*
-  - [...]
+  - Progetto di riferimento sul VPS per la modalità di invio email (pagina Contatti): `C:\Users\luigi\Documents\Lavoro\Progetti\LuigiFiorelli`.
 - **Documenti, schizzi o file allegati nel repository:**
-  *(Ricorda: eventuali immagini/file mockup di pagine o funzioni vanno inseriti nella cartella `architecture/mockup/` ed elencati in `architecture/mockup/mockup.md`.)*
-  - [...]
+  - Nessun mockup fornito dall'utente; l'AI proporrà wireframe/mockup delle schermate chiave in `architecture/mockup/` (vedi `architecture/mockup/mockup.md`) prima dello sviluppo.
 
 ---
 
@@ -476,9 +473,11 @@ Vorrei che il moderatore quando inizia a creare la sessione possa scegliere tra 
 ## Checklist di controllo prima di avviare l'AI
 
 Prima di lanciare `harness/start.md` (oppure lascia che ci pensi `harness/check-request.md` insieme a te!):
-- [ ] Ho compilato tutte le sezioni marcate **`[OBBLIGATORIO]`** (Sezioni 1, 2, 3, 4, 5, 6).
-- [ ] Ho scelto il **Profilo Harness** (`LITE` / `STANDARD` / `FULL` o `Proponi tu`).
-- [ ] Ho indicato quali funzionalità sono **MVP** (essenziali subito) e quali possono aspettare.
-- [ ] Dove non avevo una preferenza tecnica ho scritto **`proponi tu`**.
-- [ ] Ho elencato eventuali vincoli non negoziabili (budget, stack obbligatorio, normative, piattaforme).
-- [ ] *(Facoltativo ma consigliato)* Ho eseguito `harness/check-request.md` o `python harness/scripts/validate_harness.py --mode request --strict-warnings` con esito verde.
+- [x] Ho compilato tutte le sezioni marcate **`[OBBLIGATORIO]`** (Sezioni 1, 2, 3, 4, 5, 6).
+- [x] Ho scelto il **Profilo Harness** (`LITE` / `STANDARD` / `FULL` o `Proponi tu`).
+- [x] Ho indicato quali funzionalità sono **MVP** (essenziali subito) e quali possono aspettare.
+- [x] Dove non avevo una preferenza tecnica ho scritto **`proponi tu`**.
+- [x] Ho elencato eventuali vincoli non negoziabili (budget, stack obbligatorio, normative, piattaforme).
+- [x] *(Facoltativo ma consigliato)* Ho eseguito `harness/check-request.md` o `python harness/scripts/validate_harness.py --mode request --strict-warnings` con esito verde.
+
+- **Check-Request completato:** `SÌ — 2026-12-06` (Profilo: `STANDARD`)
