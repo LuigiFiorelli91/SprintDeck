@@ -23,18 +23,18 @@
 
 ## 1. Identità del progetto `[OBBLIGATORIO]`
 
-- **Nome del progetto (anche provvisorio):** [...]
-- **Riassunto in una frase (elevator pitch):** [...]
+- **Nome del progetto (anche provvisorio):** `SprintDeck` (con sottotitolo sempre presente che includa **"Planning Poker"**, es. *SprintDeck — Planning Poker Online*, per coerenza SEO e immediata comprensione)
+- **Riassunto in una frase (elevator pitch):** Web app SPA multilingua per gestire sessioni live di Planning Poker (in modalità semplificata o multi-turno completa) senza registrazione per i partecipanti, completa di statistiche automatiche, guida integrata, export risultati, pagina contatti e dashboard amministrativa.
 - **Tipo di iniziativa:**
-  - [ ] Nuovo progetto da zero (greenfield)
+  - [x] Nuovo progetto da zero (greenfield)
   - [ ] Evoluzione / riscrittura di un sistema esistente *(attiva la Fase 0 — Discovery Brownfield in `harness/start.md`; specifica eventuali dettagli sotto)*
   - [ ] Prototipo / Proof of Concept (PoC)
   - [x] Prodotto destinato alla produzione (MVP → evoluzione continua)
 - **Profilo Harness desiderato** *(livello di profondità delle specifiche e dei gate di verifica)*:
   - [ ] **LITE** — PoC, script, CLI o micro-tool locale (compila solo `functional-spec`, `coding-standards` e `implementation-plan`, 1–3 milestone)
-  - [ ] **STANDARD** *(Raccomandato per MVP, Web App, Mobile, API, SaaS)* — set completo dei documenti applicabili, Preset Sicurezza B, review pre-rilascio
+  - [x] **STANDARD** *(Raccomandato per MVP, Web App, Mobile, API, SaaS)* — set completo dei documenti applicabili, Preset Sicurezza B, review pre-rilascio
   - [ ] **FULL** — Progetti Enterprise, dati sensibili o mission-critical (specifiche complete, Preset Sicurezza C, Review indipendente obbligatoria su ogni milestone)
-  - [x] **Proponi tu** in base al progetto descritto
+  - [ ] **Proponi tu** in base al progetto descritto
 
 > *Consiglio:* scegli **LITE** per piccoli strumenti interni o esperimenti rapidi; **STANDARD** nella maggior parte dei prodotti reali; **FULL** quando tratti dati sanitari/finanziari, multi-tenancy complesso o requisiti di compliance severi.
 
@@ -81,7 +81,12 @@ Elenca 2–5 obiettivi concreti.
 ### 2.3 Cosa NON deve fare l'applicazione (Fuori perimetro / Out of Scope) `[CONSIGLIATO]`
 Indicare cosa **non** vuoi (almeno nella prima versione) evita complessità inutile e fraintendimenti.
 
-- Notifiche push: prevediamole in futuro, ma non saranno presenti ora
+- **Notifiche push** (previste per evoluzioni future, non presenti in v1).
+- **WebSocket / SSE real-time** (in v1 la sincronizzazione avviene tramite polling HTTP configurabile).
+- **Registrazione, login o storico personale per Moderatori e Partecipanti** (accesso solo tramite link di sessione + token locale; il login è riservato esclusivamente all'Amministratore).
+- **Integrazioni con tool di project management o chat esterni** (es. Jira, Linear, Trello, Slack, Teams).
+- **App mobile native** (iOS/Android negli store — in v1 è Web App desktop + mobile responsive).
+- *(Nota: l'export CSV/JSON dei risultati della modalità Completa è invece **incluso in v1**).*
 
 > *Esempio Out of Scope:* "Nella v1 non serve la fatturazione elettronica verso SDI, né un'app mobile nativa negli store."
 
