@@ -1,24 +1,8 @@
 # INFRASTRUCTURE — Infrastruttura, Ambienti, DevOps e Osservabilità
 
-- **Stato:** `[DA COMPILARE | BOZZA | APPROVATO]`
-- **Ultimo aggiornamento:** `[YYYY-MM-DD]`
+- **Stato:** `APPROVATO`
+- **Ultimo aggiornamento:** `2026-12-06`
 - **Dipendenze:** `database-schema.md`, `architecture-backend.md`, `architecture-frontend.md`, `security.md`
-
-> **Scopo:** definire in modo concreto e riproducibile tutto ciò che serve
-> per costruire una **infrastruttura solida**: topologia di rete e servizi,
-> ambiente locale, catalogo completo delle variabili d'ambiente (`.env`),
-> containerizzazione, hosting/cloud/IaC, pipeline CI/CD, deploy/rollback,
-> backup/DR, osservabilità e controllo costi.
->
-> **Istruzioni per l'AI:**
-> - Dimensiona l'infrastruttura in modo proporzionato a scala, budget e team
->   indicati in `request.md` (evita complessità ingiustificata).
-> - La **Tabella Variabili d'Ambiente (Sezione 4)** è la Single Source of Truth
->   per `.env.example`: ogni env var usata da backend, frontend, DB o
->   integrazioni DEVE comparire qui.
-> - Se l'applicazione è puramente locale/CLI/desktop senza server cloud, compila
->   setup locale, CI/CD, packaging e rilascio, marcando `Non applicabile` le
->   sezioni cloud/hosting.
 
 ---
 
@@ -28,22 +12,18 @@
 
 ```mermaid
 flowchart LR
-    User["Utenti / Browser / Mobile"] --> DNS["DNS / CDN / WAF (TLS)"]
-    DNS --> Proxy["Reverse Proxy / Load Balancer"]
-    Proxy --> FE["Frontend App / Static Hosting"]
-    Proxy --> BE["Backend API Container"]
-    BE --> DB[("Primary Database")]
-    BE --> Cache[("Cache / Queue")]
-    BE --> Storage[("Object Storage S3/R2")]
-    Worker["Async Worker"] --> DB
-    Worker --> Cache
-    BE --> Obs["Logs / Metrics / Alerts"]
-    Worker --> Obs
+    User["Browser Desktop / Mobile"] --> TLS["Nginx Reverse Proxy (TLS / Let's Encrypt)"]
+    TLS -->|"/* (SPA + .webp)"| Static["Frontend Static Files (/var/www/sprintdeck/frontend)"]
+    TLS -->|"/api/v1/*"| FPM["PHP-FPM 8.3+ (/var/www/sprintdeck/backend/public/index.php)"]
+    FPM --> Config["backend/config/config.json (fuori webroot, 0640)"]
+    FPM --> DB[("MariaDB 10.11+ (localhost)")]
+    FPM --> SMTP["Server Email / SMTP VPS"]
+    FPM --> Logs["backend/logs/app.log (JSON)"]
 ```
 
-- **Provider / Piattaforma scelta:** `[es. Railway / Fly.io / Render / Vercel + Supabase / Hetzner VPS + Docker / AWS / GCP / Locale]`
-- **Regione geografica primaria:** `[es. EU (Frankfurt / Milan) per residenza dati GDPR]`
-- **Motivazione (riferimento ADR):** `[es. Vedi ADR-XXX in implementation-plan.md]`
+- **Provider / Piattaforma scelta:** Server VPS Linux condiviso già di proprietà dell'utente, con stack nativo **Nginx + PHP-FPM + MariaDB** (senza Docker, convivente con altri applicativi tra cui `LuigiFiorelli`).
+- **Regione geografica primaria:** UE (VPS dell'utente).
+- **Motivazione (riferimento ADR):** Vedi `ADR-007` e `ADR-008` in `implementation-plan.md`.
 
 ---
 
@@ -51,176 +31,171 @@ flowchart LR
 
 | Ambiente | Scopo | Infrastruttura | Dati | URL / Accesso |
 |---|---|---|---|---|
-| `local` | Sviluppo su macchina dev | Docker Compose | Seed demo locale | `http://localhost:...` |
-| `test` / `ci` | Test automatici in pipeline | Container effimeri CI | Database effimero per run | Solo CI |
-| `staging` | Pre-produzione e QA (se previsto) | `[Replica ridotta di prod]` | `[Dati sintetici/anonimizzati]` | `[Protetto da auth/IP]` |
-| `production` | Utenti reali | `[...]` | `[Dati reali + backup PITR]` | `[https://...]` |
+| `local` | Sviluppo su macchina dev (Windows/Linux/macOS) | PHP 8.3 built-in server + Vite dev server + MariaDB locale | Seed demo (`php backend/bin/seed.php`) | FE `http://localhost:5173`, BE `http://localhost:8080` |
+| `test` / `ci` | Test automatici e build di test | GitHub Actions con service container `mariadb:10.11` | Database effimero per run | Solo CI / ambiente test VPS |
+| `production` | Utenti reali sul VPS | Nginx + PHP-FPM + MariaDB nativi | Dati reali + backup giornalieri cifrati | Dominio pubblico HTTPS su VPS |
 
 ---
 
 ## 3. Ambiente di Sviluppo Locale (One-Command Setup)
 
-- **Prerequisiti macchina locale:** `[es. Docker + Docker Compose v2, Node.js 22 / Python 3.12, pnpm]`
-- **Servizi in `docker-compose.yml`:**
-
-| Servizio | Immagine (versione pinnata) | Porta locale | Volume persistente | Scopo |
-|---|---|---|---|---|
-| `db` | `[es. postgres:16-alpine]` | `5432` | `pg_data` | Database primario locale |
-| `redis` | `[es. redis:7-alpine]` | `6379` | — | Cache/code (se applicabile) |
-| `mailpit` | `[es. axllent/mailpit:v1.21]` | `1025 / 8025` | — | Cattura email in locale |
-| `minio` | `[es. minio/minio:...]` | `9000 / 9001` | `minio_data` | Emulazione S3 locale (se applicabile) |
-
+- **Prerequisiti macchina locale:** `PHP 8.3+` (estensioni `pdo_mysql`, `mbstring`, `json`, `openssl`), `Composer 2.x`, `Node.js 22 LTS` + `npm 10+`, `MariaDB 10.11+` (o MySQL 8 compatibile).
+- **Servizi locali:** Nessun Docker obbligatorio sul VPS; in locale lo sviluppatore usa la propria istanza MariaDB (oppure un container `mariadb:10.11` opzionale).
 - **Procedura di avvio da zero:**
-  1. `cp .env.example .env`
-  2. `[comando avvio servizi Docker]`
-  3. `[comando install + migrate + seed]`
-  4. `[comando dev]`
+  1. Copiare `backend/config/config.template.json` → `backend/config/config.json` (se assente) e impostare credenziali DB locali.
+  2. Installare dipendenze: `composer --working-dir=backend install` e `npm --prefix frontend ci`.
+  3. Eseguire migrazioni e seed: `php backend/bin/migrate.php up` e `php backend/bin/seed.php`.
+  4. Avviare BE (`php -S 127.0.0.1:8080 -t backend/public`) e FE (`npm --prefix frontend run dev`).
 
 ---
 
 ## 4. Gestione Configurazioni e Catalogo Variabili d'Ambiente (SSOT)
 
 ### 4.1 Strategia di Gestione Configurazioni (da `request.md` Sezione 9.2)
-- **Modalità scelta:** `[es. Cartella config/ nel BE con file template non distruttivo | File .env + .env.example (12-Factor) | Gerarchica multi-ambiente | Secret Manager cloud | Ibrida file + DB | Custom]`
-- **Percorso e formato file configurazione:** `[es. backend/config/config.json (escluso da Git) + backend/config/config.template.json (versionato) | .env + .env.example]`
-- **Regola di inizializzazione / installazione:** `[es. All'installazione verifica se il file di configurazione reale esiste già: se NON esiste copia il file template; se ESISTE già lo lascia completamente inalterato]`
-- **Validazione allo startup:** `[Schema fail-fast all'avvio del BE su tutti i parametri obbligatori; nessun segreto reale committato nel repository]`
+- **Modalità scelta:** **Cartella `config/` nel progetto BE con file template JSON (non distruttivo all'installazione)** (`ADR-007`).
+- **Percorso e formato file configurazione:**
+  - Template versionato in Git: `backend/config/config.template.json`
+  - Configurazione reale (esclusa da Git via `.gitignore`, fuori dalla webroot Nginx, permessi `0640`): `backend/config/config.json`
+- **Regola di inizializzazione / installazione:** Lo script `dist/install.sh` verifica se `<target>/backend/config/config.json` esiste già:
+  - **Se NON esiste:** copia `config.template.json` in `config.json`, genera automaticamente una password Admin casuale da 24 caratteri, salva solo il relativo hash Argon2id dentro `config.json` e stampa la password una sola volta su terminale per l'operatore.
+  - **Se ESISTE già:** lo lascia **completamente inalterato** (nessuna sovrascrittura).
+- **Validazione allo startup:** `AppConfig::fromFile()` esegue validazione fail-fast ad ogni bootstrap.
 
-### 4.2 Catalogo Completo Parametri / Variabili d'Ambiente (`.env.example` / Template SSOT)
+### 4.2 Catalogo Completo Parametri di Configurazione (`config.template.json` & Build FE)
 
-> Ogni parametro di configurazione o variabile d'ambiente dell'intero progetto deve essere censito qui.
-> L'AI sviluppatrice genererà il file template di configurazione (es. `backend/config/config.template.*` o `.env.example`) e lo schema di validazione fail-fast esattamente da questa tabella.
-
-| Variabile | Componente (`BE` / `FE` / `INFRA`) | Obbligatoria | Segreto? | Default / Esempio locale | Descrizione |
+| Parametro / Chiave JSON | Componente (`BE` / `FE` / `INFRA`) | Obbligatoria | Segreto? | Default / Esempio locale | Descrizione |
 |---|---|---|---|---|---|
-| `NODE_ENV` / `APP_ENV` | `BE` | Sì | No | `development` | Ambiente di esecuzione (`development`, `test`, `staging`, `production`) |
-| `PORT` | `BE` | Sì | No | `8000` | Porta HTTP del server backend |
-| `DATABASE_URL` | `BE` | Sì | Sì | `postgresql://app:app@localhost:5432/app_dev` | Connection string DB primario |
-| `CORS_ALLOWED_ORIGINS` | `BE` | Sì | No | `http://localhost:3000` | Lista origini CORS consentite separate da virgola |
-| `[JWT_SECRET / SESSION_SECRET]` | `BE` | Sì | Sì | `change-me-in-local-min-32-chars` | Chiave firma sessioni/token |
-| `[VITE_API_URL / NEXT_PUBLIC_API_URL]` | `FE` | Sì | No | `http://localhost:8000/api/v1` | URL pubblico API (mai inserire segreti qui) |
-| `[...]` | `[...]` | `[...]` | `[...]` | `[...]` | `[...]` |
+| `app.env` | `BE` | Sì | No | `development` | Ambiente (`development`, `test`, `production`) |
+| `app.base_url` | `BE` | Sì | No | `http://localhost:5173` | URL pubblico dell'app (usato in link email e CORS) |
+| `app.timezone` | `BE` | Sì | No | `Europe/Rome` | Timezone display di riferimento (DB sempre UTC) |
+| `database.host` | `BE` | Sì | No | `127.0.0.1` | Host MariaDB |
+| `database.port` | `BE` | Sì | No | `3306` | Porta MariaDB |
+| `database.name` | `BE` | Sì | No | `sprintdeck_dev` | Nome schema MariaDB |
+| `database.user` | `BE` | Sì | Sì | `sprintdeck` | Utente MariaDB |
+| `database.password` | `BE` | Sì | Sì | `change-me-local` | Password MariaDB |
+| `poker.polling_interval_seconds` | `BE` | Sì | No | `3` | Intervallo polling FE in secondi (`1..30`) |
+| `poker.offline_timeout_seconds` | `BE` | Sì | No | `15` | Soglia offline partecipante in secondi (`5..120`) |
+| `poker.session_expiration_days` | `BE` | Sì | No | `60` | Scadenza sessioni dall'ultimo accesso in giorni (`1..365`) |
+| `admin.username` | `BE` | Sì | No | `admin` | Username amministratore unico |
+| `admin.password_hash` | `BE` | Sì | Sì | `$argon2id$...` | Hash Argon2id autogenerato alla prima installazione |
+| `admin.session_ttl_hours` | `BE` | Sì | No | `8` | Durata sessione cookie admin in ore |
+| `security.cors_allowed_origins` | `BE` | Sì | No | `["http://localhost:5173"]` | Allowlist origini CORS |
+| `security.cookie_secure` | `BE` | Sì | No | `false` (`true` in prod) | Flag `Secure` sul cookie admin |
+| `mail.driver` | `BE` | Sì | No | `smtp` (`smtp` \| `mail` \| `null`) | Driver invio email Contatti (allineato a `LuigiFiorelli`) |
+| `mail.smtp_host` | `BE` | Cond. | No | `localhost` | Host server SMTP |
+| `mail.smtp_port` | `BE` | Cond. | No | `587` | Porta SMTP (`25`/`465`/`587`) |
+| `mail.smtp_encryption` | `BE` | Cond. | No | `tls` (`tls` \| `ssl` \| `none`) | Cifratura SMTP |
+| `mail.smtp_username` | `BE` | Cond. | Sì | `""` | Username SMTP (se autenticato) |
+| `mail.smtp_password` | `BE` | Cond. | Sì | `""` | Password SMTP (se autenticato) |
+| `mail.from_address` | `BE` | Sì | No | `noreply@example.com` | Indirizzo mittente email |
+| `mail.from_name` | `BE` | Sì | No | `SprintDeck` | Nome mittente email |
+| `mail.contact_recipient` | `BE` | Sì | No | `admin@example.com` | Destinatario messaggi pagina Contatti |
+| `VITE_API_BASE_URL` | `FE` | No | No | `/api/v1` | Base URL API lato build Vite (client-safe, mai segreti) |
 
 ---
 
 ## 5. Containerizzazione e Hardening Runtime
 
-> Se non usa container (es. CLI o PaaS buildpack), indicare `Non applicabile — [motivo]` o descrivere il runtime packaging.
-
-- **Strategia `Dockerfile`:**
-  - Build **multi-stage** (stage builder separato da stage runtime minimale, es. `alpine` / `distroless` / `slim`).
-  - Immagini base con versione pinnata (mai `:latest` in produzione).
-  - Esecuzione come **utente non-root** (`USER appuser`).
-  - `.dockerignore` configurato (esclude `.git`, `.env`, `node_modules`, test, artifact).
-  - `HEALTHCHECK` configurato verso `/health/live`.
-- **Risorse e limiti container (produzione):** `[es. Backend: 0.5–1 vCPU, 512MB–1GB RAM; limiti espliciti per evitare OOM host]`
+Non applicabile — l'applicazione gira nativamente su VPS Linux condiviso con Nginx + PHP-FPM + MariaDB senza Docker (`request.md` Sezione 9 e 10).
+Hardening runtime sul VPS:
+- Webroot Nginx puntata solo su `<target>/frontend/` e alias PHP-FPM solo su `<target>/backend/public/index.php` (le cartelle `backend/config/`, `backend/src/`, `backend/logs/`, `migrations/` restano completamente inaccessibili via HTTP).
+- Permessi file `backend/config/config.json`: `0640`; `backend/logs/`: `0750`.
 
 ---
 
 ## 6. Hosting, Networking e Infrastructure as Code (IaC)
 
-- **Approccio IaC / Configurazione dichiarativa:** `[es. Terraform / OpenTofu / Pulumi / Docker Compose prod + Caddy / PaaS config file (fly.toml, railway.json, vercel.json)]`
-- **Directory infrastruttura nel repository:** `[es. /infra]`
-- **Gestione stato IaC (se Terraform/Pulumi):** `[es. Remote state cifrato con lock | Non applicabile]`
+- **Approccio configurazione infrastruttura:** File di esempio/riferimento **manuali** in `infra/system-setup/` (es. `nginx-sprintdeck.conf.example`, `cron-cleanup.example`) — **mai** applicati automaticamente dall'installer per proteggere gli altri applicativi del VPS.
 - **Networking e Perimetro:**
-  - **DNS & TLS:** `[Certificati HTTPS automatici gestiti da Let's Encrypt / Cloudflare / PaaS con rinnovo automatico]`
-  - **Reverse Proxy / Load Balancer:** `[es. Caddy / Nginx / Traefik / Cloud ALB]`
-  - **Isolamento servizi interni:** `[Database, Redis e Worker non esposti su internet pubblico, raggiungibili solo su rete privata/VPC]`
-  - **Firewall / WAF / DDoS:** `[...]`
+  - **DNS & TLS:** Certificato HTTPS Let's Encrypt gestito da Certbot/Nginx sul VPS.
+  - **Reverse Proxy:** Nginx serve gli asset statici della SPA (con cache immutabile su `/assets/*` e fallback `/index.html`), inoltra `/api/v1/*` a `php8.3-fpm.sock`, e impone `client_max_body_size 128k` + security headers.
+  - **Isolamento DB:** MariaDB in ascolto esclusivamente su `127.0.0.1` / socket Unix locale (non esposto su internet).
 
 ---
 
 ## 7. Pipeline CI/CD
 
-- **Piattaforma CI/CD:** `[es. GitHub Actions | GitLab CI | Bitbucket Pipelines]`
-- **File di workflow:** `[es. .github/workflows/ci.yml, .github/workflows/deploy.yml]`
+- **Piattaforma CI/CD:** `GitHub Actions`
+- **File di workflow:** `.github/workflows/ci.yml`
 
 ### 7.1 Stage della pipeline CI (su ogni Push / Pull Request)
-1. **Checkout, Validazione Harness & Cache dipendenze** (`python harness/scripts/validate_harness.py --mode all` + install deterministico da lockfile: `--frozen-lockfile`)
-2. **Lint & Format check** (fail su errori)
-3. **Typecheck / Compilazione** (fail su errori)
-4. **Verifica Migrazioni DB (`up -> down -> up`):** su DB effimero in CI verifica che tutte le migrazioni siano idempotenti, retrocompatibili e reversibili tramite `up` e `down`
-5. **Unit & Integration Tests** (con DB di servizio effimero in CI)
-6. **Security Checks:** secret scanning + dependency vulnerability audit (SCA) + SAST (coerenti con il Preset di sicurezza in `security.md`)
-7. **Build Artefatti / Immagine Docker** (verifica build produzione)
+1. **Validazione Harness:** `python harness/scripts/validate_harness.py --mode all --require-approved`
+2. **Backend Quality & Security:** `composer install --no-interaction`, `php-cs-fixer --dry-run`, `phpstan analyse`, `composer audit`.
+3. **Database Migrations Verify (`up -> down -> up`):** contro service container `mariadb:10.11`, esecuzione `php backend/bin/migrate.php verify`.
+4. **Backend Tests:** `vendor/bin/phpunit` (Unit + Integration + Security 401/403/IDOR/XSS/SQLi).
+5. **Frontend Quality & Security:** `npm ci`, `npm run lint`, `npm run format:check`, `npm run typecheck`, `npm audit --audit-level=high`, `npm run test:unit`.
+6. **Build & Packaging Verification:** esecuzione `./build.sh --env test` e verifica contenuto `dist/` (solo archivio `.tar.gz` + `install.sh`, nessun file sciolto residuo).
 
-### 7.2 Stage della pipeline CD (su merge in `main` / tag release)
-1. Legge la **versione corrente dell'applicazione** (vedi `coding-standards.md`), costruisce e pubblica l'immagine/artefatto immutabile taggato con `v<version>` e `<git-sha>`
-2. Deploy su `staging` → esecuzione migrazioni DB → smoke test (`/health/ready` con verifica versione attesa + check E2E critico)
-3. Approvazione (automatica o manuale) → Deploy su `production` → migrazioni DB → smoke test post-deploy (verifica versione esposta)
+### 7.2 Stage CD / Rilascio
+Il rilascio sul VPS è manuale e controllato dall'operatore trasferendo il contenuto di `dist/` (`sprintdeck-<env>-v<version>.tar.gz` + `install.sh`) e lanciando `./install.sh` (vedi Sezione 8.1).
 
 ---
 
 ## 8. Strategia di Deploy, Migrazioni e Rollback
 
-### 8.1 Sistema di Deploy e Packaging (da `request.md` Sezione 9.1)
-- **Modalità scelta:** `[es. Pacchetto dist/ auto-installante (script build in root + archivio + installer non invasivo) | Container Docker + CI/CD | PaaS Git-push | Solo locale]`
-- **Script di build in root (se pacchetto `dist/`):**
-  - Comando default (produzione): `[es. ./build.sh | .\build.ps1]`
-  - Comando ambiente `test`: `[es. ./build.sh --env test | .\build.ps1 -Env test]`
-  - Flusso obbligatorio: pulizia `dist/` in root → build completa BE + FE → copia artefatti in `dist/` → creazione archivio compresso ed eliminazione dei file sciolti → copia dello script di installazione completo dentro `dist/`.
-- **Script di installazione in `dist/` (se pacchetto `dist/`):**
-  - Comando: `[es. ./install.sh | .\install.ps1]`
-  - Azioni: scompatta l'archivio, copia i file utili nella directory target, **crea le configurazioni di sistema/app solo se non esistono** (lasciando **inalterate** quelle già presenti), esegue le eventuali migrazioni DB e riavvia/ricarica i servizi applicativi/proxy utili (`[es. servizio app, nginx]`).
-  - **Confine rigoroso sui file di sistema:** l'installer **non modifica mai file di sistema condivisi** (es. configurazioni `nginx`, unit `systemd`, firewall) per garantire la convivenza di più applicativi sullo stesso server. Eventuali configurazioni o modifiche ai file di sistema vanno eseguite **a mano** oppure tramite **script dedicati separati** (`[es. infra/system-setup/ | Non applicabile]`) lanciati sempre manualmente e consapevolmente dall'operatore.
+### 8.1 Sistema di Deploy e Packaging (da `request.md` Sezione 9.1 — `ADR-008`)
+- **Modalità scelta:** **Pacchetto `dist/` auto-installante** (Script di build in root + Archivio compresso + Installer non invasivo).
+- **Script di build in root:**
+  - Linux/macOS/CI: `./build.sh` (default `production`) | `./build.sh --env test` (build `test`)
+  - Windows PowerShell: `.\build.ps1` (default `production`) | `.\build.ps1 -Env test` (build `test`)
+  - **Flusso obbligatorio dello script di build:**
+    1. Legge `VERSION` e determina ambiente (`production` default, oppure `test`).
+    2. Pulisce completamente la cartella `dist/` nella root del progetto.
+    3. Compila il Frontend (`npm --prefix frontend ci && npm --prefix frontend run build`) e prepara il Backend (`composer --working-dir=backend install --no-dev --optimize-autoloader`, escludendo `config/config.json`, `tests/`, `logs/`).
+    4. Copia artefatti BE, FE, `migrations/`, `VERSION`, `changelog.json` in una staging dir dentro `dist/`.
+    5. Crea l'archivio compresso `dist/sprintdeck-<env>-v<version>.tar.gz` e **cancella tutti i file sciolti** da `dist/`.
+    6. Copia lo script di installazione completo `scripts/install.sh` in `dist/install.sh`.
+- **Script di installazione in `dist/`:**
+  - Comando sul VPS: `./install.sh [--target /var/www/sprintdeck] [--skip-reload]`
+  - Azioni:
+    1. Verifica prerequisiti (`php`, `tar`, estensione `pdo_mysql`).
+    2. Scompatta l'archivio `sprintdeck-*.tar.gz` nella directory target (creando un backup automatico della release precedente per rollback rapido).
+    3. **Configurazione non distruttiva:** verifica se `<target>/backend/config/config.json` esiste già: se **non esiste**, lo crea da `config.template.json` generando una password admin casuale (hash Argon2id salvato in `config.json`, password stampata 1 sola volta); se **esiste già**, lo lascia **inalterato**.
+    4. Esegue `php <target>/backend/bin/migrate.php up` (solo se il DB è già raggiungibile/configurato, altrimenti informa l'operatore di completare le credenziali DB in `config.json` e rilanciare `migrate.php up`).
+    5. Esegue eventuale `reload` leggero di `nginx` / `php-fpm` solo se richiesto/consentito (`systemctl reload`), senza toccare alcun file di configurazione di sistema.
+  - **Confine rigoroso sui file di sistema:** `install.sh` **non modifica mai** `/etc/nginx/*`, `/etc/systemd/*`, `/etc/php/*` o `/etc/cron*`. I template di configurazione Nginx e cron per la prima messa in esercizio sono forniti separatamente in `infra/system-setup/` per esecuzione manuale consapevole.
 
 ### 8.2 Rilascio, Migrazioni DB e Rollback
-- **Strategia di rilascio:** `[es. Rolling update | Blue-Green | Atomic deploy PaaS | Pacchetto dist/ su VPS]`
-- **Migrazioni DB in sicurezza:** `[Migrazioni idempotenti e retrocompatibili (pattern expand-and-contract) con script up/down espliciti (vedi database-schema.md); backup snapshot automatico pre-migrazione in produzione]`
-- **Procedura di Rollback:**
-  - Applicazione: `[Ri-deploy istantaneo del tag immagine precedente <prev-git-sha>, garantito compatibile grazie alle migrazioni retrocompatibili]`
-  - Database: `[Esecuzione dello script down della migrazione se strettamente necessario e senza perdita dati, oppure forward-fix / ripristino PITR]`
-  - **Tempo massimo target di rollback:** `[es. < 5 minuti]`
+- **Strategia di rilascio:** Estrazione atomica del pacchetto `dist/` sul VPS con conservazione del backup della release precedente in `<target>/.releases-backup/`.
+- **Migrazioni DB in sicurezza:** Migrazioni SQL idempotenti e retrocompatibili (`up`/`down` in `migrations/`); backup `mysqldump` raccomandato prima di ogni upgrade maggiore.
+- **Procedura di Rollback:** Ripristino directory release precedente da backup + eventuale `php backend/bin/migrate.php down` se necessario; tempo target `< 5 minuti`.
 
 ---
 
 ## 9. Scalabilità, Resilienza, Backup e Disaster Recovery
 
-- **Strategia di scaling:** `[es. Scaling verticale iniziale + applicazione stateless pronta a scaling orizzontale (N repliche dietro LB)]`
-- **Backup automatici:**
-  - Database: `[Frequenza giornaliera + WAL/PITR, retention 14–30 giorni, copia cifrata off-site/altra region]`
-  - Object Storage: `[Versioning abilitato + lifecycle policy]`
-  - **Test periodico di ripristino:** `[Verifica ripristino backup almeno trimestrale in ambiente isolato]`
-- **Obiettivi RPO / RTO:** `[Coerenti con database-schema.md: es. RPO <= 1h, RTO <= 4h]`
+- **Strategia di scaling:** Applicazione backend stateless (stato in MariaDB), dimensionata per 1–100 utenti su singolo VPS.
+- **Backup automatici:** Script cron `mysqldump` giornaliero cifrato (template in `infra/system-setup/backup-db.sh.example`), retention 14–30 giorni.
+- **Obiettivi RPO / RTO:** `RPO <= 24h`, `RTO <= 2h`.
 
 ---
 
 ## 10. Osservabilità (Logging, Metriche, Tracing e Alerting)
 
-- **Log centralizzati:** `[es. stdout JSON raccolto da provider / Grafana Loki / Better Stack / CloudWatch; retention 30–90gg]`
-- **Metriche chiave (RED / USE):**
-  - Applicazione: Request rate, Error rate (5xx), Latency p50/p95/p99, Queue depth & job failure rate
-  - Infrastruttura: CPU, RAM, Disk usage, DB connections/slow queries
-- **Error Tracking & APM:** `[es. Sentry / OpenTelemetry]`
-- **Uptime Monitoring esterno:** `[es. Better Stack / UptimeRobot su /health/ready ogni 1–5 min]`
-- **Regole di Alerting minime:**
+- **Log applicativi:** `backend/logs/app.log` in JSON strutturato (rotazione giornaliera Monolog `RotatingFileHandler`, retention 30 giorni) + access/error log Nginx.
+- **Metriche di prodotto e utilizzo:** Consultabili direttamente nella Dashboard Admin (`/admin`) alimentata da `sessions`, `participants`, `votes`, `contact_messages` e `audit_logs`.
+- **Uptime Monitoring:** Check esterno opzionale (es. UptimeRobot gratuito) su `GET /api/v1/health/ready` ogni 5 minuti.
 
 | Condizione di Alert | Soglia | Severità | Canale notifica |
 |---|---|---|---|
-| Endpoint `/health/ready` down | `> 2 check consecutivi falliti` | Critica | `[Email / Slack / Telegram]` |
-| Tasso errori `5xx` | `> 2% per 5 min` | Alta | `[...]` |
-| Latenza API `p95` | `> 1000ms per 10 min` | Media | `[...]` |
-| Spazio disco DB / Host | `> 80%` | Alta | `[...]` |
-| Fallimento backup automatico | `Qualsiasi fallimento` | Critica | `[...]` |
+| Endpoint `/api/v1/health/ready` down | `> 2 check consecutivi falliti` | Critica | Email amministratore |
+| Fallimento invio email Contatti | `email_sent = 0` | Media | Evidenziato in Dashboard Admin + log JSON |
+| Spazio disco VPS | `> 85%` | Alta | Monitoring standard VPS |
 
 ---
 
 ## 11. Stima Costi e FinOps
 
-- **Budget target (da `request.md`):** [...]
-- **Stima costi mensili previsti:**
+- **Budget target (da `request.md`):** `< 30–50 €/mese` (VPS già disponibile, zero costi aggiuntivi per servizi terzi).
 
 | Componente | Servizio / Piano | Costo stimato/mese | Note |
 |---|---|---|---|
-| Compute (Backend/FE) | `[...]` | `[...]` | `[...]` |
-| Database / Cache / Storage | `[...]` | `[...]` | `[...]` |
-| Servizi esterni (Email, AI, Monitoring) | `[...]` | `[...]` | `[...]` |
-| **Totale stimato** | — | **`[...]`** | `[Allineato al budget? Sì/No]` |
-
-- **Budget Alerts:** `[Avvisi automatici al 50%, 80%, 100% della soglia mensile su cloud provider e provider AI/esterni]`
+| Compute + DB + Email | VPS Linux esistente (Nginx + PHP-FPM + MariaDB) | `0 €` aggiuntivi | Infrastruttura già attiva |
+| CI/CD | GitHub Actions (free tier) | `0 €` | Inclusa nel repository |
+| **Totale stimato** | — | **`0 €` aggiuntivi** | Allineato al budget: **Sì** |
 
 ---
 
 ## 12. Questioni Aperte
 
-- [ ] [...]
+Nessuna questione aperta bloccante.

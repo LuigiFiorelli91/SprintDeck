@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SprintDeck — Planning Poker (AI Wireframe: Dashboard Admin)</title>
+  <style>
+    :root {
+      --bg-canvas: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --border: #E2E8F0;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --brand: #4F46E5;
+      --danger: #DC2626;
+      --success: #16A34A;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, system-ui, sans-serif; background: var(--bg-canvas); color: var(--text-primary); }
+    .shell { display: grid; grid-template-columns: 230px 1fr; min-height: 100vh; }
+    .nav { background: var(--bg-surface); border-right: 1px solid var(--border); padding: 20px 16px; display: flex; flex-direction: column; gap: 6px; }
+    .nav-item { padding: 9px 12px; border-radius: 8px; font-size: 14px; color: var(--text-secondary); }
+    .nav-item.active { background: #EEF2FF; color: var(--brand); font-weight: 600; }
+    .content { padding: 24px 32px; display: flex; flex-direction: column; gap: 20px; }
+    .header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .kpi-label { font-size: 12px; color: var(--text-secondary); }
+    .kpi-val { font-size: 26px; font-weight: 700; margin-top: 4px; font-family: monospace; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { background: var(--bg-subtle); font-weight: 600; color: var(--text-secondary); }
+    .btn { border: 1px solid var(--border); background: var(--bg-surface); border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 500; cursor: pointer; }
+    .btn-danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+    .pill { padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+    .pill-ok { background: #DCFCE7; color: #166534; }
+    .pill-warn { background: #FEF3C7; color: #92400E; }
+    @media (max-width: 900px) { .shell { grid-template-columns: 1fr; } .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="nav">
+      <div style="font-weight:700;font-size:16px;margin-bottom:14px;">SprintDeck Admin</div>
+      <div class="nav-item active">Panoramica & KPI</div>
+      <div class="nav-item">Sessioni</div>
+      <div class="nav-item">Messaggi Contatti (2)</div>
+      <div class="nav-item">Audit Log</div>
+      <div style="margin-top:auto;"><button class="btn" style="width:100%;">Esci (Logout)</button></div>
+    </aside>
+
+    <main class="content">
+      <div class="header">
+        <div>
+          <h1 style="margin:0;font-size:24px;">Dashboard Amministrativa</h1>
+          <div style="font-size:13px;color:var(--text-secondary);">Statistiche di utilizzo, pulizia sessioni scadute (60 gg) e messaggi ricevuti</div>
+        </div>
+        <button class="btn btn-danger">Pulisci sessioni scadute (4)</button>
+      </div>
+
+      <section class="kpi-grid">
+        <div class="card"><div class="kpi-label">Sessioni totali</div><div class="kpi-val">148</div></div>
+        <div class="card"><div class="kpi-label">Partecipanti (ingressi)</div><div class="kpi-val">812</div></div>
+        <div class="card"><div class="kpi-label">Voti espressi</div><div class="kpi-val">3.490</div></div>
+        <div class="card"><div class="kpi-label">Messaggi non letti</div><div class="kpi-val">2</div></div>
+      </section>
+
+      <section class="card">
+        <h2 style="margin:0 0 12px;font-size:16px;">Sessioni recenti</h2>
+        <table>
+          <thead><tr><th>ID</th><th>Titolo</th><th>Modalità</th><th>Partecipanti</th><th>Ultima attività</th><th>Stato</th></tr></thead>
+          <tbody>
+            <tr><td>#148</td><td>Sprint 24 — Refinement Backend</td><td>Completa</td><td>5</td><td>2026-12-06 21:42</td><td><span class="pill pill-ok">Attiva</span></td></tr>
+            <tr><td>#147</td><td>Stima Bugfix Mobile</td><td>Semplificata</td><td>3</td><td>2026-12-06 18:15</td><td><span class="pill pill-ok">Attiva</span></td></tr>
+            <tr><td>#92</td><td>Q3 Planning Legacy</td><td>Completa</td><td>7</td><td>2026-09-20 11:04</td><td><span class="pill pill-warn">Scaduta</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

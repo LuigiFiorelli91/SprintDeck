@@ -1,0 +1,46 @@
+{
+  "name": "sprintdeck/planning-poker-backend",
+  "description": "SprintDeck — Planning Poker Online REST API Backend",
+  "type": "project",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.3",
+    "ext-json": "*",
+    "ext-mbstring": "*",
+    "ext-openssl": "*",
+    "ext-pdo": "*",
+    "ext-pdo_mysql": "*",
+    "monolog/monolog": "^3.7",
+    "phpmailer/phpmailer": "^7.0",
+    "ramsey/uuid": "^4.7",
+    "slim/psr7": "^1.7",
+    "slim/slim": "^4.14"
+  },
+  "require-dev": {
+    "friendsofphp/php-cs-fixer": "^3.64",
+    "phpstan/phpstan": "^1.12",
+    "phpunit/phpunit": "^11.4"
+  },
+  "autoload": {
+    "psr-4": {
+      "SprintDeck\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "SprintDeck\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "lint": "php-cs-fixer fix --dry-run --diff",
+    "format": "php-cs-fixer fix",
+    "typecheck": "phpstan analyse --no-progress",
+    "test:unit": "phpunit --testsuite Unit",
+    "test:integration": "phpunit --testsuite Integration",
+    "test": "phpunit"
+  },
+  "config": {
+    "optimize-autoloader": true,
+    "sort-packages": true
+  }
+}

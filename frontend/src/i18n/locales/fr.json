@@ -1,0 +1,11 @@
+{
+  "brand": {
+    "name": "SprintDeck",
+    "subtitle": "Planning Poker en ligne"
+  },
+  "home": {
+    "heroTitle": "Estimez vos sprints avec le Planning Poker en temps réel",
+    "heroLead": "Créez une salle en quelques secondes, partagez le lien avec votre équipe et votez sans inscription.",
+    "createCta": "Créer une nouvelle session"
+  }
+}

@@ -1,0 +1,13 @@
+[
+  {
+    "version": "0.1.0",
+    "date": "2026-12-06",
+    "title": "Bootstrap iniziale SprintDeck — Planning Poker",
+    "changes": [
+      "Inizializzata struttura monorepo (backend PHP 8.3 Slim 4 + frontend React 19 TypeScript Vite).",
+      "Configurato sistema di configurazione JSON non distruttivo (backend/config/config.template.json) con validazione fail-fast.",
+      "Implementati endpoint operativi /api/v1/health/live, /api/v1/health/ready, /api/v1/config/public e /api/v1/changelog.",
+      "Configurati linter, formatter, typechecker, test runner e pipeline CI GitHub Actions."
+    ]
+  }
+]

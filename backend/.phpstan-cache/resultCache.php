@@ -1,0 +1,3328 @@
+<?php declare(strict_types = 1);
+
+return [
+	'lastFullAnalysisTime' => 1796592714,
+	'meta' => array (
+  'cacheVersion' => 'v12-linesToIgnore',
+  'phpstanVersion' => '1.12.34',
+  'phpVersion' => 80508,
+  'projectConfig' => '{parameters: {level: 8, paths: [C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src, C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests], tmpDir: C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\.phpstan-cache}}',
+  'analysedPaths' => 
+  array (
+    0 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src',
+    1 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests',
+  ),
+  'scannedFiles' => 
+  array (
+  ),
+  'composerLocks' => 
+  array (
+    'C:/Users/luigi/Documents/Lavoro/Progetti/PlanningPoker/backend/composer.lock' => '18e0c3f9143403dbd025a987ea9d8b4869c2c14a',
+  ),
+  'composerInstalled' => 
+  array (
+    'C:/Users/luigi/Documents/Lavoro/Progetti/PlanningPoker/backend/vendor/composer/installed.php' => 
+    array (
+      'versions' => 
+      array (
+        'brick/math' => 
+        array (
+          'pretty_version' => '1.0.0',
+          'version' => '1.0.0.0',
+          'reference' => '2effe05d2177c451b86c6a073196a4034c02f211',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../brick/math',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => false,
+        ),
+        'clue/ndjson-react' => 
+        array (
+          'pretty_version' => 'v1.3.0',
+          'version' => '1.3.0.0',
+          'reference' => '392dc165fce93b5bb5c637b67e59619223c931b0',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../clue/ndjson-react',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'composer/pcre' => 
+        array (
+          'pretty_version' => '3.3.2',
+          'version' => '3.3.2.0',
+          'reference' => 'b2bed4734f0cc156ee1fe9c0da2550420d99a21e',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/./pcre',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'composer/semver' => 
+        array (
+          'pretty_version' => '3.6.0',
+          'version' => '3.6.0.0',
+          'reference' => 'd92543b7ede9c4ec6b59853cefb061e39866d2cf',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/./semver',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'composer/xdebug-handler' => 
+        array (
+          'pretty_version' => '3.1.0',
+          'version' => '3.1.0.0',
+          'reference' => '9ade436e94b5a869a88b8306d993c25538d3b478',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/./xdebug-handler',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'ergebnis/agent-detector' => 
+        array (
+          'pretty_version' => '3.0.0',
+          'version' => '3.0.0.0',
+          'reference' => 'd1a9b8d9fd33a5deaff5b56b7378105dae63bb9b',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../ergebnis/agent-detector',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'evenement/evenement' => 
+        array (
+          'pretty_version' => 'v3.0.2',
+          'version' => '3.0.2.0',
+          'reference' => '0a16b0d71ab13284339abb99d9d2bd813640efbc',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../evenement/evenement',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'fidry/cpu-core-counter' => 
+        array (
+          'pretty_version' => '1.5.0',
+          'version' => '1.5.0.0',
+          'reference' => '89ae8704b52a5a762789503878ed632fc172b3cc',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../fidry/cpu-core-counter',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'fig/http-message-util' => 
+        array (
+          'pretty_version' => '1.1.5',
+          'version' => '1.1.5.0',
+          'reference' => '9d94dc0154230ac39e5bf89398b324a86f63f765',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../fig/http-message-util',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => false,
+        ),
+        'friendsofphp/php-cs-fixer' => 
+        array (
+          'pretty_version' => 'v3.95.33',
+          'version' => '3.95.33.0',
+          'reference' => '394e006ff0e28bcd84418aa5685ca62ac94f53be',
+          'type' => 'application',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../friendsofphp/php-cs-fixer',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'monolog/monolog' => 
+        array (
+          'pretty_version' => '3.13.0',
+          'version' => '3.13.0.0',
+          'reference' => '1f5f55bb4a9a230ff6d8a4ceccea31d10b0142ac',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../monolog/monolog',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => false,
+        ),
+        'myclabs/deep-copy' => 
+        array (
+          'pretty_version' => '1.14.0',
+          'version' => '1.14.0.0',
+          'reference' => '8680aa248f8e07bc8fb43f56f0f5fc77a0c96aae',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../myclabs/deep-copy',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'nikic/fast-route' => 
+        array (
+          'pretty_version' => '1.4.0',
+          'version' => '1.4.0.0',
+          'reference' => 'e3febd71f3b51ff318f696a37d96e82ce6eaa8de',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../nikic/fast-route',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => false,
+        ),
+        'nikic/php-parser' => 
+        array (
+          'pretty_version' => 'v5.10.0',
+          'version' => '5.10.0.0',
+          'reference' => '95d3450d7b8421795182fb4e310aa3c949423fa7',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../nikic/php-parser',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'phar-io/manifest' => 
+        array (
+          'pretty_version' => '2.0.4',
+          'version' => '2.0.4.0',
+          'reference' => '54750ef60c58e43759730615a392c31c80e23176',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../phar-io/manifest',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'phar-io/version' => 
+        array (
+          'pretty_version' => '3.2.1',
+          'version' => '3.2.1.0',
+          'reference' => '4f7fd7836c6f332bb2933569e566a0d6c4cbed74',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../phar-io/version',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'phpmailer/phpmailer' => 
+        array (
+          'pretty_version' => 'v7.4.1',
+          'version' => '7.4.1.0',
+          'reference' => '4ddb1d8485a4216f8a97beaf185361669c619dc2',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../phpmailer/phpmailer',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => false,
+        ),
+        'phpstan/phpstan' => 
+        array (
+          'pretty_version' => '1.12.34',
+          'version' => '1.12.34.0',
+          'reference' => '4dd89ca7aa30fdc6760be21550d583bcc32e8476',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../phpstan/phpstan',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'phpunit/php-code-coverage' => 
+        array (
+          'pretty_version' => '11.0.12',
+          'version' => '11.0.12.0',
+          'reference' => '2c1ed04922802c15e1de5d7447b4856de949cf56',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../phpunit/php-code-coverage',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'phpunit/php-file-iterator' => 
+        array (
+          'pretty_version' => '5.1.1',
+          'version' => '5.1.1.0',
+          'reference' => '2f3a64888c814fc235386b7387dd5b5ed92ad903',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../phpunit/php-file-iterator',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'phpunit/php-invoker' => 
+        array (
+          'pretty_version' => '5.0.1',
+          'version' => '5.0.1.0',
+          'reference' => 'c1ca3814734c07492b3d4c5f794f4b0995333da2',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../phpunit/php-invoker',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'phpunit/php-text-template' => 
+        array (
+          'pretty_version' => '4.0.1',
+          'version' => '4.0.1.0',
+          'reference' => '3e0404dc6b300e6bf56415467ebcb3fe4f33e964',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../phpunit/php-text-template',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'phpunit/php-timer' => 
+        array (
+          'pretty_version' => '7.0.1',
+          'version' => '7.0.1.0',
+          'reference' => '3b415def83fbcb41f991d9ebf16ae4ad8b7837b3',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../phpunit/php-timer',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'phpunit/phpunit' => 
+        array (
+          'pretty_version' => '11.5.58',
+          'version' => '11.5.58.0',
+          'reference' => 'c14b3145a2fcfa5dd9b25ee999ce2ba5933adf6f',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../phpunit/phpunit',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'psr/container' => 
+        array (
+          'pretty_version' => '2.0.2',
+          'version' => '2.0.2.0',
+          'reference' => 'c71ecc56dfe541dbd90c5360474fbc405f8d5963',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../psr/container',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => false,
+        ),
+        'psr/event-dispatcher' => 
+        array (
+          'pretty_version' => '1.0.0',
+          'version' => '1.0.0.0',
+          'reference' => 'dbefd12671e8a14ec7f180cab83036ed26714bb0',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../psr/event-dispatcher',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'psr/event-dispatcher-implementation' => 
+        array (
+          'dev_requirement' => true,
+          'provided' => 
+          array (
+            0 => '1.0',
+          ),
+        ),
+        'psr/http-factory' => 
+        array (
+          'pretty_version' => '1.1.0',
+          'version' => '1.1.0.0',
+          'reference' => '2b4765fddfe3b508ac62f829e852b1501d3f6e8a',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../psr/http-factory',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => false,
+        ),
+        'psr/http-factory-implementation' => 
+        array (
+          'dev_requirement' => false,
+          'provided' => 
+          array (
+            0 => '^1.0',
+          ),
+        ),
+        'psr/http-message' => 
+        array (
+          'pretty_version' => '2.0',
+          'version' => '2.0.0.0',
+          'reference' => '402d35bcb92c70c026d1a6a9883f06b2ead23d71',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../psr/http-message',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => false,
+        ),
+        'psr/http-message-implementation' => 
+        array (
+          'dev_requirement' => false,
+          'provided' => 
+          array (
+            0 => '^1.0 || ^2.0',
+          ),
+        ),
+        'psr/http-server-handler' => 
+        array (
+          'pretty_version' => '1.0.2',
+          'version' => '1.0.2.0',
+          'reference' => '84c4fb66179be4caaf8e97bd239203245302e7d4',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../psr/http-server-handler',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => false,
+        ),
+        'psr/http-server-middleware' => 
+        array (
+          'pretty_version' => '1.0.2',
+          'version' => '1.0.2.0',
+          'reference' => 'c1481f747daaa6a0782775cd6a8c26a1bf4a3829',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../psr/http-server-middleware',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => false,
+        ),
+        'psr/log' => 
+        array (
+          'pretty_version' => '3.0.2',
+          'version' => '3.0.2.0',
+          'reference' => 'f16e1d5863e37f8d8c2a01719f5b34baa2b714d3',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../psr/log',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => false,
+        ),
+        'psr/log-implementation' => 
+        array (
+          'dev_requirement' => false,
+          'provided' => 
+          array (
+            0 => '1.0|2.0|3.0',
+            1 => '3.0.0',
+          ),
+        ),
+        'ralouphie/getallheaders' => 
+        array (
+          'pretty_version' => '3.0.3',
+          'version' => '3.0.3.0',
+          'reference' => '120b605dfeb996808c31b6477290a714d356e822',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../ralouphie/getallheaders',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => false,
+        ),
+        'ramsey/collection' => 
+        array (
+          'pretty_version' => '2.1.1',
+          'version' => '2.1.1.0',
+          'reference' => '344572933ad0181accbf4ba763e85a0306a8c5e2',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../ramsey/collection',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => false,
+        ),
+        'ramsey/uuid' => 
+        array (
+          'pretty_version' => '4.10.0',
+          'version' => '4.10.0.0',
+          'reference' => 'f9aa3efc8015fcbc013d84d699583b268ccb593a',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../ramsey/uuid',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => false,
+        ),
+        'react/cache' => 
+        array (
+          'pretty_version' => 'v1.2.0',
+          'version' => '1.2.0.0',
+          'reference' => 'd47c472b64aa5608225f47965a484b75c7817d5b',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../react/cache',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'react/child-process' => 
+        array (
+          'pretty_version' => 'v0.6.7',
+          'version' => '0.6.7.0',
+          'reference' => '970f0e71945556422ee4570ccbabaedc3cf04ad3',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../react/child-process',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'react/dns' => 
+        array (
+          'pretty_version' => 'v1.14.0',
+          'version' => '1.14.0.0',
+          'reference' => '7562c05391f42701c1fccf189c8225fece1cd7c3',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../react/dns',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'react/event-loop' => 
+        array (
+          'pretty_version' => 'v1.6.0',
+          'version' => '1.6.0.0',
+          'reference' => 'ba276bda6083df7e0050fd9b33f66ad7a4ac747a',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../react/event-loop',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'react/promise' => 
+        array (
+          'pretty_version' => 'v3.3.0',
+          'version' => '3.3.0.0',
+          'reference' => '23444f53a813a3296c1368bb104793ce8d88f04a',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../react/promise',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'react/socket' => 
+        array (
+          'pretty_version' => 'v1.17.0',
+          'version' => '1.17.0.0',
+          'reference' => 'ef5b17b81f6f60504c539313f94f2d826c5faa08',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../react/socket',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'react/stream' => 
+        array (
+          'pretty_version' => 'v1.4.0',
+          'version' => '1.4.0.0',
+          'reference' => '1e5b0acb8fe55143b5b426817155190eb6f5b18d',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../react/stream',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'rhumsaa/uuid' => 
+        array (
+          'dev_requirement' => false,
+          'replaced' => 
+          array (
+            0 => '4.10.0',
+          ),
+        ),
+        'sebastian/cli-parser' => 
+        array (
+          'pretty_version' => '3.0.2',
+          'version' => '3.0.2.0',
+          'reference' => '15c5dd40dc4f38794d383bb95465193f5e0ae180',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../sebastian/cli-parser',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'sebastian/code-unit' => 
+        array (
+          'pretty_version' => '3.0.3',
+          'version' => '3.0.3.0',
+          'reference' => '54391c61e4af8078e5b276ab082b6d3c54c9ad64',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../sebastian/code-unit',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'sebastian/code-unit-reverse-lookup' => 
+        array (
+          'pretty_version' => '4.0.1',
+          'version' => '4.0.1.0',
+          'reference' => '183a9b2632194febd219bb9246eee421dad8d45e',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../sebastian/code-unit-reverse-lookup',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'sebastian/comparator' => 
+        array (
+          'pretty_version' => '6.3.3',
+          'version' => '6.3.3.0',
+          'reference' => '2c95e1e86cb8dd41beb8d502057d1081ccc8eca9',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../sebastian/comparator',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'sebastian/complexity' => 
+        array (
+          'pretty_version' => '4.0.1',
+          'version' => '4.0.1.0',
+          'reference' => 'ee41d384ab1906c68852636b6de493846e13e5a0',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../sebastian/complexity',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'sebastian/diff' => 
+        array (
+          'pretty_version' => '6.0.2',
+          'version' => '6.0.2.0',
+          'reference' => 'b4ccd857127db5d41a5b676f24b51371d76d8544',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../sebastian/diff',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'sebastian/environment' => 
+        array (
+          'pretty_version' => '7.2.1',
+          'version' => '7.2.1.0',
+          'reference' => 'a5c75038693ad2e8d4b6c15ba2403532647830c4',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../sebastian/environment',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'sebastian/exporter' => 
+        array (
+          'pretty_version' => '6.3.2',
+          'version' => '6.3.2.0',
+          'reference' => '70a298763b40b213ec087c51c739efcaa90bcd74',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../sebastian/exporter',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'sebastian/global-state' => 
+        array (
+          'pretty_version' => '7.0.2',
+          'version' => '7.0.2.0',
+          'reference' => '3be331570a721f9a4b5917f4209773de17f747d7',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../sebastian/global-state',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'sebastian/lines-of-code' => 
+        array (
+          'pretty_version' => '3.0.1',
+          'version' => '3.0.1.0',
+          'reference' => 'd36ad0d782e5756913e42ad87cb2890f4ffe467a',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../sebastian/lines-of-code',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'sebastian/object-enumerator' => 
+        array (
+          'pretty_version' => '6.0.1',
+          'version' => '6.0.1.0',
+          'reference' => 'f5b498e631a74204185071eb41f33f38d64608aa',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../sebastian/object-enumerator',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'sebastian/object-reflector' => 
+        array (
+          'pretty_version' => '4.0.1',
+          'version' => '4.0.1.0',
+          'reference' => '6e1a43b411b2ad34146dee7524cb13a068bb35f9',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../sebastian/object-reflector',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'sebastian/recursion-context' => 
+        array (
+          'pretty_version' => '6.0.3',
+          'version' => '6.0.3.0',
+          'reference' => 'f6458abbf32a6c8174f8f26261475dc133b3d9dc',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../sebastian/recursion-context',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'sebastian/type' => 
+        array (
+          'pretty_version' => '5.1.3',
+          'version' => '5.1.3.0',
+          'reference' => 'f77d2d4e78738c98d9a68d2596fe5e8fa380f449',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../sebastian/type',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'sebastian/version' => 
+        array (
+          'pretty_version' => '5.0.2',
+          'version' => '5.0.2.0',
+          'reference' => 'c687e3387b99f5b03b6caa64c74b63e2936ff874',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../sebastian/version',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'slim/psr7' => 
+        array (
+          'pretty_version' => '1.8.1',
+          'version' => '1.8.1.0',
+          'reference' => '439b6215fdd8314507c50c13a8aed4c1e50ee1f2',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../slim/psr7',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => false,
+        ),
+        'slim/slim' => 
+        array (
+          'pretty_version' => '4.16.1',
+          'version' => '4.16.1.0',
+          'reference' => 'a5deedcc6f62536ea7d0e4a0eca4311e3065091d',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../slim/slim',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => false,
+        ),
+        'staabm/side-effects-detector' => 
+        array (
+          'pretty_version' => '1.0.5',
+          'version' => '1.0.5.0',
+          'reference' => 'd8334211a140ce329c13726d4a715adbddd0a163',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../staabm/side-effects-detector',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'symfony/console' => 
+        array (
+          'pretty_version' => 'v8.2.0',
+          'version' => '8.2.0.0',
+          'reference' => 'ea1860277087a43c75a02591d71a5a217682f494',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../symfony/console',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'symfony/deprecation-contracts' => 
+        array (
+          'pretty_version' => 'v3.8.1',
+          'version' => '3.8.1.0',
+          'reference' => 'feb1edf4e546af3b85c5caebe8359a20db230ca3',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../symfony/deprecation-contracts',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'symfony/event-dispatcher' => 
+        array (
+          'pretty_version' => 'v8.2.0',
+          'version' => '8.2.0.0',
+          'reference' => 'b18c4241475a44e262ceee9066eac8927324a64c',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../symfony/event-dispatcher',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'symfony/event-dispatcher-contracts' => 
+        array (
+          'pretty_version' => 'v3.8.1',
+          'version' => '3.8.1.0',
+          'reference' => '658e29751424da3ef4758c60f769e59d1b2981eb',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../symfony/event-dispatcher-contracts',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'symfony/event-dispatcher-implementation' => 
+        array (
+          'dev_requirement' => true,
+          'provided' => 
+          array (
+            0 => '2.0|3.0',
+          ),
+        ),
+        'symfony/filesystem' => 
+        array (
+          'pretty_version' => 'v8.2.0',
+          'version' => '8.2.0.0',
+          'reference' => '3225b1890286c7f8f1b48aac013e8762b97679e7',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../symfony/filesystem',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'symfony/finder' => 
+        array (
+          'pretty_version' => 'v8.2.0',
+          'version' => '8.2.0.0',
+          'reference' => '79610bbc37de349047f9a85676f6aa5ce4308e51',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../symfony/finder',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'symfony/options-resolver' => 
+        array (
+          'pretty_version' => 'v8.2.0',
+          'version' => '8.2.0.0',
+          'reference' => '0a2aa769aced59924bbf5a370aa3def83c836a0f',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../symfony/options-resolver',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'symfony/polyfill-ctype' => 
+        array (
+          'pretty_version' => 'v1.37.0',
+          'version' => '1.37.0.0',
+          'reference' => '141046a8f9477948ff284fa65be2095baafb94f2',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../symfony/polyfill-ctype',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'symfony/polyfill-intl-grapheme' => 
+        array (
+          'pretty_version' => 'v1.44.1',
+          'version' => '1.44.1.0',
+          'reference' => '68f4e4ee12c3f5195dc32ba01e9a2fb56c998ea9',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../symfony/polyfill-intl-grapheme',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'symfony/polyfill-intl-normalizer' => 
+        array (
+          'pretty_version' => 'v1.43.0',
+          'version' => '1.43.0.0',
+          'reference' => 'ebd57ccc7edb93d632e184efbe7693d2517bab3b',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../symfony/polyfill-intl-normalizer',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'symfony/polyfill-mbstring' => 
+        array (
+          'pretty_version' => 'v1.44.1',
+          'version' => '1.44.1.0',
+          'reference' => '405fab322b57b5de45db8af1b1ef00d2190c8637',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../symfony/polyfill-mbstring',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'symfony/polyfill-php80' => 
+        array (
+          'pretty_version' => 'v1.43.0',
+          'version' => '1.43.0.0',
+          'reference' => '9c6a5d6b01ca51d486c813e9a9c0ed55f208bb74',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../symfony/polyfill-php80',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'symfony/polyfill-php81' => 
+        array (
+          'pretty_version' => 'v1.38.1',
+          'version' => '1.38.1.0',
+          'reference' => '6bfb9c766cacffbc8e118cb87217d08ed84e5cd7',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../symfony/polyfill-php81',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'symfony/polyfill-php84' => 
+        array (
+          'pretty_version' => 'v1.43.0',
+          'version' => '1.43.0.0',
+          'reference' => '22c6548499cbe5c5bb072fc0c42312dff062a015',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../symfony/polyfill-php84',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'symfony/polyfill-php85' => 
+        array (
+          'pretty_version' => 'v1.44.0',
+          'version' => '1.44.0.0',
+          'reference' => '94c794cb5ba51784bc259f11e9f128593297d8dc',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../symfony/polyfill-php85',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'symfony/process' => 
+        array (
+          'pretty_version' => 'v8.2.0',
+          'version' => '8.2.0.0',
+          'reference' => '2c176461fd9614ffa1bb292ca7c95205d0e928c9',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../symfony/process',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'symfony/service-contracts' => 
+        array (
+          'pretty_version' => 'v3.8.1',
+          'version' => '3.8.1.0',
+          'reference' => '052852a96fd5e5ebdb617dba22031e41a3300fb5',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../symfony/service-contracts',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'symfony/stopwatch' => 
+        array (
+          'pretty_version' => 'v8.2.0',
+          'version' => '8.2.0.0',
+          'reference' => 'b9fd34eddfe49284ff011f1d1b8a64e2fc50fe3e',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../symfony/stopwatch',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'symfony/string' => 
+        array (
+          'pretty_version' => 'v8.2.0',
+          'version' => '8.2.0.0',
+          'reference' => '24a5a339853a0742edfc8a456d55e3314d489555',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../symfony/string',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+        'theseer/tokenizer' => 
+        array (
+          'pretty_version' => '1.3.1',
+          'version' => '1.3.1.0',
+          'reference' => 'b7489ce515e168639d17feec34b8847c326b0b3c',
+          'type' => 'library',
+          'install_path' => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\composer/../theseer/tokenizer',
+          'aliases' => 
+          array (
+          ),
+          'dev_requirement' => true,
+        ),
+      ),
+    ),
+  ),
+  'executedFilesHashes' => 
+  array (
+    'phar://C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\phpstan\\phpstan\\phpstan.phar\\stubs\\runtime\\Attribute.php' => 'eaf9127f074e9c7ebc65043ec4050f9fed60c2bb',
+    'phar://C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\phpstan\\phpstan\\phpstan.phar\\stubs\\runtime\\ReflectionAttribute.php' => '0b4b78277eb6545955d2ce5e09bff28f1f8052c8',
+    'phar://C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\phpstan\\phpstan\\phpstan.phar\\stubs\\runtime\\ReflectionIntersectionType.php' => 'a3e6299b87ee5d407dae7651758edfa11a74cb11',
+    'phar://C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\vendor\\phpstan\\phpstan\\phpstan.phar\\stubs\\runtime\\ReflectionUnionType.php' => '1b349aa997a834faeafe05fa21bc31cae22bf2e2',
+  ),
+  'phpExtensions' => 
+  array (
+    0 => 'Core',
+    1 => 'PDO',
+    2 => 'Phar',
+    3 => 'Reflection',
+    4 => 'SPL',
+    5 => 'SimpleXML',
+    6 => 'Zend OPcache',
+    7 => 'bcmath',
+    8 => 'calendar',
+    9 => 'ctype',
+    10 => 'curl',
+    11 => 'date',
+    12 => 'dom',
+    13 => 'fileinfo',
+    14 => 'filter',
+    15 => 'gd',
+    16 => 'gmp',
+    17 => 'hash',
+    18 => 'iconv',
+    19 => 'json',
+    20 => 'lexbor',
+    21 => 'libxml',
+    22 => 'mbstring',
+    23 => 'mysqlnd',
+    24 => 'openssl',
+    25 => 'pcre',
+    26 => 'pdo_mysql',
+    27 => 'random',
+    28 => 'readline',
+    29 => 'session',
+    30 => 'standard',
+    31 => 'tokenizer',
+    32 => 'uri',
+    33 => 'xml',
+    34 => 'xmlreader',
+    35 => 'xmlwriter',
+    36 => 'zip',
+    37 => 'zlib',
+  ),
+  'stubFiles' => 
+  array (
+  ),
+  'level' => '8',
+),
+	'projectExtensionFiles' => array (
+),
+	'errorsCallback' => static function (): array { return array (
+); },
+	'locallyIgnoredErrorsCallback' => static function (): array { return array (
+); },
+	'linesToIgnore' => array (
+),
+	'unmatchedLineIgnores' => array (
+),
+	'collectedDataCallback' => static function (): array { return array (
+); },
+	'dependencies' => array (
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\AppFactory.php' => 
+  array (
+    'fileHash' => '3b558f486764f920c1e00459d6167478bfdcec8b',
+    'dependentFiles' => 
+    array (
+      0 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\SystemEndpointsTest.php',
+    ),
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\Database.php' => 
+  array (
+    'fileHash' => '538d63e06f9dc8ffaad305c77d590e8d901e3704',
+    'dependentFiles' => 
+    array (
+      0 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\AppFactory.php',
+      1 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\System\\HealthController.php',
+    ),
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\Exception\\AppException.php' => 
+  array (
+    'fileHash' => '82f665b8bb40c3332ce10e98a273c4135156c6df',
+    'dependentFiles' => 
+    array (
+      0 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\Middleware\\ErrorHandlerMiddleware.php',
+      1 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\Middleware\\JsonBodyLimitMiddleware.php',
+    ),
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\JsonResponder.php' => 
+  array (
+    'fileHash' => 'eaea7b7be465f9ecdbf0949d0dd1037dfc7b64c6',
+    'dependentFiles' => 
+    array (
+      0 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\Middleware\\ErrorHandlerMiddleware.php',
+      1 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\System\\ChangelogController.php',
+      2 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\System\\HealthController.php',
+      3 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\System\\PublicConfigController.php',
+    ),
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\LoggerFactory.php' => 
+  array (
+    'fileHash' => '41a080f604668e090904e43447eae7c1c01b0ed8',
+    'dependentFiles' => 
+    array (
+      0 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\AppFactory.php',
+    ),
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\Middleware\\CorsMiddleware.php' => 
+  array (
+    'fileHash' => '9c05b6e3f5422bced72858c7d8101d7af4ab0960',
+    'dependentFiles' => 
+    array (
+      0 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\AppFactory.php',
+    ),
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\Middleware\\ErrorHandlerMiddleware.php' => 
+  array (
+    'fileHash' => '3e06363163bab8b01e32edc28965dfb34c03e593',
+    'dependentFiles' => 
+    array (
+      0 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\AppFactory.php',
+    ),
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\Middleware\\JsonBodyLimitMiddleware.php' => 
+  array (
+    'fileHash' => 'b374ccde16e39209978da6e5ff89dbfac82bae1d',
+    'dependentFiles' => 
+    array (
+      0 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\AppFactory.php',
+    ),
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\Middleware\\RequestIdMiddleware.php' => 
+  array (
+    'fileHash' => '7d1e4e424d7d19ea083eff4079e70dabb4f7f6e8',
+    'dependentFiles' => 
+    array (
+      0 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\AppFactory.php',
+    ),
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\Middleware\\SecurityHeadersMiddleware.php' => 
+  array (
+    'fileHash' => '7f15f3c486c7abe53b7dbbaf012dae6820d88b63',
+    'dependentFiles' => 
+    array (
+      0 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\AppFactory.php',
+    ),
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Config\\AppConfig.php' => 
+  array (
+    'fileHash' => 'adc89dea1203cacbad95134eb092e44948324b6f',
+    'dependentFiles' => 
+    array (
+      0 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\AppFactory.php',
+      1 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\Database.php',
+      2 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\Middleware\\CorsMiddleware.php',
+      3 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\Middleware\\SecurityHeadersMiddleware.php',
+      4 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\System\\PublicConfigController.php',
+      5 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\AppConfigTest.php',
+      6 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\SystemEndpointsTest.php',
+    ),
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Config\\VersionProvider.php' => 
+  array (
+    'fileHash' => 'eee5277b3986b72cf48106f9e74b89c0981e50a9',
+    'dependentFiles' => 
+    array (
+      0 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\AppFactory.php',
+      1 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\System\\ChangelogController.php',
+      2 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\System\\HealthController.php',
+      3 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\System\\PublicConfigController.php',
+    ),
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\System\\ChangelogController.php' => 
+  array (
+    'fileHash' => '56ffd344cf7bf3f1afed8bcaf1ede0661270b8f1',
+    'dependentFiles' => 
+    array (
+      0 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\AppFactory.php',
+    ),
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\System\\HealthController.php' => 
+  array (
+    'fileHash' => 'e8df7abbf74916999cae3399720d2b04d7d1d2b8',
+    'dependentFiles' => 
+    array (
+      0 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\AppFactory.php',
+    ),
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\System\\PublicConfigController.php' => 
+  array (
+    'fileHash' => '740ed3a749d98a766b62e5fc93a6fc005345a6e0',
+    'dependentFiles' => 
+    array (
+      0 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\AppFactory.php',
+    ),
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\AppConfigTest.php' => 
+  array (
+    'fileHash' => 'a2235716be003d5e3ac57def404f75ebbcb213af',
+    'dependentFiles' => 
+    array (
+    ),
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\SystemEndpointsTest.php' => 
+  array (
+    'fileHash' => 'ae0d39a36cc325932239ded2a098e25037218859',
+    'dependentFiles' => 
+    array (
+    ),
+  ),
+),
+	'exportedNodesCallback' => static function (): array { return array (
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\AppFactory.php' => 
+  array (
+    0 => 
+    \PHPStan\Dependency\ExportedNode\ExportedClassNode::__set_state(array(
+       'name' => 'SprintDeck\\AppFactory',
+       'phpDoc' => NULL,
+       'abstract' => false,
+       'final' => true,
+       'extends' => NULL,
+       'implements' => 
+      array (
+      ),
+       'usedTraits' => 
+      array (
+      ),
+       'traitUseAdaptations' => 
+      array (
+      ),
+       'statements' => 
+      array (
+        0 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => 'create',
+           'phpDoc' => 
+          \PHPStan\Dependency\ExportedNode\ExportedPhpDocNode::__set_state(array(
+             'phpDocString' => '/**
+     * @return App<ContainerInterface|null>
+     */',
+             'namespace' => 'SprintDeck',
+             'uses' => 
+            array (
+              'containerinterface' => 'Psr\\Container\\ContainerInterface',
+              'app' => 'Slim\\App',
+              'slimappfactory' => 'Slim\\Factory\\AppFactory',
+              'database' => 'SprintDeck\\Common\\Database',
+              'loggerfactory' => 'SprintDeck\\Common\\LoggerFactory',
+              'corsmiddleware' => 'SprintDeck\\Common\\Middleware\\CorsMiddleware',
+              'errorhandlermiddleware' => 'SprintDeck\\Common\\Middleware\\ErrorHandlerMiddleware',
+              'jsonbodylimitmiddleware' => 'SprintDeck\\Common\\Middleware\\JsonBodyLimitMiddleware',
+              'requestidmiddleware' => 'SprintDeck\\Common\\Middleware\\RequestIdMiddleware',
+              'securityheadersmiddleware' => 'SprintDeck\\Common\\Middleware\\SecurityHeadersMiddleware',
+              'appconfig' => 'SprintDeck\\Config\\AppConfig',
+              'versionprovider' => 'SprintDeck\\Config\\VersionProvider',
+              'changelogcontroller' => 'SprintDeck\\Modules\\System\\ChangelogController',
+              'healthcontroller' => 'SprintDeck\\Modules\\System\\HealthController',
+              'publicconfigcontroller' => 'SprintDeck\\Modules\\System\\PublicConfigController',
+            ),
+             'constUses' => 
+            array (
+            ),
+          )),
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => true,
+           'returnType' => 'Slim\\App',
+           'parameters' => 
+          array (
+            0 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'config',
+               'type' => 'SprintDeck\\Config\\AppConfig',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            1 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'projectRoot',
+               'type' => 'string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            2 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'database',
+               'type' => '?SprintDeck\\Common\\Database',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => true,
+               'attributes' => 
+              array (
+              ),
+            )),
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+      ),
+       'attributes' => 
+      array (
+      ),
+    )),
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\Database.php' => 
+  array (
+    0 => 
+    \PHPStan\Dependency\ExportedNode\ExportedClassNode::__set_state(array(
+       'name' => 'SprintDeck\\Common\\Database',
+       'phpDoc' => NULL,
+       'abstract' => false,
+       'final' => true,
+       'extends' => NULL,
+       'implements' => 
+      array (
+      ),
+       'usedTraits' => 
+      array (
+      ),
+       'traitUseAdaptations' => 
+      array (
+      ),
+       'statements' => 
+      array (
+        0 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => '__construct',
+           'phpDoc' => NULL,
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => NULL,
+           'parameters' => 
+          array (
+            0 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'config',
+               'type' => 'SprintDeck\\Config\\AppConfig',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            1 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'existingPdo',
+               'type' => '?PDO',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => true,
+               'attributes' => 
+              array (
+              ),
+            )),
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+        1 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => 'pdo',
+           'phpDoc' => NULL,
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => 'PDO',
+           'parameters' => 
+          array (
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+        2 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => 'ping',
+           'phpDoc' => NULL,
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => 'bool',
+           'parameters' => 
+          array (
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+        3 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => 'transaction',
+           'phpDoc' => 
+          \PHPStan\Dependency\ExportedNode\ExportedPhpDocNode::__set_state(array(
+             'phpDocString' => '/**
+     * @template T
+     * @param callable(PDO): T $callback
+     * @return T
+     */',
+             'namespace' => 'SprintDeck\\Common',
+             'uses' => 
+            array (
+              'pdo' => 'PDO',
+              'appconfig' => 'SprintDeck\\Config\\AppConfig',
+            ),
+             'constUses' => 
+            array (
+            ),
+          )),
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => 'mixed',
+           'parameters' => 
+          array (
+            0 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'callback',
+               'type' => 'callable',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+      ),
+       'attributes' => 
+      array (
+      ),
+    )),
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\Exception\\AppException.php' => 
+  array (
+    0 => 
+    \PHPStan\Dependency\ExportedNode\ExportedClassNode::__set_state(array(
+       'name' => 'SprintDeck\\Common\\Exception\\AppException',
+       'phpDoc' => NULL,
+       'abstract' => false,
+       'final' => false,
+       'extends' => 'RuntimeException',
+       'implements' => 
+      array (
+      ),
+       'usedTraits' => 
+      array (
+      ),
+       'traitUseAdaptations' => 
+      array (
+      ),
+       'statements' => 
+      array (
+        0 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => '__construct',
+           'phpDoc' => 
+          \PHPStan\Dependency\ExportedNode\ExportedPhpDocNode::__set_state(array(
+             'phpDocString' => '/**
+     * @param list<array{field: string, reason: string}> $details
+     */',
+             'namespace' => 'SprintDeck\\Common\\Exception',
+             'uses' => 
+            array (
+              'runtimeexception' => 'RuntimeException',
+            ),
+             'constUses' => 
+            array (
+            ),
+          )),
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => NULL,
+           'parameters' => 
+          array (
+            0 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'statusCode',
+               'type' => 'int',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            1 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'errorCode',
+               'type' => 'string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            2 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'message',
+               'type' => 'string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            3 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'details',
+               'type' => 'array',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => true,
+               'attributes' => 
+              array (
+              ),
+            )),
+            4 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'retryAfter',
+               'type' => '?int',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => true,
+               'attributes' => 
+              array (
+              ),
+            )),
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+      ),
+       'attributes' => 
+      array (
+      ),
+    )),
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\JsonResponder.php' => 
+  array (
+    0 => 
+    \PHPStan\Dependency\ExportedNode\ExportedClassNode::__set_state(array(
+       'name' => 'SprintDeck\\Common\\JsonResponder',
+       'phpDoc' => NULL,
+       'abstract' => false,
+       'final' => true,
+       'extends' => NULL,
+       'implements' => 
+      array (
+      ),
+       'usedTraits' => 
+      array (
+      ),
+       'traitUseAdaptations' => 
+      array (
+      ),
+       'statements' => 
+      array (
+        0 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => 'ok',
+           'phpDoc' => 
+          \PHPStan\Dependency\ExportedNode\ExportedPhpDocNode::__set_state(array(
+             'phpDocString' => '/**
+     * @param array<string, mixed>|list<mixed>|null $data
+     * @param array<string, mixed> $extraMeta
+     */',
+             'namespace' => 'SprintDeck\\Common',
+             'uses' => 
+            array (
+              'responseinterface' => 'Psr\\Http\\Message\\ResponseInterface',
+              'serverrequestinterface' => 'Psr\\Http\\Message\\ServerRequestInterface',
+            ),
+             'constUses' => 
+            array (
+            ),
+          )),
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => true,
+           'returnType' => 'Psr\\Http\\Message\\ResponseInterface',
+           'parameters' => 
+          array (
+            0 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'request',
+               'type' => 'Psr\\Http\\Message\\ServerRequestInterface',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            1 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'response',
+               'type' => 'Psr\\Http\\Message\\ResponseInterface',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            2 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'data',
+               'type' => 'array|null',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            3 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'status',
+               'type' => 'int',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => true,
+               'attributes' => 
+              array (
+              ),
+            )),
+            4 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'extraMeta',
+               'type' => 'array',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => true,
+               'attributes' => 
+              array (
+              ),
+            )),
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+        1 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => 'raw',
+           'phpDoc' => 
+          \PHPStan\Dependency\ExportedNode\ExportedPhpDocNode::__set_state(array(
+             'phpDocString' => '/**
+     * @param array<string, mixed> $payload
+     */',
+             'namespace' => 'SprintDeck\\Common',
+             'uses' => 
+            array (
+              'responseinterface' => 'Psr\\Http\\Message\\ResponseInterface',
+              'serverrequestinterface' => 'Psr\\Http\\Message\\ServerRequestInterface',
+            ),
+             'constUses' => 
+            array (
+            ),
+          )),
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => true,
+           'returnType' => 'Psr\\Http\\Message\\ResponseInterface',
+           'parameters' => 
+          array (
+            0 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'response',
+               'type' => 'Psr\\Http\\Message\\ResponseInterface',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            1 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'payload',
+               'type' => 'array',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            2 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'status',
+               'type' => 'int',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => true,
+               'attributes' => 
+              array (
+              ),
+            )),
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+      ),
+       'attributes' => 
+      array (
+      ),
+    )),
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\LoggerFactory.php' => 
+  array (
+    0 => 
+    \PHPStan\Dependency\ExportedNode\ExportedClassNode::__set_state(array(
+       'name' => 'SprintDeck\\Common\\LoggerFactory',
+       'phpDoc' => NULL,
+       'abstract' => false,
+       'final' => true,
+       'extends' => NULL,
+       'implements' => 
+      array (
+      ),
+       'usedTraits' => 
+      array (
+      ),
+       'traitUseAdaptations' => 
+      array (
+      ),
+       'statements' => 
+      array (
+        0 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => 'create',
+           'phpDoc' => NULL,
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => true,
+           'returnType' => 'Monolog\\Logger',
+           'parameters' => 
+          array (
+            0 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'env',
+               'type' => 'string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            1 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'logDir',
+               'type' => '?string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => true,
+               'attributes' => 
+              array (
+              ),
+            )),
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+      ),
+       'attributes' => 
+      array (
+      ),
+    )),
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\Middleware\\CorsMiddleware.php' => 
+  array (
+    0 => 
+    \PHPStan\Dependency\ExportedNode\ExportedClassNode::__set_state(array(
+       'name' => 'SprintDeck\\Common\\Middleware\\CorsMiddleware',
+       'phpDoc' => NULL,
+       'abstract' => false,
+       'final' => true,
+       'extends' => NULL,
+       'implements' => 
+      array (
+        0 => 'Psr\\Http\\Server\\MiddlewareInterface',
+      ),
+       'usedTraits' => 
+      array (
+      ),
+       'traitUseAdaptations' => 
+      array (
+      ),
+       'statements' => 
+      array (
+        0 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => '__construct',
+           'phpDoc' => NULL,
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => NULL,
+           'parameters' => 
+          array (
+            0 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'config',
+               'type' => 'SprintDeck\\Config\\AppConfig',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+        1 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => 'process',
+           'phpDoc' => NULL,
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => 'Psr\\Http\\Message\\ResponseInterface',
+           'parameters' => 
+          array (
+            0 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'request',
+               'type' => 'Psr\\Http\\Message\\ServerRequestInterface',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            1 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'handler',
+               'type' => 'Psr\\Http\\Server\\RequestHandlerInterface',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+      ),
+       'attributes' => 
+      array (
+      ),
+    )),
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\Middleware\\ErrorHandlerMiddleware.php' => 
+  array (
+    0 => 
+    \PHPStan\Dependency\ExportedNode\ExportedClassNode::__set_state(array(
+       'name' => 'SprintDeck\\Common\\Middleware\\ErrorHandlerMiddleware',
+       'phpDoc' => NULL,
+       'abstract' => false,
+       'final' => true,
+       'extends' => NULL,
+       'implements' => 
+      array (
+        0 => 'Psr\\Http\\Server\\MiddlewareInterface',
+      ),
+       'usedTraits' => 
+      array (
+      ),
+       'traitUseAdaptations' => 
+      array (
+      ),
+       'statements' => 
+      array (
+        0 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => '__construct',
+           'phpDoc' => NULL,
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => NULL,
+           'parameters' => 
+          array (
+            0 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'logger',
+               'type' => 'Psr\\Log\\LoggerInterface',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+        1 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => 'process',
+           'phpDoc' => NULL,
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => 'Psr\\Http\\Message\\ResponseInterface',
+           'parameters' => 
+          array (
+            0 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'request',
+               'type' => 'Psr\\Http\\Message\\ServerRequestInterface',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            1 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'handler',
+               'type' => 'Psr\\Http\\Server\\RequestHandlerInterface',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+      ),
+       'attributes' => 
+      array (
+      ),
+    )),
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\Middleware\\JsonBodyLimitMiddleware.php' => 
+  array (
+    0 => 
+    \PHPStan\Dependency\ExportedNode\ExportedClassNode::__set_state(array(
+       'name' => 'SprintDeck\\Common\\Middleware\\JsonBodyLimitMiddleware',
+       'phpDoc' => NULL,
+       'abstract' => false,
+       'final' => true,
+       'extends' => NULL,
+       'implements' => 
+      array (
+        0 => 'Psr\\Http\\Server\\MiddlewareInterface',
+      ),
+       'usedTraits' => 
+      array (
+      ),
+       'traitUseAdaptations' => 
+      array (
+      ),
+       'statements' => 
+      array (
+        0 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => '__construct',
+           'phpDoc' => NULL,
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => NULL,
+           'parameters' => 
+          array (
+            0 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'maxBytes',
+               'type' => 'int',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => true,
+               'attributes' => 
+              array (
+              ),
+            )),
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+        1 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => 'process',
+           'phpDoc' => NULL,
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => 'Psr\\Http\\Message\\ResponseInterface',
+           'parameters' => 
+          array (
+            0 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'request',
+               'type' => 'Psr\\Http\\Message\\ServerRequestInterface',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            1 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'handler',
+               'type' => 'Psr\\Http\\Server\\RequestHandlerInterface',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+      ),
+       'attributes' => 
+      array (
+      ),
+    )),
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\Middleware\\RequestIdMiddleware.php' => 
+  array (
+    0 => 
+    \PHPStan\Dependency\ExportedNode\ExportedClassNode::__set_state(array(
+       'name' => 'SprintDeck\\Common\\Middleware\\RequestIdMiddleware',
+       'phpDoc' => NULL,
+       'abstract' => false,
+       'final' => true,
+       'extends' => NULL,
+       'implements' => 
+      array (
+        0 => 'Psr\\Http\\Server\\MiddlewareInterface',
+      ),
+       'usedTraits' => 
+      array (
+      ),
+       'traitUseAdaptations' => 
+      array (
+      ),
+       'statements' => 
+      array (
+        0 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => 'process',
+           'phpDoc' => NULL,
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => 'Psr\\Http\\Message\\ResponseInterface',
+           'parameters' => 
+          array (
+            0 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'request',
+               'type' => 'Psr\\Http\\Message\\ServerRequestInterface',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            1 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'handler',
+               'type' => 'Psr\\Http\\Server\\RequestHandlerInterface',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+      ),
+       'attributes' => 
+      array (
+      ),
+    )),
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\Middleware\\SecurityHeadersMiddleware.php' => 
+  array (
+    0 => 
+    \PHPStan\Dependency\ExportedNode\ExportedClassNode::__set_state(array(
+       'name' => 'SprintDeck\\Common\\Middleware\\SecurityHeadersMiddleware',
+       'phpDoc' => NULL,
+       'abstract' => false,
+       'final' => true,
+       'extends' => NULL,
+       'implements' => 
+      array (
+        0 => 'Psr\\Http\\Server\\MiddlewareInterface',
+      ),
+       'usedTraits' => 
+      array (
+      ),
+       'traitUseAdaptations' => 
+      array (
+      ),
+       'statements' => 
+      array (
+        0 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => '__construct',
+           'phpDoc' => NULL,
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => NULL,
+           'parameters' => 
+          array (
+            0 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'config',
+               'type' => 'SprintDeck\\Config\\AppConfig',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+        1 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => 'process',
+           'phpDoc' => NULL,
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => 'Psr\\Http\\Message\\ResponseInterface',
+           'parameters' => 
+          array (
+            0 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'request',
+               'type' => 'Psr\\Http\\Message\\ServerRequestInterface',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            1 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'handler',
+               'type' => 'Psr\\Http\\Server\\RequestHandlerInterface',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+      ),
+       'attributes' => 
+      array (
+      ),
+    )),
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Config\\AppConfig.php' => 
+  array (
+    0 => 
+    \PHPStan\Dependency\ExportedNode\ExportedClassNode::__set_state(array(
+       'name' => 'SprintDeck\\Config\\AppConfig',
+       'phpDoc' => NULL,
+       'abstract' => false,
+       'final' => true,
+       'extends' => NULL,
+       'implements' => 
+      array (
+      ),
+       'usedTraits' => 
+      array (
+      ),
+       'traitUseAdaptations' => 
+      array (
+      ),
+       'statements' => 
+      array (
+        0 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => '__construct',
+           'phpDoc' => 
+          \PHPStan\Dependency\ExportedNode\ExportedPhpDocNode::__set_state(array(
+             'phpDocString' => '/**
+     * @param list<string> $corsAllowedOrigins
+     */',
+             'namespace' => 'SprintDeck\\Config',
+             'uses' => 
+            array (
+              'runtimeexception' => 'RuntimeException',
+            ),
+             'constUses' => 
+            array (
+            ),
+          )),
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => NULL,
+           'parameters' => 
+          array (
+            0 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'env',
+               'type' => 'string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            1 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'baseUrl',
+               'type' => 'string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            2 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'timezone',
+               'type' => 'string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            3 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'dbHost',
+               'type' => 'string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            4 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'dbPort',
+               'type' => 'int',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            5 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'dbName',
+               'type' => 'string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            6 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'dbUser',
+               'type' => 'string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            7 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'dbPassword',
+               'type' => 'string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            8 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'pollingIntervalSeconds',
+               'type' => 'int',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            9 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'offlineTimeoutSeconds',
+               'type' => 'int',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            10 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'sessionExpirationDays',
+               'type' => 'int',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            11 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'adminUsername',
+               'type' => 'string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            12 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'adminPasswordHash',
+               'type' => 'string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            13 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'adminSessionTtlHours',
+               'type' => 'int',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            14 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'corsAllowedOrigins',
+               'type' => 'array',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            15 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'cookieSecure',
+               'type' => 'bool',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            16 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'mailDriver',
+               'type' => 'string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            17 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'smtpHost',
+               'type' => 'string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            18 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'smtpPort',
+               'type' => 'int',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            19 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'smtpEncryption',
+               'type' => 'string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            20 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'smtpUsername',
+               'type' => 'string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            21 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'smtpPassword',
+               'type' => 'string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            22 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'mailFromAddress',
+               'type' => 'string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            23 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'mailFromName',
+               'type' => 'string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            24 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'mailContactRecipient',
+               'type' => 'string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+        1 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => 'fromFile',
+           'phpDoc' => NULL,
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => true,
+           'returnType' => 'self',
+           'parameters' => 
+          array (
+            0 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'path',
+               'type' => 'string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+        2 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => 'fromArray',
+           'phpDoc' => 
+          \PHPStan\Dependency\ExportedNode\ExportedPhpDocNode::__set_state(array(
+             'phpDocString' => '/**
+     * @param array<mixed, mixed> $data
+     */',
+             'namespace' => 'SprintDeck\\Config',
+             'uses' => 
+            array (
+              'runtimeexception' => 'RuntimeException',
+            ),
+             'constUses' => 
+            array (
+            ),
+          )),
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => true,
+           'returnType' => 'self',
+           'parameters' => 
+          array (
+            0 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'data',
+               'type' => 'array',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+      ),
+       'attributes' => 
+      array (
+      ),
+    )),
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Config\\VersionProvider.php' => 
+  array (
+    0 => 
+    \PHPStan\Dependency\ExportedNode\ExportedClassNode::__set_state(array(
+       'name' => 'SprintDeck\\Config\\VersionProvider',
+       'phpDoc' => NULL,
+       'abstract' => false,
+       'final' => true,
+       'extends' => NULL,
+       'implements' => 
+      array (
+      ),
+       'usedTraits' => 
+      array (
+      ),
+       'traitUseAdaptations' => 
+      array (
+      ),
+       'statements' => 
+      array (
+        0 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => '__construct',
+           'phpDoc' => NULL,
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => NULL,
+           'parameters' => 
+          array (
+            0 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'versionFile',
+               'type' => 'string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            1 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'changelogFile',
+               'type' => 'string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+        1 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => 'getVersion',
+           'phpDoc' => NULL,
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => 'string',
+           'parameters' => 
+          array (
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+        2 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => 'getChangelog',
+           'phpDoc' => 
+          \PHPStan\Dependency\ExportedNode\ExportedPhpDocNode::__set_state(array(
+             'phpDocString' => '/**
+     * @return list<array{version: string, date: string, title: string, changes: list<string>}>
+     */',
+             'namespace' => 'SprintDeck\\Config',
+             'uses' => 
+            array (
+            ),
+             'constUses' => 
+            array (
+            ),
+          )),
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => 'array',
+           'parameters' => 
+          array (
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+      ),
+       'attributes' => 
+      array (
+      ),
+    )),
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\System\\ChangelogController.php' => 
+  array (
+    0 => 
+    \PHPStan\Dependency\ExportedNode\ExportedClassNode::__set_state(array(
+       'name' => 'SprintDeck\\Modules\\System\\ChangelogController',
+       'phpDoc' => NULL,
+       'abstract' => false,
+       'final' => true,
+       'extends' => NULL,
+       'implements' => 
+      array (
+      ),
+       'usedTraits' => 
+      array (
+      ),
+       'traitUseAdaptations' => 
+      array (
+      ),
+       'statements' => 
+      array (
+        0 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => '__construct',
+           'phpDoc' => NULL,
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => NULL,
+           'parameters' => 
+          array (
+            0 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'versionProvider',
+               'type' => 'SprintDeck\\Config\\VersionProvider',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+        1 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => 'index',
+           'phpDoc' => NULL,
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => 'Psr\\Http\\Message\\ResponseInterface',
+           'parameters' => 
+          array (
+            0 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'request',
+               'type' => 'Psr\\Http\\Message\\ServerRequestInterface',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            1 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'response',
+               'type' => 'Psr\\Http\\Message\\ResponseInterface',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+      ),
+       'attributes' => 
+      array (
+      ),
+    )),
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\System\\HealthController.php' => 
+  array (
+    0 => 
+    \PHPStan\Dependency\ExportedNode\ExportedClassNode::__set_state(array(
+       'name' => 'SprintDeck\\Modules\\System\\HealthController',
+       'phpDoc' => NULL,
+       'abstract' => false,
+       'final' => true,
+       'extends' => NULL,
+       'implements' => 
+      array (
+      ),
+       'usedTraits' => 
+      array (
+      ),
+       'traitUseAdaptations' => 
+      array (
+      ),
+       'statements' => 
+      array (
+        0 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => '__construct',
+           'phpDoc' => NULL,
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => NULL,
+           'parameters' => 
+          array (
+            0 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'versionProvider',
+               'type' => 'SprintDeck\\Config\\VersionProvider',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            1 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'database',
+               'type' => 'SprintDeck\\Common\\Database',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+        1 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => 'live',
+           'phpDoc' => NULL,
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => 'Psr\\Http\\Message\\ResponseInterface',
+           'parameters' => 
+          array (
+            0 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'request',
+               'type' => 'Psr\\Http\\Message\\ServerRequestInterface',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            1 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'response',
+               'type' => 'Psr\\Http\\Message\\ResponseInterface',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+        2 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => 'ready',
+           'phpDoc' => NULL,
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => 'Psr\\Http\\Message\\ResponseInterface',
+           'parameters' => 
+          array (
+            0 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'request',
+               'type' => 'Psr\\Http\\Message\\ServerRequestInterface',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            1 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'response',
+               'type' => 'Psr\\Http\\Message\\ResponseInterface',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+      ),
+       'attributes' => 
+      array (
+      ),
+    )),
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\System\\PublicConfigController.php' => 
+  array (
+    0 => 
+    \PHPStan\Dependency\ExportedNode\ExportedClassNode::__set_state(array(
+       'name' => 'SprintDeck\\Modules\\System\\PublicConfigController',
+       'phpDoc' => NULL,
+       'abstract' => false,
+       'final' => true,
+       'extends' => NULL,
+       'implements' => 
+      array (
+      ),
+       'usedTraits' => 
+      array (
+      ),
+       'traitUseAdaptations' => 
+      array (
+      ),
+       'statements' => 
+      array (
+        0 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => '__construct',
+           'phpDoc' => NULL,
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => NULL,
+           'parameters' => 
+          array (
+            0 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'config',
+               'type' => 'SprintDeck\\Config\\AppConfig',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            1 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'versionProvider',
+               'type' => 'SprintDeck\\Config\\VersionProvider',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+        1 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => 'show',
+           'phpDoc' => NULL,
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => 'Psr\\Http\\Message\\ResponseInterface',
+           'parameters' => 
+          array (
+            0 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'request',
+               'type' => 'Psr\\Http\\Message\\ServerRequestInterface',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            1 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'response',
+               'type' => 'Psr\\Http\\Message\\ResponseInterface',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+      ),
+       'attributes' => 
+      array (
+      ),
+    )),
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\AppConfigTest.php' => 
+  array (
+    0 => 
+    \PHPStan\Dependency\ExportedNode\ExportedClassNode::__set_state(array(
+       'name' => 'SprintDeck\\Tests\\Unit\\AppConfigTest',
+       'phpDoc' => NULL,
+       'abstract' => false,
+       'final' => true,
+       'extends' => 'PHPUnit\\Framework\\TestCase',
+       'implements' => 
+      array (
+      ),
+       'usedTraits' => 
+      array (
+      ),
+       'traitUseAdaptations' => 
+      array (
+      ),
+       'statements' => 
+      array (
+        0 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => 'testLoadsValidTemplateConfiguration',
+           'phpDoc' => NULL,
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => 'void',
+           'parameters' => 
+          array (
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+        1 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => 'testRejectsInvalidPollingInterval',
+           'phpDoc' => NULL,
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => 'void',
+           'parameters' => 
+          array (
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+      ),
+       'attributes' => 
+      array (
+      ),
+    )),
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\SystemEndpointsTest.php' => 
+  array (
+    0 => 
+    \PHPStan\Dependency\ExportedNode\ExportedClassNode::__set_state(array(
+       'name' => 'SprintDeck\\Tests\\Unit\\SystemEndpointsTest',
+       'phpDoc' => NULL,
+       'abstract' => false,
+       'final' => true,
+       'extends' => 'PHPUnit\\Framework\\TestCase',
+       'implements' => 
+      array (
+      ),
+       'usedTraits' => 
+      array (
+      ),
+       'traitUseAdaptations' => 
+      array (
+      ),
+       'statements' => 
+      array (
+        0 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => 'testHealthLiveReturnsOkWithVersionAndSecurityHeaders',
+           'phpDoc' => NULL,
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => 'void',
+           'parameters' => 
+          array (
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+        1 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => 'testPublicConfigReturnsPollingAndPresets',
+           'phpDoc' => NULL,
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => 'void',
+           'parameters' => 
+          array (
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+        2 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => 'testChangelogReturnsStructuredEntries',
+           'phpDoc' => NULL,
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => 'void',
+           'parameters' => 
+          array (
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+        3 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => 'testUnknownRouteReturnsStandard404Envelope',
+           'phpDoc' => NULL,
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => 'void',
+           'parameters' => 
+          array (
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+      ),
+       'attributes' => 
+      array (
+      ),
+    )),
+  ),
+); },
+];

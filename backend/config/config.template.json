@@ -1,0 +1,41 @@
+{
+  "app": {
+    "env": "development",
+    "base_url": "http://localhost:5173",
+    "timezone": "Europe/Rome"
+  },
+  "database": {
+    "host": "127.0.0.1",
+    "port": 3306,
+    "name": "sprintdeck_dev",
+    "user": "sprintdeck",
+    "password": "change-me-local"
+  },
+  "poker": {
+    "polling_interval_seconds": 3,
+    "offline_timeout_seconds": 15,
+    "session_expiration_days": 60
+  },
+  "admin": {
+    "username": "admin",
+    "password_hash": "$argon2id$v=19$m=65536,t=4,p=1$REPLACE_ME_ON_INSTALL$REPLACE_ME_ON_INSTALL",
+    "session_ttl_hours": 8
+  },
+  "security": {
+    "cors_allowed_origins": [
+      "http://localhost:5173"
+    ],
+    "cookie_secure": false
+  },
+  "mail": {
+    "driver": "null",
+    "smtp_host": "localhost",
+    "smtp_port": 587,
+    "smtp_encryption": "tls",
+    "smtp_username": "",
+    "smtp_password": "",
+    "from_address": "noreply@example.com",
+    "from_name": "SprintDeck",
+    "contact_recipient": "admin@example.com"
+  }
+}

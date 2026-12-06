@@ -1,0 +1,11 @@
+{
+  "brand": {
+    "name": "SprintDeck",
+    "subtitle": "Online Planning Poker"
+  },
+  "home": {
+    "heroTitle": "Estimate your sprints with live Planning Poker",
+    "heroLead": "Create a room in seconds, share the link with your team, and vote with zero registration.",
+    "createCta": "Create new session"
+  }
+}

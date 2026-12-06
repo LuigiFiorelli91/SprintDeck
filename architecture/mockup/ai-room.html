@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SprintDeck — Planning Poker (AI Wireframe: Stanza Live)</title>
+  <style>
+    :root {
+      --bg-canvas: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --border: #E2E8F0;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --brand: #4F46E5;
+      --success: #16A34A;
+      --warning: #D97706;
+      --danger: #DC2626;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, system-ui, sans-serif; background: var(--bg-canvas); color: var(--text-primary); }
+    .topbar { height: 60px; background: var(--bg-surface); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; }
+    .room-layout { display: grid; grid-template-columns: 1fr 300px; min-height: calc(100vh - 60px); }
+    .main-stage { padding: 20px 24px; display: flex; flex-direction: column; gap: 18px; }
+    .sidebar { background: var(--bg-surface); border-left: 1px solid var(--border); padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+    .panel { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .rounds-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .round-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip { padding: 6px 10px; border-radius: 999px; font-size: 12px; border: 1px solid var(--border); background: var(--bg-subtle); }
+    .chip.active { background: #EEF2FF; border-color: var(--brand); color: var(--brand); font-weight: 600; }
+    .chip.done { background: #DCFCE7; border-color: #86EFAC; color: #166534; }
+    .table-area { background: radial-gradient(circle at center, #EEF2FF 0%, #F8FAFC 75%); border: 1px dashed #CBD5E1; border-radius: 16px; padding: 24px; min-height: 230px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+    .played-cards { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+    .slot { text-align: center; }
+    .card-face { width: 68px; height: 98px; border-radius: 10px; border: 2px solid var(--brand); background: #fff; display: grid; place-items: center; font-size: 24px; font-weight: 800; color: var(--brand); box-shadow: 0 4px 12px rgba(15,23,42,0.08); }
+    .card-back { width: 68px; height: 98px; border-radius: 10px; border: 2px solid #4338CA; background: repeating-linear-gradient(45deg, #4F46E5, #4F46E5 8px, #6366F1 8px, #6366F1 16px); display: grid; place-items: center; color: #fff; font-weight: 700; }
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .stat-box { background: var(--bg-subtle); border-radius: 10px; padding: 12px; text-align: center; }
+    .stat-val { font-size: 22px; font-weight: 700; font-family: monospace; }
+    .advice { background: #FFFBEB; border: 1px solid #FDE68A; color: #92400E; border-radius: 10px; padding: 10px 14px; font-size: 13px; }
+    .hand { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; padding-top: 8px; }
+    .hand-card { width: 58px; height: 84px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-surface); display: grid; place-items: center; font-size: 18px; font-weight: 700; cursor: pointer; }
+    .hand-card.selected { border: 2px solid var(--brand); background: #EEF2FF; color: var(--brand); transform: translateY(-6px); }
+    .btn { border: 1px solid var(--border); background: var(--bg-surface); border-radius: 8px; padding: 8px 12px; font-size: 13px; font-weight: 500; cursor: pointer; }
+    .btn-primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .btn-success { background: var(--success); border-color: var(--success); color: #fff; }
+    .participant { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; }
+    .dot { width: 8px; height: 8px; border-radius: 999px; display: inline-block; margin-right: 6px; }
+    .dot.on { background: var(--success); }
+    .dot.off { background: #94A3B8; }
+    @media (max-width: 900px) { .room-layout { grid-template-columns: 1fr; } .sidebar { border-left: none; border-top: 1px solid var(--border); } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div><strong>SprintDeck</strong> <span style="color:var(--text-secondary);font-size:13px;">· Sprint 24 — Refinement Backend (Completa)</span></div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <button class="btn">Copia link stanza</button>
+      <button class="btn">Export CSV / JSON</button>
+      <button class="btn">Guida</button>
+    </div>
+  </header>
+
+  <div class="room-layout">
+    <main class="main-stage">
+      <section class="panel rounds-bar">
+        <div class="round-chips">
+          <span class="chip done">#1 US-101 · Accettato: 5</span>
+          <span class="chip active">#2 US-102 Export CSV · Svelato</span>
+          <span class="chip">#3 US-103 Audit Log</span>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn">← Prec.</button>
+          <button class="btn">Succ. →</button>
+          <button class="btn">+ Nuovo turno</button>
+        </div>
+      </section>
+
+      <section class="table-area">
+        <div style="text-align:center;">
+          <div style="font-size:16px;font-weight:700;">#2 US-102 — Export CSV risultati</div>
+          <div style="font-size:13px;color:var(--text-secondary);">Download sicuro della tabella sessione con protezione formule Excel</div>
+        </div>
+        <div class="played-cards">
+          <div class="slot"><div class="card-face">3</div><small>Elena</small></div>
+          <div class="slot"><div class="card-face">5</div><small>Luigi (Mod)</small></div>
+          <div class="slot"><div class="card-face">8</div><small>Marco</small></div>
+          <div class="slot"><div class="card-face">?</div><small>Sara</small></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-primary">Gira carte</button>
+          <button class="btn">Resetta turno</button>
+          <button class="btn btn-success">Accetta voto finale [5 ▾]</button>
+        </div>
+      </section>
+
+      <section class="panel" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="stats-row">
+          <div class="stat-box"><div style="font-size:12px;color:var(--text-secondary);">Media</div><div class="stat-val">5.33</div></div>
+          <div class="stat-box"><div style="font-size:12px;color:var(--text-secondary);">Valore più vicino</div><div class="stat-val">5</div></div>
+          <div class="stat-box"><div style="font-size:12px;color:var(--text-secondary);">Moda</div><div class="stat-val">3, 5, 8</div></div>
+        </div>
+        <div class="advice">
+          <strong>Consiglio discreto:</strong> C'è dispersione tra <strong>3</strong> e <strong>8</strong> (e un voto <strong>?</strong>). Prima di accettare, provate a far spiegare brevemente gli estremi e rivotare.
+        </div>
+      </section>
+
+      <section class="panel">
+        <div style="font-size:12px;color:var(--text-secondary);margin-bottom:6px;text-align:center;">La tua mano (Fibonacci modificato)</div>
+        <div class="hand">
+          <div class="hand-card">0</div>
+          <div class="hand-card">0.5</div>
+          <div class="hand-card">1</div>
+          <div class="hand-card">2</div>
+          <div class="hand-card">3</div>
+          <div class="hand-card selected">5</div>
+          <div class="hand-card">8</div>
+          <div class="hand-card">13</div>
+          <div class="hand-card">20</div>
+          <div class="hand-card">?</div>
+          <div class="hand-card">☕</div>
+        </div>
+      </section>
+    </main>
+
+    <aside class="sidebar">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 style="margin:0;font-size:15px;">Partecipanti (5)</h3>
+        <span style="font-size:11px;color:var(--text-secondary);">Sync: 3s</span>
+      </div>
+      <div class="participant"><span><span class="dot on"></span><strong>Luigi</strong> (Mod)</span><span style="color:var(--success);font-weight:600;">✓ 5</span></div>
+      <div class="participant"><span><span class="dot on"></span>Elena</span><span>✓ 3 · <button class="btn" style="padding:2px 6px;font-size:11px;color:var(--danger);">Banna</button></span></div>
+      <div class="participant"><span><span class="dot on"></span>Marco</span><span>✓ 8 · <button class="btn" style="padding:2px 6px;font-size:11px;color:var(--danger);">Banna</button></span></div>
+      <div class="participant"><span><span class="dot on"></span>Sara</span><span>✓ ? · <button class="btn" style="padding:2px 6px;font-size:11px;color:var(--danger);">Banna</button></span></div>
+      <div class="participant" style="opacity:.6;"><span><span class="dot off"></span>Paolo (Offline)</span><span>—</span></div>
+    </aside>
+  </div>
+</body>
+</html>

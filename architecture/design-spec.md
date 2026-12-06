@@ -1,302 +1,222 @@
 # DESIGN SPEC — Specifica di Design, UI/UX e Design System
 
-- **Stato:** `[DA COMPILARE | BOZZA | APPROVATO | NON APPLICABILE]`
-- **Ultimo aggiornamento:** `[YYYY-MM-DD]`
-- **Dipendenze:** `request.md`, `functional-spec.md`, `mockup/mockup.md` *(se presente)*
-
-> **Scopo:** essere la **Single Source of Truth (SSOT)** per l'identità visiva,
-> il Design System, i design token, il layout, i componenti UI, i pattern UX,
-> il microcopy e l'accessibilità visiva dell'applicazione. Elimina ogni
-> ambiguità estetica e di interazione prima dello sviluppo.
->
-> **Istruzioni per l'AI:**
-> - Se l'applicazione **non ha interfaccia grafica** (es. solo API,
->   microservizio, CLI pura, bot senza mini-app), imposta lo stato a
->   `NON APPLICABILE` e indica il motivo subito sotto, senza lasciare segnaposto
->   `[...]`.
-> - **Niente descrizioni vaghe:** non scrivere "un blu moderno" o "spaziatura
->   gradevole"; definisci sempre **valori concreti e implementabili** (codici
->   colore HEX/OKLCH, scala tipografica in `rem`/`px`, token CSS, breakpoint,
->   durate in `ms`, varianti e stati dei componenti).
-> - **Confine SSOT con `architecture-frontend.md`:** questo file definisce
->   *come appare e si comporta visivamente/funzionalmente* l'interfaccia (token,
->   palette, tipografia, layout, componenti, stati visivi, UX writing, motion,
->   a11y visiva). `architecture-frontend.md` definisce *come è implementato il
->   client nel codice* (framework, routing, state management, data fetching,
->   test) e fa riferimento a questo documento senza duplicarne i token.
-> - **Mockup in `architecture/mockup/`:** se l'utente ha fornito wireframe o schizzi in
->   `mockup/mockup.md`, usali come **indicazione generale** di layout e
->   funzionalità (non pixel-perfect) e traccia nella Sezione 3.3 le
->   ottimizzazioni visive/UX introdotte. Se l'utente **non ha fornito mockup**
->   (o mancano schermate chiave), puoi generare proposte di mockup direttamente
->   in `architecture/mockup/` (`ai-<schermata>.*`), registrarle in
->   `mockup/mockup.md` come `Proposta AI` e mapparle qui nella Sezione 3.3.
-> - Marca `Non applicabile — [motivo]` le sezioni non pertinenti (es. Data
->   Visualization se non ci sono grafici, Dark Mode se l'utente ha scelto solo
->   Light Mode).
+- **Stato:** `APPROVATO`
+- **Ultimo aggiornamento:** `2026-12-06`
+- **Dipendenze:** `request.md`, `functional-spec.md`, `mockup/mockup.md`
 
 ---
 
 ## 1. Identità Visiva, Brand e Principi di Design
 
 ### 1.1 Direzione estetica e personalità
-- **Stile visivo generale:** `[es. Minimalista editoriale | SaaS aziendale pulito e ad alta leggibilità | Consumer moderno e caldo | Dashboard operativa ad alta densità]`
-- **Densità informativa target:** `[Ariosa (consumer/marketing) | Bilanciata (SaaS standard) | Compatta (backoffice/tabelle dense)]`
-- **Riferimenti visivi e ispirazioni:** `[es. Linear / Stripe / Notion — indicare cosa riprendere e cosa evitare]`
-- **Anti-pattern visivi da evitare:** `[es. Evitare gradienti eccessivi, ombre troppo pesanti, troppe CTA primarie nella stessa schermata, font decorativi illeggibili]`
+- **Stile visivo generale:** Professionale, moderno e pulito (estetica SaaS contemporanea per team Agile), arricchito da carte da gioco illustrate in formato `.webp` con estetica coerente e valore numerico/simbolico nitido in CSS.
+- **Densità informativa target:** Bilanciata (ariosa su Landing e Wizard; focalizzata e leggibile nella Stanza Live; ordinata e compatta nella Dashboard Admin).
+- **Riferimenti visivi e ispirazioni:** Pulizia tipografica e contrasto di Linear/Stripe per controlli e dashboard, combinati con un tavolo Planning Poker caldo ma sobrio che mette al centro le carte e i partecipanti.
+- **Anti-pattern visivi da evitare:** Evitare interfacce "casinò" kitsch, colori fluo a basso contrasto, animazioni lente o invasive, sovraffollamento di bottoni primari nella stessa vista.
 
 ### 1.2 Principi di design (linee guida decisionali)
-*(3–5 principi concreti usati per risolvere dubbi di layout o UX durante lo sviluppo.)*
-1. **`[es. Chiarezza prima della decorazione]`:** `[ogni elemento visivo deve avere uno scopo funzionale; gerarchia leggibile a colpo d'occhio]`
-2. **`[es. Feedback immediato e trasparente]`:** `[ogni azione utente restituisce una risposta visiva entro 100ms e uno stato esito chiaro]`
-3. **`[es. Coerenza cross-device]`:** `[stessi pattern e token tra desktop, tablet e mobile, adattando ergonomia e navigazione]`
-4. **`[...]`:** `[...]`
+1. **Stima senza attrito:** Creare o unirsi a una stanza richiede il minimo numero di click; ogni controllo primario è immediatamente riconoscibile.
+2. **Leggibilità delle carte al primo sguardo:** Le illustrazioni `.webp` fungono da sfondo artistico/dorso curato, mentre il valore della carta è sempre renderizzato via CSS ad alto contrasto (`≥ 7:1`) per essere leggibile su qualunque schermo.
+3. **Consigli discreti, controllo umano:** I suggerimenti su dispersione e convergenza appaiono come callout informativi sobri, mai come blocchi o popup invasivi.
+4. **Coerenza cross-device e bitema:** Stessi token semantici in Light e Dark mode e pieno adattamento responsive da `375px` a `1440px+`.
 
 ### 1.3 Asset di brand
+
 | Asset | Formato / Specifiche | Varianti previste | Percorso / Note |
 |---|---|---|---|
-| Logo principale | `[SVG vettoriale]` | `[Light / Dark / Monocromatico]` | `[es. public/assets/logo.svg — oppure "Placeholder tipografico in attesa di logo definitivo"]` |
-| Marchio / Icona ridotta | `[SVG 1:1]` | `[Colore / Monocromatico]` | `[Sidebar chiusa, header mobile]` |
-| Favicon & App Icons | `[ICO, SVG, PNG 192/512, Apple Touch 180]` | `[Standard]` | `[Generati in public/]` |
-| Immagine OpenGraph (se Web pubblica) | `[PNG/WEBP 1200x630]` | `[Default + dinamica opzionale]` | `[Non applicabile se app dietro login]` |
+| Logo principale | `SVG vettoriale` | `Light` / `Dark` | `frontend/public/assets/logo.svg` — affiancato sempre da **"SprintDeck"** + sottotitolo **"Planning Poker"** |
+| Icona ridotta | `SVG 1:1` | `Colore` | `frontend/public/assets/logo-mark.svg` |
+| Favicon & App Icons | `SVG`, `ICO`, `PNG 192/512` | `Standard` | `frontend/public/favicon.svg` |
+| Carte Planning Poker | `WEBP` ottimizzati (`< 25 KB` ciascuno, aspect ratio `2:3`) | Dorso coperto (`card-back.webp`), sfondo fronte carta (`card-face-numeric.webp`, `card-face-special.webp`, `card-face-tshirt.webp`) | `frontend/public/assets/cards/` — valore sovrapposto via CSS (`ADR-010`) |
 
 ---
 
 ## 2. Design Tokens (Fondamenta Visive)
 
 ### 2.1 Palette colori e token semantici
-*(Usare sempre token semantici nel codice, mai colori raw sparsi nei componenti.)*
 
-| Token semantico | Ruolo d'uso | Valore Light Mode | Valore Dark Mode *(se attivo)* | Note / Contrasto |
+| Token semantico | Ruolo d'uso | Valore Light Mode | Valore Dark Mode | Note / Contrasto |
 |---|---|---|---|---|
-| `--color-bg-canvas` | Sfondo principale pagina | `[es. #F8FAFC]` | `[es. #0B0F19]` | `[Sfondo base]` |
-| `--color-bg-surface` | Card, pannelli, modali | `[es. #FFFFFF]` | `[es. #111827]` | `[Superficie elevata]` |
-| `--color-bg-subtle` | Sfondi secondari, hover leggeri, header tabelle | `[es. #F1F5F9]` | `[es. #1F2937]` | `[Differenziazione morbida]` |
-| `--color-border-default` | Bordi card, input, divisori | `[es. #E2E8F0]` | `[es. #374151]` | `[Contrasto UI ≥ 3:1 su input]` |
-| `--color-border-strong` | Bordi focus/hover o separatori forti | `[es. #CBD5E1]` | `[es. #4B5563]` | `[...]` |
-| `--color-text-primary` | Titoli e testo principale | `[es. #0F172A]` | `[es. #F8FAFC]` | `[Contrasto ≥ 7:1]` |
-| `--color-text-secondary` | Sottotitoli, label, metadati | `[es. #475569]` | `[es. #94A3B8]` | `[Contrasto ≥ 4.5:1]` |
-| `--color-text-muted` | Placeholder, testi disabilitati, caption | `[es. #64748B]` | `[es. #64748B]` | `[Verificare ≥ 4.5:1 se informativo]` |
-| `--color-brand-primary` | CTA primaria, link attivi, focus ring | `[es. #2563EB]` | `[es. #3B82F6]` | `[Contrasto testo bianco ≥ 4.5:1]` |
-| `--color-brand-primary-hover` | Stato hover CTA primaria | `[es. #1D4ED8]` | `[es. #60A5FA]` | `[...]` |
-| `--color-brand-secondary` | Azioni secondarie / accento | `[es. #0F172A]` | `[es. #E2E8F0]` | `[...]` |
-| `--color-status-success` | Conferme, stati completati/attivi | `[es. #16A34A / bg #DCFCE7]` | `[es. #22C55E / bg #052E16]` | `[Abbinare sempre a icona/testo]` |
-| `--color-status-warning` | Avvisi, azioni in sospeso | `[es. #D97706 / bg #FEF3C7]` | `[es. #F59E0B / bg #451A03]` | `[Abbinare sempre a icona/testo]` |
-| `--color-status-danger` | Errori, azioni distruttive, blocchi | `[es. #DC2626 / bg #FEE2E2]` | `[es. #EF4444 / bg #450A0A]` | `[Abbinare sempre a icona/testo]` |
-| `--color-status-info` | Informazioni neutre, badge informativi | `[es. #0284C7 / bg #E0F2FE]` | `[es. #38BDF8 / bg #082F49]` | `[Abbinare sempre a icona/testo]` |
+| `--color-bg-canvas` | Sfondo principale pagina | `#F8FAFC` | `#0B1120` | Sfondo base neutro |
+| `--color-bg-surface` | Card, pannelli, modali, sidebar | `#FFFFFF` | `#111827` | Superficie elevata |
+| `--color-bg-subtle` | Sfondi secondari, tavolo, header tabelle | `#F1F5F9` | `#1E293B` | Differenziazione morbida |
+| `--color-border-default` | Bordi card, input, divisori | `#E2E8F0` | `#334155` | Contrasto UI ≥ 3:1 |
+| `--color-border-strong` | Bordi hover/attivi | `#CBD5E1` | `#475569` | Separatori marcati |
+| `--color-text-primary` | Titoli e testo principale | `#0F172A` | `#F8FAFC` | Contrasto ≥ 12:1 |
+| `--color-text-secondary` | Sottotitoli, label, metadati | `#475569` | `#94A3B8` | Contrasto ≥ 4.5:1 |
+| `--color-text-muted` | Placeholder, testi secondari/offline | `#64748B` | `#64748B` | Solo per caption non critiche |
+| `--color-brand-primary` | CTA primaria, carta selezionata, focus ring | `#4F46E5` | `#6366F1` | Contrasto testo bianco ≥ 4.5:1 |
+| `--color-brand-primary-hover` | Hover CTA primaria | `#4338CA` | `#818CF8` | Feedback interattivo |
+| `--color-brand-subtle` | Sfondo badge brand / chip attivo | `#EEF2FF` | `#1E1B4B` | Accento morbido |
+| `--color-accent-teal` | Accento secondario / mazzo / grafico | `#0D9488` | `#2DD4BF` | Distinto dal brand |
+| `--color-status-success` | Online, votato, turno accettato | `#16A34A` / bg `#DCFCE7` | `#22C55E` / bg `#052E16` | Abbinare a icona `✓` o testo |
+| `--color-status-warning` | Consiglio dispersione, sessione in scadenza | `#B45309` / bg `#FEF3C7` | `#F59E0B` / bg `#451A03` | Abbinare a icona avviso |
+| `--color-status-danger` | Ban, errori, eliminazioni distruttive | `#DC2626` / bg `#FEE2E2` | `#EF4444` / bg `#450A0A` | Abbinare a icona errore |
+| `--color-status-info` | Info stato, sync polling | `#0284C7` / bg `#E0F2FE` | `#38BDF8` / bg `#082F49` | Abbinare a icona info |
 
 ### 2.2 Theming e Modalità Colore
-- **Modalità supportate:** `[Solo Light | Solo Dark | Light + Dark + System (preferenza OS)]`
-- **Tema di default:** `[es. System con fallback Light]`
-- **Persistenza preferenza utente:** `[es. localStorage chiave "theme" + script inline anti-FOUC prima del render]`
-- **Regole di adattamento Dark Mode:** `[Non invertire meccanicamente i colori; ridurre saturazione accenti, usare superfici a livelli di luminosità crescenti invece di ombre scure]`
+- **Modalità supportate:** `Light` + `Dark` selezionabili dall'utente (default iniziale rilevato da `prefers-color-scheme` con fallback `Light`).
+- **Persistenza preferenza utente:** `localStorage` chiave `sprintdeck_theme` (`light` | `dark`) + script inline minimale in `index.html` per applicare `data-theme` su `<html>` prima del render (zero FOUC).
+- **Regole di adattamento Dark Mode:** Superfici progressive (`#0B1120` → `#111827` → `#1E293B`), bordi visibili al posto di ombre pesanti, overlay ad alto contrasto sulle carte `.webp`.
 
 ### 2.3 Tipografia
-- **Font primario (UI & Body):** `[es. Inter / Plus Jakarta Sans — fallback: system-ui, -apple-system, sans-serif]`
-- **Font display / titoli *(se diverso)*:** `[Stesso del primario | es. Cal Sans / Outfit]`
-- **Font monospace (codice, ID, importi tabellari):** `[es. JetBrains Mono / Fira Code — usare font-variant-numeric: tabular-nums per numeri e tabelle]`
-- **Strategia caricamento font:** `[es. Self-hosted WOFF2 / next/font con font-display: swap per evitare CLS]`
+- **Font primario (UI & Body):** `Inter`, fallback `system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`.
+- **Font display / titoli:** `Inter` (weight `700`/`800`, tracking stretto).
+- **Font monospace (valori carte, KPI, versioni, statistiche):** `JetBrains Mono`, fallback `ui-monospace, SFMono-Regular, Menlo, monospace` con `font-variant-numeric: tabular-nums`.
+- **Strategia caricamento font:** Font self-hosted WOFF2 (o `@fontsource-variable/inter` + `@fontsource/jetbrains-mono`) inclusi nel bundle Vite — zero dipendenze CDN esterne (coerente con CSP restrittiva e privacy GDPR).
 
 | Token / Ruolo | Tag tipico | Dimensione (`rem` / `px`) | Line-height | Weight | Letter-spacing | Uso previsto |
 |---|---|---|---|---|---|---|
-| `display` | `h1` (hero) | `[es. 2.25rem / 36px]` | `[1.2]` | `[700]` | `[-0.025em]` | `[Landing / titoli hero]` |
-| `heading-1` | `h1` | `[es. 1.75rem / 28px]` | `[1.25]` | `[700]` | `[-0.02em]` | `[Titolo pagina principale]` |
-| `heading-2` | `h2` | `[es. 1.375rem / 22px]` | `[1.3]` | `[600]` | `[-0.015em]` | `[Titolo sezione]` |
-| `heading-3` | `h3` | `[es. 1.125rem / 18px]` | `[1.35]` | `[600]` | `[-0.01em]` | `[Titolo card / modale]` |
-| `body` | `p` | `[es. 0.9375rem / 15px]` | `[1.5]` | `[400]` | `[0]` | `[Testo corrente]` |
-| `body-sm` | `p`, `td` | `[es. 0.875rem / 14px]` | `[1.45]` | `[400]` | `[0]` | `[Tabelle, descrizioni secondarie]` |
-| `label` | `label`, `th` | `[es. 0.8125rem / 13px]` | `[1.4]` | `[500]` | `[0.01em]` | `[Etichette form, header colonne]` |
-| `caption` | `span`, `small` | `[es. 0.75rem / 12px]` | `[1.35]` | `[400]` | `[0.01em]` | `[Helper text, timestamp, badge]` |
+| `display` | `h1` (hero) | `2.375rem` / `38px` | `1.15` | `800` | `-0.025em` | Titolo Hero Home |
+| `heading-1` | `h1` | `1.75rem` / `28px` | `1.25` | `700` | `-0.02em` | Titolo pagine interne / Dashboard |
+| `heading-2` | `h2` | `1.375rem` / `22px` | `1.3` | `600` | `-0.015em` | Titoli sezione |
+| `heading-3` | `h3` | `1.0625rem` / `17px` | `1.35` | `600` | `-0.01em` | Titoli card, modali, sidebar |
+| `body` | `p` | `0.9375rem` / `15px` | `1.5` | `400` | `0` | Testo corrente |
+| `body-sm` | `p`, `td` | `0.875rem` / `14px` | `1.45` | `400` | `0` | Tabelle, descrizioni secondarie |
+| `label` | `label`, `th` | `0.8125rem` / `13px` | `1.4` | `500` | `0.01em` | Form label, header colonne |
+| `caption` | `span`, `small` | `0.75rem` / `12px` | `1.35` | `400` | `0.01em` | Badge, timestamp, stato sync |
+| `card-value` | `.poker-card-val` | `1.5rem`–`1.75rem` | `1.0` | `800` | `-0.02em` | Valore CSS sovrapposto alle carte `.webp` |
 
 ### 2.4 Spaziatura, Forme, Elevazioni e Z-Index
-- **Unità base spaziatura:** `[es. 4px (0.25rem)]`
-- **Scala spacing approvata:** `[4px (1), 8px (2), 12px (3), 16px (4), 20px (5), 24px (6), 32px (8), 40px (10), 48px (12), 64px (16)]`
-- **Border Radius:**
-  - `radius-sm`: `[es. 6px — badge, tag, checkbox]`
-  - `radius-md`: `[es. 8px — input, bottoni, elementi menu]`
-  - `radius-lg`: `[es. 12px — card, pannelli, dropdown]`
-  - `radius-xl`: `[es. 16px — modali, drawer]`
-  - `radius-full`: `[9999px — avatar, pill, switch]`
+- **Unità base spaziatura:** `4px` (`0.25rem`).
+- **Scala spacing approvata:** `4, 8, 12, 16, 20, 24, 32, 40, 48, 64` px.
+- **Border Radius:** `radius-sm: 6px`, `radius-md: 8px`, `radius-lg: 12px`, `radius-xl: 16px`, `radius-full: 9999px`.
 - **Elevazioni / Ombre:**
-  - `shadow-sm`: `[es. 0 1px 2px rgba(15,23,42,0.06) — card e controlli]`
-  - `shadow-md`: `[es. 0 4px 12px rgba(15,23,42,0.08) — dropdown, popover]`
-  - `shadow-lg`: `[es. 0 12px 32px rgba(15,23,42,0.14) — modali, dialog]`
-- **Scala `z-index` standardizzata:**
-  - `z-base: 0` | `z-sticky: 10` | `z-header: 20` | `z-drawer: 30` | `z-dropdown: 40` | `z-modal: 50` | `z-toast: 60` | `z-tooltip: 70`
+  - `shadow-sm`: `0 1px 2px rgba(15, 23, 42, 0.06)`
+  - `shadow-md`: `0 4px 12px rgba(15, 23, 42, 0.08)`
+  - `shadow-lg`: `0 12px 32px rgba(15, 23, 42, 0.14)`
+- **Scala `z-index`:** `z-base: 0` | `z-sticky: 10` | `z-header: 20` | `z-drawer: 30` | `z-dropdown: 40` | `z-modal: 50` | `z-toast: 60` | `z-tooltip: 70`.
 
 ---
 
 ## 3. Layout, Griglia e Strategia Responsive
 
 ### 3.1 Breakpoint e Griglia
-*(Approccio mobile-first salvo diversa indicazione.)*
 
 | Breakpoint | Larghezza viewport | Colonne griglia | Gutter | Margini pagina | Max-width contenuto |
 |---|---|---|---|---|---|
-| `xs` (Mobile) | `< 640px` | `[4]` | `[12px]` | `[16px]` | `[100%]` |
-| `sm` (Mobile large) | `≥ 640px` | `[4]` | `[16px]` | `[20px]` | `[100%]` |
-| `md` (Tablet) | `≥ 768px` | `[8]` | `[16px]` | `[24px]` | `[100%]` |
-| `lg` (Desktop) | `≥ 1024px` | `[12]` | `[24px]` | `[32px]` | `[1280px]` |
-| `xl` (Wide) | `≥ 1280px` | `[12]` | `[24px]` | `[32px]` | `[1440px (o fluid per tabelle dense)]` |
+| `xs` (Mobile) | `< 640px` | `4` | `12px` | `16px` | `100%` |
+| `sm` (Mobile large) | `≥ 640px` | `4` | `16px` | `20px` | `100%` |
+| `md` (Tablet) | `≥ 768px` | `8` | `16px` | `24px` | `100%` |
+| `lg` (Desktop) | `≥ 1024px` | `12` | `24px` | `32px` | `1280px` |
+| `xl` (Wide) | `≥ 1280px` | `12` | `24px` | `32px` | `1440px` |
 
 ### 3.2 Shell Applicativa e Architettura della Navigazione
 - **Layout principali previsti:**
-  - `AuthLayout`: `[Card centrata max-width 420px su sfondo canvas/split-screen, logo in alto, nessuna sidebar]`
-  - `AppShell`: `[Sidebar sinistra fissa 240px (collassabile a 64px su desktop) + Topbar 56px con breadcrumb, ricerca rapida, notifiche e menu utente]`
-  - `PublicLayout` *(se applicabile)*: `[Header sticky + contenuto centrato + footer]`
-- **Adattamento Mobile / Tablet:**
-  - `[es. Sidebar trasformata in Drawer laterale o Bottom Navigation (max 4–5 voci principali) su viewport < 768px]`
-  - `[es. Tabelle complesse convertite in card list o con scroll orizzontale e colonna primaria sticky]`
-- **Gerarchia e profondità navigazione:** `[Max 2 livelli nella sidebar; breadcrumb obbligatorio dal 2° livello di dettaglio in poi]`
+  - `PublicLayout` (Home, Wizard creazione, Contatti, 404): Header sticky `64px` (Logo `SprintDeck — Planning Poker`, pulsante Guida, selettore lingua `IT/EN/ES/FR`, toggle tema Light/Dark) + contenuto centrato + Footer (copyright, link Guida, Contatti, badge versione cliccabile per Changelog, link Dashboard Admin).
+  - `RoomLayout` (Stanza live): Topbar compatta `60px` (titolo sessione, badge modalità, pulsante "Copia link", export se `complete`, Guida, Lingua, Tema) + area 2 colonne (Stage centrale fluido con barra turni, tavolo carte, statistiche/consigli e mano di carte in basso + Sidebar destra `300px` con lista partecipanti online/offline e spunta voto). Su mobile `< 1024px` la lista partecipanti diventa un pannello collassabile/drawer o sezione impilata sotto il tavolo.
+  - `AdminLayout`: Sidebar sinistra `230px` (Panoramica KPI, Sessioni, Messaggi Contatti, Audit Log, Logout) + area operativa responsiva; su mobile `< 768px` diventa drawer laterale.
+  - `AuthLayout`: Card centrata `max-width: 420px` per `/admin/login`.
 
 ### 3.3 Mappatura e Ottimizzazione dei Mockup (`architecture/mockup/`)
-*(Se `architecture/mockup/` non contiene né mockup utente né proposte AI, scrivere `Non applicabile — nessun mockup previsto`.)*
 
 | File mockup (`mockup/`) | Schermata / Rotta (`architecture-frontend.md`) | Elementi funzionali mantenuti | Ottimizzazioni visive / UX applicate |
 |---|---|---|---|
-| `[es. dashboard.png]` | `[/dashboard]` | `[KPI in alto, grafico andamento, lista attività recenti]` | `[Griglia responsive 4→2→1 card KPI, gerarchia tipografica, stati empty/loading, contrasto WCAG AA]` |
-| `[...]` | `[...]` | `[...]` | `[...]` |
+| `ai-home.html` | `/` (Home) | Brand `SprintDeck — Planning Poker`, CTA "Crea nuova sessione", anteprima mazzo, spiegazione in 3 step, footer con versione/Contatti/Admin | Griglia responsive mobile-first, dark mode nativo, badge versione interattivo per Changelog |
+| `ai-room.html` | `/room/:sessionToken` | Tavolo centrale con carte coperte/scoperte, barra turni modalità Completa, statistiche + consiglio discreto, mano in basso, lista partecipanti a destra con stato online/offline e ban | Animazione 3D card flip rispettosa di `prefers-reduced-motion`, touch target `≥ 44px` su mobile, drawer partecipanti su schermi piccoli |
+| `ai-admin.html` | `/admin` | Sidebar 4 sezioni, 4 KPI card, pulsante pulizia sessioni scadute, tabelle paginate | Grafico trend 30 giorni con Recharts, filtri di ricerca e stato, dialog di conferma distruttivo per delete/cleanup |
 
 ---
 
 ## 4. Catalogo Componenti e Stati Interattivi
 
 ### 4.1 Regole uniformi degli Stati Interattivi
-Ogni componente interattivo DEVE implementare visivamente questi stati in modo coerente:
-- **Default:** aspetto base definito dai token.
-- **Hover:** variazione sfondo/bordo percepibile + `cursor: pointer` (solo su dispositivi con puntatore fine).
-- **Focus-visible:** anello di focus ad alto contrasto (`outline: 2px solid var(--color-brand-primary); outline-offset: 2px`) — **mai rimuovere il focus senza sostituto visibile**.
-- **Active / Pressed:** leggera variazione di tono o scala (`scale(0.98)` solo su bottoni).
-- **Disabled:** opacità ridotta (`0.5`), nessuna interazione (`pointer-events: none`), `cursor: not-allowed` o `aria-disabled`.
-- **Loading:** spinner integrato senza cambiare la larghezza del bottone (evita layout shift) e blocco click ripetuti.
-- **Error / Invalid:** bordo `--color-status-danger`, icona di stato e messaggio inline descrittivo collegato con `aria-describedby`.
-- **Selected / Active Nav:** sfondo accento morbido + indicatore visivo (bordo o testo bold) + `aria-current`.
+Ogni componente interattivo implementa: `default`, `hover`, `focus-visible` (`outline: 2px solid var(--color-brand-primary); outline-offset: 2px`), `active`, `disabled` (`opacity: 0.5`), `loading` (spinner senza layout shift), `error` (`--color-status-danger` + `aria-describedby`), `selected` (`aria-pressed` / `aria-current`).
 
 ### 4.2 Componenti Core del Design System
+
 | Componente | Varianti previste | Dimensioni | Regole d'uso e vincoli |
 |---|---|---|---|
-| **Button** | `primary`, `secondary`, `outline`, `ghost`, `danger` | `sm (32px)`, `md (40px)`, `lg (48px)` | `[Max 1 bottone primary per vista/sezione; supporta icona sinistra/destra e stato loading]` |
-| **Input / Textarea** | `default`, `error`, `disabled`, `readonly` | `md (40px)` | `[Label sempre visibile sopra il campo (mai solo placeholder); helper text opzionale sotto]` |
-| **Select / Combobox** | `single`, `multi`, `searchable` | `md (40px)` | `[Ricerca interna obbligatoria se > 8 opzioni; navigabile da tastiera]` |
-| **Checkbox / Radio / Switch** | `default`, `checked`, `indeterminate`, `disabled` | `md` | `[Switch solo per effetti immediati/toggle; Checkbox per selezioni in form con Salva]` |
-| **Badge / Status Pill** | `neutral`, `brand`, `success`, `warning`, `danger`, `info` | `sm`, `md` | `[Sempre con testo leggibile e opzionale dot/icona; mai solo colore]` |
-| **Card** | `default`, `interactive`, `bordered` | Padding `16px` / `24px` | `[Header opzionale, body, footer azioni]` |
-| **DataTable** | `standard`, `compact`, `selectable` | Riga `44px`–`52px` | `[Header sticky, sort visibile, filtri sopra la tabella, paginazione in basso, empty/skeleton integrati]` |
-| **Modal / Dialog** | `default`, `confirmation`, `destructive` | `sm (420px)`, `md (560px)`, `lg (760px)` | `[Focus trap, chiusura con Esc e backdrop (disabilitabile su form dirty), max 2 azioni nel footer]` |
-| **Drawer / Sheet** | `right`, `left`, `bottom (mobile)` | `400px`–`560px` | `[Preferito ai modali per dettagli laterali, filtri avanzati o form lunghi]` |
-| **Toast / Notification** | `success`, `error`, `warning`, `info` | `[Top-right / Bottom-right]` | `[Auto-dismiss 4–5s per success/info; persistente con chiusura manuale per error]` |
-| **Empty / Error State** | `page-level`, `section-level`, `inline` | Centrato | `[Icona/illustrazione sobria + titolo + spiegazione breve + CTA primaria o "Riprova"]` |
-| **Skeleton Loader** | `text`, `avatar`, `card`, `table-row` | Ricalca il layout reale | `[Animazione shimmer morbida, disattivata con prefers-reduced-motion]` |
+| **Button** | `primary`, `secondary`, `outline`, `ghost`, `danger` | `sm (32px)`, `md (40px)`, `lg (48px)` | Max 1 `primary` per sezione; stato `loading` integrato |
+| **Input / Textarea** | `default`, `error`, `disabled` | `md (40px)` | Label esplicita sempre sopra il campo + helper/errore sotto |
+| **Select / Segmented** | `single`, `segmented` | `md (40px)` | Navigabile da tastiera; segmented control per scelta Semplificata vs Completa |
+| **Checkbox / Switch** | `default`, `checked`, `disabled` | `md` | Switch per opzioni mazzo (`0`, `?`, `☕`), Checkbox per privacy contatti |
+| **Badge / Status Pill** | `neutral`, `brand`, `success`, `warning`, `danger`, `info` | `sm`, `md` | Sempre testo leggibile + icona/dot |
+| **Card** | `default`, `interactive`, `bordered` | Padding `16px` / `24px` | Bordo `--color-border-default`, `radius-lg` |
+| **DataTable** | `standard`, `compact` | Riga `44px`–`52px` | Paginazione, empty state e skeleton integrati |
+| **Modal / Dialog** | `default`, `confirmation`, `destructive`, `guide` | `sm (420px)`, `md (560px)`, `lg (780px)` | Focus trap, chiusura `Esc`, max 2 CTA nel footer |
+| **Toast** | `success`, `error`, `warning`, `info` | Top-right | Auto-dismiss `4s` per success/info; chiusura manuale per error |
+| **Empty / Error / Skeleton** | `page-level`, `section-level` | Centrato | Icona + titolo + spiegazione + bottone "Riprova" o CTA |
 
 ### 4.3 Componenti Specifici di Dominio
-*(Componenti su misura richiesti dalle funzionalità di `functional-spec.md`.)*
 
 | Componente custom | Requisito (`FR`) | Anatomia e comportamento chiave |
 |---|---|---|
-| `[es. BookingCalendarCard]` | `[FR-002]` | `[Slot selezionabili con stato disponibile/occupato/selezionato, legenda chiara, responsive]` |
-| `[...]` | `[...]` | `[...]` |
+| `PokerCard` | `FR-005` | Immagine `.webp` (`card-back.webp` coperta o `card-face-*.webp` scoperta) + overlay CSS ad alto contrasto per il valore; flip 3D fluido allo svelamento; stato selezionato sollevato nella mano |
+| `DeckConfigurator` | `FR-002` | Selettore 5 mazzi, slider/select `maxValue`, switch `0`/`?`/`☕`, anteprima live delle carte risultanti e pulsante "Ripristina default" |
+| `ParticipantSidebar` | `FR-004`, `FR-007` | Elenco partecipanti con dot verde/grigio (`online`/`offline`), badge `(Mod)`, icona `✓` se ha votato, voto visibile a carte scoperte e azione "Banna" visibile solo al Moderatore |
+| `RoundStatsBanner` | `FR-006` | Mostra Media, Valore più vicino, Moda/distribuzione (o solo Moda per T-Shirt) e callout discreto del consiglio basato su `adviceCode` |
+| `RoundsNavigator` | `FR-008` | Visibile solo in modalità `complete`: chip ordinati dei turni con stato (`voting`/`revealed`/`accepted` + voto accettato), pulsanti Prec./Succ., "+ Nuovo turno" e selettore accettazione voto finale |
+| `PlanningPokerGuideModal` | `FR-010` | Modale apribile da header/footer in qualsiasi schermata con guida completa multilingua e box evidenziato su discussione e rivotazione |
+| `ChangelogModal` | `FR-011` | Modale aperta dal badge versione nel footer, carica `GET /api/v1/changelog` mostrando versione, data, titolo ed elenco puntato modifiche |
 
 ---
 
 ## 5. Pattern UX, Flussi e Micro-Interazioni
 
 ### 5.1 Liste, Ricerca, Filtri e Azioni
-- **Barra strumenti liste:** `[Ricerca testuale a sinistra (debounce 300ms), filtri dropdown/chip al centro, CTA primaria "Nuovo ..." in alto a destra]`
-- **Filtri attivi:** `[Mostrare chip rimovibili dei filtri applicati + pulsante "Azzera filtri" se almeno uno è attivo]`
-- **Paginazione:** `[Paginazione numerata con selettore elementi per pagina (10/25/50) e conteggio totale visibile — oppure infinite scroll se feed]`
-- **Azioni su riga / Bulk actions:** `[Azioni frequenti inline o menu kebab (...); barra azioni contestuale quando ≥ 1 riga è selezionata]`
+- Tabelle Dashboard Admin con barra di ricerca (debounce `300ms`), filtri per stato/modalità, paginazione numerata (`20` righe default) e conferma distruttiva per eliminazione/cleanup.
 
 ### 5.2 Form e Inserimento Dati
-- **Layout form:** `[Colonna singola max-width 640px per leggibilità; 2 colonne solo per coppie logicamente affini (es. Nome/Cognome, CAP/Città)]`
-- **Campi obbligatori vs opzionali:** `[Indicare in modo uniforme (es. "(opzionale)" sui campi facoltativi se la maggioranza è obbligatoria, oppure "*" con legenda)]`
-- **Posizionamento azioni form:** `[Azione secondaria ("Annulla") a sinistra/affiancata, azione primaria ("Salva ...") a destra con enfasi visiva chiara]`
-- **Azioni distruttive (Elimina / Revoca):** `[Richiedere sempre conferma esplicita in Dialog distruttivo indicando l'elemento impattato e se l'azione è irreversibile]`
-- **Wizard multi-step *(se applicabile)*:** `[Indicatore di progresso chiaro (step corrente / completati / residui), salvataggio stato tra step e pulsante Indietro]`
+- Layout colonna singola `max-width: 640px` su Wizard creazione e pagina Contatti; errori inline vicino al campo; bottone disabilitato durante il submit per prevenire doppi invii.
 
 ### 5.3 Stati di Sistema e Feedback
-- **Caricamento iniziale:** `[Skeleton coerente con la struttura della pagina — evitare schermate bianche o spinner a schermo intero se evitabili]`
-- **Caricamento parziale / mutazioni:** `[Stato loading sul bottone trigger o progress bar sottile in alto; optimistic UI solo dove definito in architecture-frontend.md]`
-- **Empty State:** `[Spiega perché è vuoto (nessun dato ancora vs nessun risultato per i filtri) e offre azione immediata ("Crea primo..." o "Rimuovi filtri")]`
-- **Error State:** `[Messaggio comprensibile senza codici stack/tecnici + bottone "Riprova" e/o link di ritorno]`
-- **Pagine 403 / 404 / Offline:** `[Layout pulito coerente col brand, spiegazione chiara e azione di recupero]`
+- Skeleton coerenti al caricamento iniziale; banner non invasivo di riconnessione se il polling fallisce temporaneamente; pagine 404, 410 (sessione scaduta) e 403 (bannato) pulite con CTA chiara di ritorno alla Home.
 
 ### 5.4 Motion e Transizioni
-- **Principio:** `[Motion funzionale e discreta — guida l'attenzione e comunica relazioni spaziali senza rallentare l'utente]`
-- **Durate standard:**
-  - `duration-fast`: `[120ms — hover, focus, toggle]`
-  - `duration-normal`: `[200ms — dropdown, tab, apertura modale/drawer]`
-  - `duration-slow`: `[300ms — transizioni di pannelli ampi o espansioni]`
-- **Curve easing:** `[ease-out: cubic-bezier(0.16, 1, 0.3, 1) per entrate; ease-in: cubic-bezier(0.4, 0, 1, 1) per uscite]`
-- **Accessibilità motion:** `[Obbligatorio @media (prefers-reduced-motion: reduce) che riduce/azzera le animazioni non essenziali]`
+- `duration-fast: 120ms`, `duration-normal: 220ms`, `duration-slow: 350ms` (flip carta).
+- Curva `cubic-bezier(0.16, 1, 0.3, 1)`.
+- Regola obbligatoria `@media (prefers-reduced-motion: reduce)` che disattiva flip 3D e animazioni shimmer.
 
 ---
 
 ## 6. Iconografia, Media e Data Visualization
 
 ### 6.1 Iconografia
-- **Set icone:** `[es. Lucide Icons — allineato a architecture-frontend.md]`
-- **Stile e spessore:** `[Outline, stroke-width 1.75px / 2px, angoli arrotondati]`
-- **Dimensioni standard:** `[16px (inline/bottoni sm), 20px (navigazione/bottoni md), 24px (header/card), 32–48px (empty state)]`
-- **Accessibilità icone:** `[Icone decorative con aria-hidden="true"; bottoni solo-icona sempre con aria-label e tooltip]`
+- **Set icone:** `Lucide React` (`stroke-width: 1.75`, dimensioni `16px` / `20px` / `24px`). Icone decorative con `aria-hidden="true"`; bottoni solo-icona sempre con `aria-label`.
 
 ### 6.2 Immagini, Avatar e Media
-- **Avatar utente:** `[Circolare, fallback automatico con iniziali su sfondo deterministico accessibile]`
-- **Immagini e thumbnail:** `[Aspect ratio espliciti (16:9, 4:3, 1:1) con object-fit: cover per prevenire CLS; stato fallback se immagine rotta]`
+- Carte `.webp` con `width`/`height` espliciti (`aspect-ratio: 2 / 3`) per evitare qualsiasi CLS.
+- Iniziali partecipante renderizzate in badge circolare deterministico accessibile (nessun upload avatar).
 
-### 6.3 Data Visualization e Grafici *(se applicabile)*
-*(Se l'app non prevede grafici o dashboard analitiche, scrivere `Non applicabile — nessuna visualizzazione dati grafica prevista`.)*
-- **Libreria grafici:** `[es. Recharts / ECharts / Chart.js]`
-- **Palette serie dati:** `[5–6 colori distinguibili anche per daltonismo (es. Okabe-Ito o palette calibrata) + pattern/label dirette dove utile]`
-- **Regole grafici:** `[Titolo chiaro con unità di misura, tooltip interattivo formattato, legenda leggibile, stato vuoto gestito, responsive]`
+### 6.3 Data Visualization e Grafici
+- **Libreria grafici:** `Recharts` (usata nella Dashboard Admin per il grafico trend 30 giorni di sessioni e voti).
+- **Palette serie dati:** `#4F46E5` (sessioni), `#0D9488` (partecipanti), `#D97706` (voti) — distinguibili anche in Dark Mode e per daltonismo, con tooltip formattato e stato vuoto gestito.
 
 ---
 
 ## 7. UX Writing, Microcopy e Tono di Voce
 
-### 7.1 Tono di voce e terminologia
-- **Lingua principale UI:** `[es. Italiano]` *(allineata a `architecture-frontend.md` Sezione 12)*
-- **Registro:** `[es. Professionale, chiaro, diretto — diamo del "tu" all'utente | Formale "Lei"]`
-- **Coerenza terminologica:** `[Usare esclusivamente i termini definiti nel Glossario di functional-spec.md (es. sempre "Prenotazione", mai alternare con "Appuntamento" o "Ordine")]`
-
-### 7.2 Regole di Microcopy
-- **Pulsanti e CTA:** `[Verbo all'infinito + oggetto specifico: "Crea prenotazione", "Salva modifiche", "Elimina utente" — evitare "OK", "Invia", "Conferma" generici]`
-- **Messaggi di errore:** `[Struttura: cosa è successo + come risolvere (es. "Inserisci un indirizzo email valido, es. nome@dominio.it")]`
-- **Conferme azioni distruttive:** `[Esplicitare l'impatto: "Vuoi eliminare il progetto «Nome»? L'operazione è definitiva e rimuoverà tutti i dati associati."]`
-- **Formattazione localizzata:** `[Date, orari, numeri, percentuali e valute formattati secondo la locale attiva (es. IT: 03/12/2026, 1.250,50 €)]`
+- **Lingue UI:** `IT`, `EN`, `ES`, `FR` (chiavi i18n complete senza stringhe hardcoded nei componenti).
+- **Registro:** Professionale, chiaro, amichevole (in italiano si dà del "tu").
+- **Coerenza terminologica:** Usare sempre i termini del Glossario di `functional-spec.md` (`Moderatore`, `Partecipante`, `Sessione`, `Turno`, `Gira carte`, `Resetta turno`).
+- **CTA specifiche:** Verbo + oggetto ("Crea nuova sessione", "Copia link stanza", "Gira carte", "Accetta voto finale", "Pulisci sessioni scadute").
 
 ---
 
 ## 8. Accessibilità Visiva e Usabilità (Design a11y)
 
-- **Standard target:** `[es. WCAG 2.1 AA]` *(allineato a `request.md` e `architecture-frontend.md`)*
-- **Contrasto minimo verificato:**
-  - Testo normale (`< 18px` o `< 14px bold`): **`≥ 4.5:1`**
-  - Testo grande (`≥ 18px` o `≥ 14px bold`) e componenti UI / icone informative / bordi input: **`≥ 3:1`**
-- **Dimensione minima aree cliccabili / touch target:**
-  - Mobile / Touch: **`≥ 44 × 44 px`** (con spaziatura adeguata tra elementi adiacenti)
-  - Desktop: **`≥ 32–36 px`** di altezza minima per controlli interattivi
-- **Indipendenza dal colore:** `[Nessuna informazione critica (errori, stati, serie grafici) è comunicata solo tramite il colore: affiancare sempre testo, icona o pattern]`
-- **Zoom e ridimensionamento:** `[Layout leggibile e utilizzabile fino al 200% di zoom browser senza sovrapposizioni o perdita di contenuti]`
-- **Preferenze di sistema:** `[Rispetto di prefers-color-scheme e prefers-reduced-motion]`
+- **Standard target:** Allineato a `WCAG 2.1 AA`.
+- **Contrasto minimo verificato:** `≥ 4.5:1` per testo normale, `≥ 3:1` per componenti UI/bordi, `≥ 7:1` per il valore CSS delle carte.
+- **Touch target minimi:** `≥ 44 × 44 px` su mobile (incluse le carte nella mano).
+- **Indipendenza dal colore:** Stato online/offline, voto espresso, turno accettato ed errori includono sempre icona o testo oltre al colore.
+- **Preferenze di sistema:** Rispetto di `prefers-color-scheme` e `prefers-reduced-motion`; regione `aria-live="polite"` per annunciare lo svelamento delle carte agli screen reader.
 
 ---
 
 ## 9. Governance del Design e Sincronizzazione con il Codice
 
-- **Implementazione dei token nel codice:** `[es. Variabili CSS in src/styles/tokens.css mappate nel tema Tailwind/UI Kit — nessun valore colore/spacing hardcoded nei componenti]`
-- **Regola di estensione del Design System:**
-  1. Prima di creare un nuovo componente UI, verifica se esiste già nella Sezione 4.2 o se basta una variante.
-  2. Ogni nuovo token o componente riutilizzabile introdotto in sviluppo va aggiunto prima al catalogo del Design System e documentato qui.
-- **Versione e Changelog in UI:** `[Coerente con request.md Sezione 10.1 e architecture-frontend.md Sezione 6 — es. badge versione discreto nel footer sidebar, modale/pagina "Novità" con versione, data, titolo ed elenco puntato, oppure "Non applicabile"]`
-- **Checklist Design QA (per l'AI sviluppatrice prima di chiudere ogni milestone UI):**
-  - [ ] Tutti i colori, font, spacing e radius usano i token definiti nella Sezione 2.
-  - [ ] Tutti gli stati interattivi (`hover`, `focus-visible`, `disabled`, `loading`, `error`) sono presenti e coerenti.
-  - [ ] Ogni schermata gestisce `loading`, `empty` ed `error` state.
-  - [ ] Layout verificato su Mobile (`375px`), Tablet (`768px`) e Desktop (`1280px+`) senza overflow orizzontali indesiderati.
-  - [ ] Contrasto colori, focus tastiera e `prefers-reduced-motion` rispettati (incluso Dark Mode se attivo).
+- **Implementazione dei token nel codice:** Variabili CSS in `frontend/src/styles/tokens.css` mappate nel tema Tailwind CSS v4 (`@theme`). Nessun colore esadecimale raw sparso nei componenti.
+- **Versione e Changelog in UI:** Badge versione discreto nel footer (`v0.1.0`) cliccabile per aprire `ChangelogModal` alimentato da `/api/v1/changelog`.
+- **Checklist Design QA:**
+  - [ ] Tutti i token colore/font/spacing corrispondono alla Sezione 2.
+  - [ ] Stati interattivi completi su tutti i controlli.
+  - [ ] Gestiti `loading`, `empty` ed `error` state su ogni vista.
+  - [ ] Verificato su Mobile (`375px`), Tablet (`768px`) e Desktop (`1280px+`) in Light e Dark Mode.
+  - [ ] Contrasto, focus tastiera e `prefers-reduced-motion` verificati.
 
 ---
 
 ## 10. Questioni Aperte
 
-- [ ] [...]
+Nessuna questione aperta bloccante; i wireframe `ai-home.html`, `ai-room.html` e `ai-admin.html` in `architecture/mockup/` sono pronti per la conferma utente insieme alle specifiche.

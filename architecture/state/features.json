@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "project": "",
+  "project": "SprintDeck — Planning Poker",
   "profile": "STANDARD",
-  "updatedAt": "",
+  "updatedAt": "2026-12-06",
   "rules": {
     "immutability": "Non eliminare o indebolire mai un requisito o un criterio di accettazione esistente. In caso di cambio requisito, aggiorna prima architecture/functional-spec.md con approvazione utente.",
     "verification": "Un requisito puo passare allo stato 'verified' SOLO dopo esecuzione reale dei test automatici e/o della verifica runtime indicata in verificationEvidence."
@@ -10,15 +10,260 @@
   "features": [
     {
       "id": "FR-001",
-      "title": "[Esempio — sostituire durante Fase 1 con i requisiti reali di architecture/functional-spec.md]",
+      "title": "Landing page SEO-friendly SprintDeck — Planning Poker e avvio creazione sessione",
+      "priority": "MVP",
+      "milestone": "M4",
+      "status": "pending",
+      "businessRules": [],
+      "acceptanceCriteria": [
+        "Dato un visitatore su / Quando la pagina carica Allora mostra brand SprintDeck con sottotitolo Planning Poker, CTA 'Crea nuova sessione' e introduzione al Planning Poker.",
+        "Dato la home caricata Quando si ispezionano title/meta/h1 Allora includono SprintDeck e Planning Poker nella lingua attiva."
+      ],
+      "verificationEvidence": {
+        "tests": [],
+        "runtimeCheck": "",
+        "lastVerifiedCommit": "",
+        "lastVerifiedAt": "",
+        "reviewerStatus": "pending"
+      }
+    },
+    {
+      "id": "FR-002",
+      "title": "Wizard creazione sessione (Semplificata/Completa), 5 mazzi configurabili e preferenze localStorage (120gg)",
+      "priority": "MVP",
+      "milestone": "M2",
+      "status": "pending",
+      "businessRules": ["BR-001", "BR-004", "BR-011"],
+      "acceptanceCriteria": [
+        "Dato il wizard compilato con modalita, titolo, descrizione e configurazione mazzo Quando il Moderatore avvia la sessione Allora il BE crea la sessione con session_token GUID e user_token e apre la stanza.",
+        "Dato un Moderatore che torna entro 120 giorni Quando apre /create Allora ritrova le ultime impostazioni salvate in localStorage e puo ripristinare i default con un pulsante."
+      ],
+      "verificationEvidence": {
+        "tests": [],
+        "runtimeCheck": "",
+        "lastVerifiedCommit": "",
+        "lastVerifiedAt": "",
+        "reviewerStatus": "pending"
+      }
+    },
+    {
+      "id": "FR-003",
+      "title": "Accesso via link condivisibile (GUID + user_token 30gg) e scelta nome partecipante",
+      "priority": "MVP",
+      "milestone": "M2",
+      "status": "pending",
+      "businessRules": ["BR-001", "BR-003", "BR-010", "BR-011"],
+      "acceptanceCriteria": [
+        "Dato un link /room/{session_token} Quando un Partecipante lo apre Allora ottiene un user_token in localStorage (30gg) e sceglie il proprio nome prima di votare.",
+        "Dato una sessione inesistente, scaduta (>60gg) o un partecipante bannato Quando tenta l'accesso Allora il BE risponde rispettivamente 404, 410 o 403 PARTICIPANT_BANNED."
+      ],
+      "verificationEvidence": {
+        "tests": [],
+        "runtimeCheck": "",
+        "lastVerifiedCommit": "",
+        "lastVerifiedAt": "",
+        "reviewerStatus": "pending"
+      }
+    },
+    {
+      "id": "FR-004",
+      "title": "Sincronizzazione live via polling HTTP (3s configurabile) e stato presenza online/offline (15s)",
+      "priority": "MVP",
+      "milestone": "M2",
+      "status": "pending",
+      "businessRules": ["BR-001", "BR-002"],
+      "acceptanceCriteria": [
+        "Dato un utente nella stanza Quando il client esegue polling ogni N secondi (default 3s) Allora il BE aggiorna last_seen_at e restituisce lo stato completo della sessione.",
+        "Dato un partecipante inattivo per oltre 15 secondi Quando gli altri client eseguono polling Allora appare Offline nella lista a destra e non blocca lo svelamento automatico."
+      ],
+      "verificationEvidence": {
+        "tests": [],
+        "runtimeCheck": "",
+        "lastVerifiedCommit": "",
+        "lastVerifiedAt": "",
+        "reviewerStatus": "pending"
+      }
+    },
+    {
+      "id": "FR-005",
+      "title": "Votazione con carte .webp + CSS, tavolo coperto e svelamento automatico/manuale",
+      "priority": "MVP",
+      "milestone": "M2",
+      "status": "pending",
+      "businessRules": ["BR-004", "BR-007"],
+      "acceptanceCriteria": [
+        "Dato un turno voting Quando un utente seleziona una carta del mazzo Allora il voto e salvato, la carta appare coperta al centro e il valore resta nascosto fino allo svelamento.",
+        "Dato che tutti i partecipanti online non bannati hanno votato Quando arriva l'ultimo voto Allora il turno passa automaticamente a revealed e blocca nuovi voti (409)."
+      ],
+      "verificationEvidence": {
+        "tests": [],
+        "runtimeCheck": "",
+        "lastVerifiedCommit": "",
+        "lastVerifiedAt": "",
+        "reviewerStatus": "pending"
+      }
+    },
+    {
+      "id": "FR-006",
+      "title": "Calcolo automatico statistiche (media, valore piu vicino, moda) e consigli discreti",
+      "priority": "MVP",
+      "milestone": "M2",
+      "status": "pending",
+      "businessRules": ["BR-005", "BR-006"],
+      "acceptanceCriteria": [
+        "Dato un turno svelato su mazzo numerico Quando il BE calcola le statistiche Allora esclude ? e coffee da media e nearestDeckValue, calcola moda e distribuzione completa.",
+        "Dato una dispersione >= 2 step o mazzo T-Shirt Quando le carte sono scoperte Allora mostra un consiglio discreto non vincolante (per T-Shirt senza media numerica)."
+      ],
+      "verificationEvidence": {
+        "tests": [],
+        "runtimeCheck": "",
+        "lastVerifiedCommit": "",
+        "lastVerifiedAt": "",
+        "reviewerStatus": "pending"
+      }
+    },
+    {
+      "id": "FR-007",
+      "title": "Controlli Moderatore (Gira carte, Resetta turno, Banna partecipante)",
+      "priority": "MVP",
+      "milestone": "M2",
+      "status": "pending",
+      "businessRules": ["BR-003", "BR-008"],
+      "acceptanceCriteria": [
+        "Dato un Moderatore nella stanza Quando clicca Gira carte, Resetta turno o Banna partecipante Allora l'operazione viene applicata con audit log e rimozione voto del bannato.",
+        "Dato un Partecipante che invoca endpoint di moderazione Allora il BE rifiuta con 403 FORBIDDEN."
+      ],
+      "verificationEvidence": {
+        "tests": [],
+        "runtimeCheck": "",
+        "lastVerifiedCommit": "",
+        "lastVerifiedAt": "",
+        "reviewerStatus": "pending"
+      }
+    },
+    {
+      "id": "FR-008",
+      "title": "Modalita Completa multi-turno: pre-creazione, aggiunta in corsa, navigazione, riapertura e accettazione voto",
+      "priority": "MVP",
+      "milestone": "M2",
+      "status": "pending",
+      "businessRules": ["BR-008", "BR-009", "BR-011"],
+      "acceptanceCriteria": [
+        "Dato una sessione complete Quando il Moderatore aggiunge turni, naviga avanti/indietro o accetta qualsiasi carta del mazzo su un turno revealed Allora salva voto finale e snapshot statistiche.",
+        "Dato un turno accepted Quando il Moderatore lo resetta Allora il turno torna voting per rivotare."
+      ],
+      "verificationEvidence": {
+        "tests": [],
+        "runtimeCheck": "",
+        "lastVerifiedCommit": "",
+        "lastVerifiedAt": "",
+        "reviewerStatus": "pending"
+      }
+    },
+    {
+      "id": "FR-009",
+      "title": "Export risultati sessione Completa in CSV (anti-formula injection) e JSON",
+      "priority": "MVP",
+      "milestone": "M2",
+      "status": "pending",
+      "businessRules": ["BR-009", "BR-012"],
+      "acceptanceCriteria": [
+        "Dato una sessione complete Quando viene richiesto GET .../export?format=csv Allora restituisce CSV UTF-8 con protezione CSV Formula Injection su tutti i campi testo.",
+        "Dato una sessione complete Quando viene richiesto GET .../export?format=json Allora restituisce JSON strutturato con tutti i turni, voti svelati/accettati e statistiche."
+      ],
+      "verificationEvidence": {
+        "tests": [],
+        "runtimeCheck": "",
+        "lastVerifiedCommit": "",
+        "lastVerifiedAt": "",
+        "reviewerStatus": "pending"
+      }
+    },
+    {
+      "id": "FR-010",
+      "title": "Guida completa al Planning Poker sempre accessibile (modale multilingua)",
+      "priority": "MVP",
+      "milestone": "M4",
+      "status": "pending",
+      "businessRules": [],
+      "acceptanceCriteria": [
+        "Dato qualsiasi schermata dell'app Quando l'utente apre la Guida Allora visualizza la guida completa localizzata con focus su discussione dei voti discordanti e rivotazione senza interrompere il polling."
+      ],
+      "verificationEvidence": {
+        "tests": [],
+        "runtimeCheck": "",
+        "lastVerifiedCommit": "",
+        "lastVerifiedAt": "",
+        "reviewerStatus": "pending"
+      }
+    },
+    {
+      "id": "FR-011",
+      "title": "UI Multilingua (IT, EN, ES, FR), Tema Light/Dark, versione in footer e modale Changelog",
+      "priority": "MVP",
+      "milestone": "M4",
+      "status": "pending",
+      "businessRules": [],
+      "acceptanceCriteria": [
+        "Dato l'header dell'app Quando l'utente cambia lingua tra IT/EN/ES/FR o tema Light/Dark Allora l'interfaccia si aggiorna subito e la preferenza persiste in localStorage.",
+        "Dato il badge versione nel footer Quando l'utente ci clicca Allora si apre la modale Changelog popolata da GET /api/v1/changelog."
+      ],
+      "verificationEvidence": {
+        "tests": [],
+        "runtimeCheck": "",
+        "lastVerifiedCommit": "",
+        "lastVerifiedAt": "",
+        "reviewerStatus": "pending"
+      }
+    },
+    {
+      "id": "FR-012",
+      "title": "Pagina Contatti con validazione/sanitizzazione rigorosa, salvataggio DB e invio SMTP",
+      "priority": "MVP",
+      "milestone": "M3",
+      "status": "pending",
+      "businessRules": ["BR-011"],
+      "acceptanceCriteria": [
+        "Dato un form Contatti valido Quando viene inviato Allora il BE sanitizza i campi, salva in contact_messages, tenta invio email SMTP e risponde 201 Created.",
+        "Dato un errore SMTP temporaneo Quando il form viene inviato Allora il messaggio resta salvato su DB con email_sent = 0 senza perdita dati."
+      ],
+      "verificationEvidence": {
+        "tests": [],
+        "runtimeCheck": "",
+        "lastVerifiedCommit": "",
+        "lastVerifiedAt": "",
+        "reviewerStatus": "pending"
+      }
+    },
+    {
+      "id": "FR-013",
+      "title": "Autenticazione Amministratore dedicata (Argon2id, cookie HttpOnly, CSRF, rate limit)",
       "priority": "MVP",
       "milestone": "M1",
       "status": "pending",
-      "businessRules": [
-        "BR-001"
-      ],
+      "businessRules": ["BR-011"],
       "acceptanceCriteria": [
-        "Dato [stato iniziale] Quando [azione] Allora [risultato verificabile]"
+        "Dato credenziali admin valide Quando si chiama POST /api/v1/admin/login Allora imposta cookie HttpOnly Secure SameSite=Strict e registra audit log.",
+        "Dato credenziali errate o richieste senza cookie su /admin/* Allora risponde 401 UNAUTHORIZED e applica rate limit 5 tentativi / 15 min."
+      ],
+      "verificationEvidence": {
+        "tests": [],
+        "runtimeCheck": "",
+        "lastVerifiedCommit": "",
+        "lastVerifiedAt": "",
+        "reviewerStatus": "pending"
+      }
+    },
+    {
+      "id": "FR-014",
+      "title": "Dashboard Amministratore: KPI, trend, gestione/pulizia sessioni scadute (60gg), messaggi contatti e audit log",
+      "priority": "MVP",
+      "milestone": "M3",
+      "status": "pending",
+      "businessRules": ["BR-010"],
+      "acceptanceCriteria": [
+        "Dato l'admin autenticato su /admin Quando consulta la dashboard Allora vede KPI, trend 30 giorni, sessioni paginate, messaggi contatti gestibili/eliminabili (GDPR) e audit log.",
+        "Dato sessioni inattive da oltre 60 giorni Quando l'admin avvia la pulizia (o CLI cleanup-sessions.php) Allora le sessioni scadute sono eliminate con audit log."
       ],
       "verificationEvidence": {
         "tests": [],

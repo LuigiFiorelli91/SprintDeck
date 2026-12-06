@@ -1,31 +1,20 @@
 # CODING STANDARDS — Standard di Sviluppo, Guardrail e Contratto Comandi
 
-- **Stato:** `[DA COMPILARE | BOZZA | APPROVATO]`
-- **Ultimo aggiornamento:** `[YYYY-MM-DD]`
+- **Stato:** `APPROVATO`
+- **Ultimo aggiornamento:** `2026-12-06`
 - **Dipendenze:** `architecture-backend.md`, `architecture-frontend.md`, `infrastructure.md`
-
-> **Scopo:** definire convenzioni di codice, regole di qualità, tooling,
-> strategia di test, workflow Git, **guardrail vincolanti per l'AI
-> sviluppatrice** e il **contratto dei comandi eseguibili**. Garantisce codice
-> coerente, pulito, sicuro e verificabile.
->
-> **Istruzioni per l'AI:**
-> - Ogni strumento (linter, formatter, typechecker, test runner) e ogni comando
->   nella **Tabella Comandi (Sezione 10)** deve corrispondere esattamente allo
->   stack definito in `architecture-backend.md` / `architecture-frontend.md` e
->   agli step CI di `infrastructure.md`.
-> - Non lasciare regole vaghe: scrivi convenzioni concrete che si possono
->   verificare automaticamente.
 
 ---
 
 ## 1. Lingua, Stile e Formattazione
 
-- **Lingua del codice (identificatori, file, commenti, commit, log tecnici):** `[Inglese | Italiano — coerente con request.md]`
-- **Lingua testi rivolti all'utente (UI, messaggi errore utente, email):** `[Coerente con i18n in functional-spec.md]`
-- **Guida di stile di riferimento:** `[es. TypeScript Strict + ESLint recommended | PEP 8 / Ruff | Effective Go]`
-- **Formattazione automatica:** `[es. Prettier / Biome / Ruff format / gofmt — nessuna discussione manuale di stile]`
-- **Impostazioni `.editorconfig`:** `[UTF-8, LF line endings, indentazione 2/4 spazi, newline finale]`
+- **Lingua del codice (identificatori, file, commenti, commit, log tecnici):** `Inglese` (coerente con `request.md` Sezione 10).
+- **Lingua testi rivolti all'utente (UI, messaggi errore localizzati, guida):** Multilingua `IT`, `EN`, `ES`, `FR` tramite `i18next` (nessuna stringa utente hardcoded nei componenti React).
+- **Guida di stile di riferimento:**
+  - Backend (PHP 8.3+): `PSR-12` + `declare(strict_types=1);` + `PHPStan` livello 8.
+  - Frontend (TypeScript 5.x + React 19): `TypeScript strict` + `ESLint 9` flat config (`@typescript-eslint`, `react-hooks`, `jsx-a11y`).
+- **Formattazione automatica:** `php-cs-fixer` (BE) e `Prettier` (FE).
+- **Impostazioni `.editorconfig`:** UTF-8, LF line endings (inclusi `*.sh`), indentazione `4` spazi per PHP e `2` spazi per TS/TSX/JSON/CSS/YAML, newline finale obbligatoria.
 
 ---
 
@@ -33,189 +22,147 @@
 
 | Elemento | Convenzione | Esempio |
 |---|---|---|
-| Variabili, funzioni, metodi | `[es. camelCase / snake_case]` | `[calculateTotal / calculate_total]` |
-| Classi, tipi, interfacce, componenti UI | `[es. PascalCase]` | `[OrderService, UserCard]` |
-| Costanti globali / Env var | `[es. UPPER_SNAKE_CASE]` | `[MAX_RETRY_COUNT, DATABASE_URL]` |
-| File sorgente | `[es. kebab-case / snake_case / PascalCase per componenti]` | `[order.service.ts / order_service.py]` |
-| Directory / Moduli | `[es. kebab-case / snake_case]` | `[user-profiles / user_profiles]` |
-| Tabelle e colonne DB | `[Rinvio a database-schema.md]` | `[snake_case]` |
-| Campi payload API | `[Rinvio a api-spec.md]` | `[camelCase / snake_case]` |
+| Variabili, funzioni, metodi (PHP & TS) | `camelCase` | `calculateStatistics`, `pollingIntervalSeconds` |
+| Classi, tipi, interfacce, componenti React | `PascalCase` | `SessionService`, `PokerCard`, `RoundStatsBanner` |
+| Costanti globali / Config env | `UPPER_SNAKE_CASE` | `MAX_ROUNDS_PER_SESSION`, `VITE_API_BASE_URL` |
+| File sorgente PHP | `PascalCase.php` (PSR-4) | `SessionController.php`, `DeckBuilder.php` |
+| File sorgente TS/React | `PascalCase.tsx` (componenti) / `camelCase.ts` (lib/hook) | `PokerCard.tsx`, `apiClient.ts` |
+| Directory / Moduli | `PascalCase` in `backend/src/` (PSR-4), `kebab-case` in `frontend/src/` | `Modules/Session`, `features/room` |
+| Tabelle e colonne DB | `snake_case` (vedi `database-schema.md`) | `contact_messages`, `last_seen_at` |
+| Campi payload API JSON | `camelCase` (vedi `api-spec.md`) | `sessionToken`, `nearestDeckValue` |
 
 ---
 
 ## 3. Principi di Struttura e Qualità del Codice
 
-- **Organizzazione:** `[Feature-based / Vertical slices allineate ai moduli in architecture-backend.md e architecture-frontend.md]`
+- **Organizzazione:** Vertical slices / moduli per dominio sia nel backend (`backend/src/Modules/*`) sia nel frontend (`frontend/src/features/*`).
 - **Modularità e dimensioni:**
-  - Funzioni corte e focalizzate su una singola responsabilità (preferire < 40–50 righe, max 3 livelli di annidamento, usare early return).
-  - File coesi (segnale di refactoring se superano ~300–400 righe).
-  - Separare sempre la logica di business pura dall'I/O (DB, HTTP, filesystem) per massimizzare la testabilità.
-- **Gestione import e dipendenze:**
-  - `[es. Path alias chiari (@/...), ordinamento automatico import, divieto di dipendenze circolari e di import trasversali dentro internals di altri moduli]`
-- **Monorepo / Codice condiviso (se applicabile):** `[es. Pacchetto packages/shared per tipi, enum e schemi di validazione condivisi tra BE e FE | Non applicabile]`
+  - Funzioni/metodi mirati (`< 45` righe, max 3 livelli di annidamento, early return).
+  - File coesi (refactoring se superano `~350` righe).
+  - Logica di business pura (`Deck`, `Stats`, `Advice`, `InputSanitizer`, `CsvSanitizer`) sempre separata da PDO e HTTP.
 - **Gestione dipendenze esterne:**
-  - Lockfile sempre committato.
-  - Installare solo librerie approvate nelle specifiche architetturali (o giustificarne l'aggiunta prima di installarle).
+  - `composer.lock` e `package-lock.json` sempre committati.
+  - Vietato aggiungere librerie esterne non approvate nelle specifiche senza conferma preventiva (`harness/start.md` Sezione 9.4).
 
 ---
 
 ## 4. Commenti e Documentazione
 
-- **Regola d'oro:** il codice spiega il *cosa* (nomi espressivi e tipi precisi); i commenti spiegano il *perché* (vincoli di business, workaround, trade-off non ovvi).
-- **Evitare:** commenti ridondanti che parafrasano la riga sotto e codice morto commentato (usare Git per la storia).
-- **Docstring / JSDoc:** obbligatori su interfacce pubbliche, funzioni di libreria condivise e regole di business complesse (`BR-XXX`).
-- **Aggiornamento `README`:** ogni nuovo comando, env var o prerequisito operativo va documentato immediatamente.
+- **Regola d'oro:** Il codice spiega il *cosa*; i commenti spiegano il *perché* (es. regole `BR-005` arrotondamento prudenziale, protezione `BR-012` CSV Formula Injection).
+- **PHPDoc / JSDoc:** Obbligatori su interfacce pubbliche (`MailerInterface`), tipi generici PHPStan e metodi che implementano regole di business `BR-XXX`.
+- **Aggiornamento `README.md`:** Ogni nuovo comando, parametro in `config.template.json` o prerequisito operativo va documentato subito.
 
 ---
 
 ## 5. Gestione degli Errori
 
-- **Mai silenziare errori:** vietati blocchi `catch` vuoti o che ignorano eccezioni senza gestirle o rilanciarle con contesto.
-- **Errori tipizzati:** usare esclusivamente la gerarchia di errori applicativi definita in `architecture-backend.md` (e mappata in `api-spec.md`).
-- **Fail-fast sui confini:** validare tutti gli input esterni (HTTP, env, file, webhook, risposte di API terze) appena entrano nel sistema.
-- **Messaggi sicuri:** mai esporre stacktrace, query SQL o dettagli interni nelle risposte verso l'utente finale.
+- **Mai silenziare errori:** Vietati `catch` vuoti.
+- **Errori tipizzati:** Usare esclusivamente la gerarchia `AppException` definita in `architecture-backend.md` Sezione 5.
+- **Fail-fast sui confini:** Validare `config.json` allo startup e ogni input HTTP/CLI al confine d'ingresso.
+- **Messaggi sicuri:** Mai esporre stacktrace, query SQL o percorsi filesystem al client.
 
 ---
 
 ## 6. Linting, Analisi Statica e Type Checking
 
-- **Linter:** `[es. ESLint 9 flat config / Biome / Ruff / golangci-lint]`
-- **Type Checker:** `[es. tsc --noEmit con strict: true, noUncheckedIndexedAccess: true | mypy --strict / pyright]`
-- **File di configurazione:** `[es. eslint.config.mjs, tsconfig.json, pyproject.toml]`
-- **Zero-warning policy in CI:** `[Lint, format check e typecheck sono bloccanti in CI — build fallisce su qualsiasi errore]`
-- **Architectural Fitness Functions (Guardrail Meccanici):**
-  - `[es. Regole lint/import boundaries per impedire dipendenze circolari e import diretti negli internals di altri moduli]`
-  - `[es. Verifica automatica su migrazioni DB: PK intere, colonne created_at/updated_at e coppia up/down]`
-  - `[Validatore automatico harness: python harness/scripts/validate_harness.py --mode all]`
+- **Linter & Formatter:**
+  - BE: `friendsofphp/php-cs-fixer` (check) + `phpstan/phpstan` livello `8`.
+  - FE: `eslint` 9 flat config + `prettier --check`.
+- **Type Checker:** `phpstan` level 8 (BE) e `tsc --noEmit` con `strict: true`, `noUncheckedIndexedAccess: true` (FE).
+- **Zero-warning policy in CI:** Lint, format check e typecheck bloccanti in CI.
+- **Architectural Fitness Functions:**
+  - Validatore automatico harness: `python harness/scripts/validate_harness.py --mode all --require-approved`.
+  - Verifica automatica migrazioni: `php backend/bin/migrate.php verify` (`up -> down -> up` + controllo PK intere e `created_at`/`updated_at`).
 
 ---
 
 ## 7. Standard di Testing
 
-- **Framework e strumenti:** `[Allineati a architecture-backend.md e architecture-frontend.md]`
-- **Convenzione file di test:** `[es. *.test.ts / test_*.py; unit test vicini al modulo, integration/e2e in tests/]`
-- **Struttura test:** pattern **Arrange – Act – Assert** con nomi descrittivi del comportamento (`should reject cancellation within 24h of appointment`).
-- **Determinismo:** zero `sleep` arbitrari nei test; usare clock/time mockabili, seed deterministici e DB isolato/transazionale.
-- **Soglie di copertura minime:**
-  - Logica di business core (`services` / `domain` / `BR-XXX`): `[es. >= 80%]`
-  - Endpoint API critici e controlli di autorizzazione (inclusi casi 401/403/IDOR): `[100% dei percorsi critici]`
-  - Flussi utente MVP (E2E): `[Copertura di tutti i flussi critici in functional-spec.md]`
+- **Framework:** `PHPUnit 11` (BE) + `Vitest` & `Testing Library` (FE Unit/Component) + `Playwright` (E2E).
+- **Convenzione file:** `*Test.php` in `backend/tests/Unit/` e `backend/tests/Integration/`; `*.test.ts(x)` in `frontend/src/`; `*.spec.ts` in `frontend/tests/e2e/`.
+- **Pattern:** **Arrange – Act – Assert** con nomi descrittivi.
+- **Determinismo:** Clock iniettabile (`ClockInterface`) nel backend per testare deterministicamente il timeout offline (`15s`) e la scadenza sessioni (`60gg`) senza `sleep()`.
+- **Soglie minime:**
+  - Logica core (`Deck`, `Stats`, `Advice`, `Sanitizer`): `>= 85%`.
+  - Endpoint API e test negativi di sicurezza (`401`/`403`/IDOR/XSS/SQLi/CSV): `100%` degli endpoint protetti.
+  - Flussi utente MVP E2E: copertura completa di creazione, join, votazione, svelamento, modalità Completa, export, contatti e Dashboard Admin.
 
 ---
 
 ## 8. Controllo Versione (Git), Versionamento App e Changelog
 
 ### 8.1 Git e Code Review
-- **Strategia di branching:** `[es. Trunk-based (main sempre rilasciabile + branch brevi feat/*, fix/*, chore/*) | GitHub Flow]`
-- **Convenzioni commit:** `[es. Conventional Commits: feat(scope): ..., fix(scope): ..., refactor(...): ..., test(...): ..., docs(...): ..., chore(...): ...]`
-- **Cosa NON committare mai (`.gitignore`):** `.env`, `.env.local`, chiavi private (`*.pem`, `*.key`), build output, cache locali, database locali (`*.sqlite`), log.
-- **Checklist di Review / Auto-Review prima di chiudere una PR o milestone:**
-  - [ ] Rispetta le specifiche (`functional-spec`, `api-spec`, `database-schema`, `security`).
-  - [ ] Nessun segreto hardcoded o PII nei log.
-  - [ ] Input validati e controlli di autorizzazione/ownership presenti.
-  - [ ] **Versione applicazione aggiornata** e **changelog aggiornato** (secondo Sezione 8.2).
-  - [ ] Test aggiunti/aggiornati e tutti verdi.
-  - [ ] Lint, format, typecheck e build verdi.
+- **Strategia di branching:** Trunk-based (`main` sempre verde + branch brevi `feat/*`, `fix/*`, `chore/*`).
+- **Convenzioni commit:** Conventional Commits (`feat(room): ...`, `fix(security): ...`, `chore(build): ...`).
+- **`.gitignore` obbligatorio:** `backend/config/config.json`, `backend/vendor/`, `backend/logs/*.log`, `frontend/node_modules/`, `frontend/dist/`, `dist/`, `.phpunit.cache/`.
 
-### 8.2 Versionamento dell'Applicazione (Obbligatorio ad ogni modifica)
-- **Schema di versionamento:** `[es. Semantic Versioning MAJOR.MINOR.PATCH — es. 0.1.0 -> 0.1.1 (fix) / 0.2.0 (nuova feature) / 1.0.0 (prima release o breaking change)]`
-- **File sorgente unico della versione (SSOT):** `[es. VERSION | package.json | pyproject.toml — sincronizzato tra tutti i moduli/app del repository]`
-- **Regola di aggiornamento:** la versione DEVE essere incrementata **ad ogni modifica/task completato o rilascio** dell'applicazione sviluppata.
-- **Esposizione della versione:** `[es. GET /health/live, CLI --version, footer/pagina Info in UI, tag release/immagine Docker]`
+### 8.2 Versionamento dell'Applicazione (Obbligatorio ad ogni modifica — `ADR-009`)
+- **Schema di versionamento:** Semantic Versioning `MAJOR.MINOR.PATCH` (`0.1.0` iniziale → `0.1.1` fix / `0.2.0` feature / `1.0.0` rilascio MVP produzione).
+- **File sorgente unico della versione (SSOT):** File `VERSION` nella root del repository (letto a runtime dal BE e in build dal FE e da `build.sh`/`build.ps1`).
+- **Esposizione della versione:** Footer UI (cliccabile per Changelog), `GET /api/v1/config/public`, `GET /api/v1/health/live`, `GET /api/v1/health/ready` e nome archivio `dist/sprintdeck-<env>-v<version>.tar.gz`.
 
 ### 8.3 Strategia di Supporto al Changelog
-- **Modalità scelta dall'utente:** `[File dedicato aggiornato ad ogni modifica (uso libero da parte dell'utente) | File dedicato + visualizzazione in UI/API | Generato da Git/Release | Gestito su DB/Backoffice | Nessun changelog]`
-- **Percorso e formato file (se su file):** `[es. CHANGELOG.md | changelog.json | changelog.yaml | Non applicabile]`
-- **Esposizione nell'app:** `[es. Nessuna (solo file gestito dall'utente) | Pagina/Modale "Novità" + GET /api/v1/changelog | Comando CLI --changelog]`
-- **Campi obbligatori di ogni voce del Changelog:**
-  1. **Versione** (allineata 1:1 alla versione corrente dell'app)
-  2. **Data** (`YYYY-MM-DD`)
-  3. **Titolo** (sintesi breve del rilascio/modifica)
-  4. **Elenco puntato delle modifiche** (lista dettagliata e leggibile delle variazioni fatte)
-
-> **Formato standard di riferimento — Markdown (`CHANGELOG.md`):**
-> ```markdown
-> ## [0.2.0] - 2026-11-27 — Gestione prenotazioni e notifiche email
-> - Aggiunta creazione e cancellazione prenotazioni con vincolo 24 ore.
-> - Integrato invio email automatico di conferma prenotazione.
-> - Corretta validazione del fuso orario sul calendario.
-> ```
->
-> **Formato standard di riferimento — Strutturato (`changelog.json`, ideale se l'utente vorrà poi leggerlo o mostrarlo nell'app):**
-> ```json
-> [
->   {
->     "version": "0.2.0",
->     "date": "2026-11-27",
->     "title": "Gestione prenotazioni e notifiche email",
->     "changes": [
->       "Aggiunta creazione e cancellazione prenotazioni con vincolo 24 ore.",
->       "Integrato invio email automatico di conferma prenotazione.",
->       "Corretta validazione del fuso orario sul calendario."
->     ]
->   }
-> ]
-> ```
+- **Modalità scelta dall'utente:** **File dedicato strutturato + visualizzazione integrata nell'app** (`request.md` Sezione 10.1).
+- **Percorso e formato file:** `changelog.json` nella root del repository (array JSON ordinato dal più recente al più vecchio).
+- **Esposizione nell'app:** `GET /api/v1/changelog` + modale **"Novità / Changelog"** aperta dal badge versione nel footer.
+- **Campi obbligatori di ogni voce:** `version`, `date` (`YYYY-MM-DD`), `title`, `changes` (array di stringhe).
 
 ---
 
 ## 9. Guardrail Vincolanti per l'AI Sviluppatrice
 
-L'agente AI che implementa il codice DEVE rispettare **senza eccezioni**
-queste regole:
-
-1. **Nessun segreto o configurazione hardcoded:** URL, porte, credenziali, chiavi API e soglie di ambiente vanno sempre letti dalla configurazione tipizzata (`.env`).
-2. **Nessuna scorciatoia sui tipi o sul linter:** vietato usare `any`, `@ts-ignore`, `@ts-expect-error`, `# type: ignore`, `eslint-disable` o soppressioni analoghe salvo casi eccezionali documentati con commento esplicito.
-3. **Nessun codice placeholder / stub dimenticato:** vietato consegnare funzioni vuote, dati finti hardcodati in produzione o commenti `// TODO: implementare` sui requisiti della milestone corrente.
-4. **Coerenza contrattuale rigorosa:** ogni modifica a schema DB, endpoint API o env var deve restare sincronizzata con migrazioni, DTO/tipi, test e `.env.example`.
-5. **Sicurezza by default:** ogni nuovo endpoint o query DB deve includere validazione input, controllo permessi/ruolo e filtro ownership/tenant dove richiesto dal Preset di sicurezza e dalla matrice in `security.md`.
-6. **Integrità schema DB e migrazioni:** ogni tabella DEVE avere chiave primaria intera (`BIGINT`/`INTEGER` identity) e colonne `created_at`/`updated_at` gestite automaticamente dal DB. È vietato modificare migrazioni già rilasciate: ogni modifica allo schema richiede una **nuova** migrazione idempotente (scrivibile/modificabile a mano) con script **`up` e `down` retrocompatibili**, verificata con il ciclo `up -> down -> up`.
-7. **Versionamento e Changelog continui:** ad ogni modifica dell'applicazione, incrementa la **versione** nel file sorgente unico (Sezione 8.2) e, se il changelog su file è attivo, aggiungi in testa la relativa voce completa di **versione, data, titolo ed elenco puntato delle modifiche** (Sezione 8.3).
-8. **Verifica reale prima di dichiarare completato:** eseguire sempre i comandi della Sezione 10 (incluso `validate_harness.py` e smoke test runtime reale) e verificare l'output effettivo prima di marcare un task come completato.
-9. **Divieto assoluto di Test Gaming / Reward Hacking:** vietato saltare test (`.skip`, `xit`, `@pytest.mark.skip`), commentare assertion, abbassare soglie di coverage/lint o sostituire comportamenti reali con mock fittizi per forzare un passaggio verde.
-10. **Circuit Breaker Anti-Loop e Confini di Autonomia:** se lo stesso errore fallisce per **3 tentativi consecutivi**, fermati, produci una diagnosi strutturata e scala all'utente invece di tentare patch casuali. Rispetta rigorosamente la matrice di autonomia in `harness/start.md` (Sezione 9.4).
-11. **Handoff e Memoria Multi-Sessione:** aggiorna sempre `architecture/state/progress.md`, `architecture/state/features.json` (passando a `verified` solo su evidenza reale) e `architecture/state/lessons-learned.md` (in caso di errori non ovvi o correzioni) prima di chiudere una sessione o milestone.
+1. **Nessun segreto o configurazione hardcoded:** leggere sempre da `backend/config/config.json` (BE) o `VITE_API_BASE_URL` (FE).
+2. **Nessuna scorciatoia sui tipi o sul linter:** vietati `any`, `@ts-ignore`, `@phpstan-ignore-line`, `eslint-disable` ingiustificati.
+3. **Nessun codice placeholder / stub dimenticato:** vietati `TODO` o dati mockati in produzione.
+4. **Coerenza contrattuale rigorosa:** ogni modifica a DB/API/config resta sincronizzata con `migrations/`, `config.template.json`, tipi TS e test.
+5. **Sicurezza by default:** ogni input passa per `InputSanitizer`, ogni query usa PDO prepared statements, ogni endpoint applica i middleware RBAC.
+6. **Integrità schema DB e migrazioni:** solo PK intere `BIGINT UNSIGNED`, `created_at`/`updated_at` automatici MariaDB, migrazioni `up`/`down` idempotenti e append-only verificate con `up -> down -> up`.
+7. **Versionamento e Changelog continui:** aggiornare `VERSION` e `changelog.json` ad ogni milestone/modifica.
+8. **Verifica reale prima di dichiarare completato:** eseguire tutti i comandi della Sezione 10 + verifica runtime reale.
+9. **Divieto assoluto di Test Gaming:** vietati `.skip`, `markTestSkipped`, assertion rimosse o soglie abbassate.
+10. **Circuit Breaker Anti-Loop (3 tentativi)** e rispetto dei confini di autonomia (`harness/start.md` Sezione 9.4).
+11. **Handoff e Memoria Multi-Sessione:** aggiornare `progress.md`, `features.json`, `lessons-learned.md` e `HISTORY.md`.
 
 ---
 
 ## 10. Contratto dei Comandi Standard (Command Contract)
 
-> Questi sono i comandi canonici del progetto (es. script in `package.json`,
-> `Makefile` o `justfile`), usati da sviluppatori, AI e pipeline CI.
-
 | Scopo | Comando canonico | Note |
 |---|---|---|
-| Installazione dipendenze | `[es. pnpm install --frozen-lockfile]` | Deterministico da lockfile |
-| Avvio ambiente locale | `[es. pnpm dev]` | Avvia app in modalità sviluppo |
-| Build di produzione | `[es. pnpm build]` | Verifica compilazione/bundle completo |
-| Build & Packaging deploy (`dist/`) | `[es. ./build.sh [--env test] | Non applicabile]` | Se previsto in `infrastructure.md` Sezione 8.1: default `production`, opzionale `test`, genera archivio + installer in `dist/` |
-| Lint | `[es. pnpm lint]` | Exit code != 0 su errori |
-| Controllo formattazione | `[es. pnpm format:check]` | `format` per applicare fix |
-| Typecheck | `[es. pnpm typecheck]` | Analisi statica tipi |
-| Test Unit | `[es. pnpm test:unit]` | Veloci, senza dipendenze esterne |
-| Test Integration | `[es. pnpm test:integration]` | Con DB/servizi di test |
-| Test E2E | `[es. pnpm test:e2e]` | Flussi end-to-end critici |
-| Crea nuova migrazione (`up`/`down`) | `[es. pnpm db:migrate:create <nome>]` | Genera coppia file `up` + `down` modificabili a mano |
-| Applica migrazioni DB (`up`) | `[es. pnpm db:migrate:up]` | Applica tutte le migrazioni pendenti (idempotente) |
-| Rollback migrazione DB (`down`) | `[es. pnpm db:migrate:down]` | Esegue lo script `down` dell'ultima migrazione |
-| Verifica ciclo migrazioni | `[es. pnpm db:migrate:verify]` | Esegue `up -> down -> up` + riesecuzione idempotente su DB test |
-| Seed DB | `[es. pnpm db:seed]` | Idempotente |
-| Security / Audit dipendenze | `[es. pnpm audit --audit-level=high]` | Controllo vulnerabilità note |
-| Validazione meccanica Harness | `python harness/scripts/validate_harness.py --mode all` | Verifica segnaposto, tracciabilità `FR`/`ADR`, `features.json` e `.env` |
+| Installazione dipendenze BE | `composer --working-dir=backend install` | Deterministico da `composer.lock` |
+| Installazione dipendenze FE | `npm --prefix frontend ci` | Deterministico da `package-lock.json` |
+| Avvio ambiente locale BE | `php -S 127.0.0.1:8080 -t backend/public` | API su `:8080` |
+| Avvio ambiente locale FE | `npm --prefix frontend run dev` | Vite su `:5173` con proxy `/api` |
+| Build di produzione FE | `npm --prefix frontend run build` | Bundle statico `frontend/dist/` |
+| Build & Packaging deploy (`dist/`) | `./build.sh` (o `.\build.ps1`) / `--env test` | Default `production`; genera archivio `.tar.gz` + `install.sh` in `dist/` |
+| Lint BE | `composer --working-dir=backend run lint` | `php-cs-fixer fix --dry-run --diff` |
+| Lint FE | `npm --prefix frontend run lint` | `eslint .` (zero warning) |
+| Format check FE | `npm --prefix frontend run format:check` | `prettier --check .` |
+| Typecheck BE | `composer --working-dir=backend run typecheck` | `phpstan analyse --level=8` |
+| Typecheck FE | `npm --prefix frontend run typecheck` | `tsc --noEmit` |
+| Test Unit BE | `composer --working-dir=backend run test:unit` | PHPUnit `--testsuite Unit` |
+| Test Integration & Security BE | `composer --working-dir=backend run test:integration` | PHPUnit `--testsuite Integration` su MariaDB test |
+| Test Unit & Component FE | `npm --prefix frontend run test:unit` | Vitest + Testing Library |
+| Test E2E | `npm --prefix frontend run test:e2e` | Playwright Desktop + Mobile |
+| Applica migrazioni DB (`up`) | `php backend/bin/migrate.php up` | Idempotente con lock MariaDB |
+| Rollback migrazione DB (`down`) | `php backend/bin/migrate.php down` | Rollback ultima migrazione |
+| Verifica ciclo migrazioni | `php backend/bin/migrate.php verify` | `up -> down -> up` + verifica idempotenza |
+| Seed DB (solo dev) | `php backend/bin/seed.php` | Idempotente |
+| Security / Audit dipendenze | `composer --working-dir=backend audit` & `npm --prefix frontend audit --audit-level=high` | SCA in CI |
+| Validazione meccanica Harness | `python harness/scripts/validate_harness.py --mode all` | Exit code `0` obbligatorio |
 
 ---
 
 ## 11. Definizione di "Done" (DoD)
 
-Un task, una feature o una milestone si considera **DONE** solo quando:
-1. Tutti i criteri di accettazione associati (`FR-XXX` / `BR-XXX`) sono soddisfatti.
-2. Il codice rispetta convenzioni, guardrail e architettura definita.
-3. Tutti i controlli automatici (`lint`, `format:check`, `typecheck`, `test`, `build`, `validate_harness.py`) **e la verifica runtime reale** passano con successo senza test gaming.
-4. Le eventuali migrazioni DB, variabili `.env.example`, **versione dell'applicazione**, **changelog** (se abilitato), `architecture/state/features.json`, `architecture/state/progress.md` e documentazione operativa sono aggiornati.
-5. Nessuna regressione introdotta su feature o test esistenti (e Review indipendente `PASS` se richiesta dal Profilo Harness).
+Un task, una feature o una milestone è **DONE** solo quando:
+1. Tutti i criteri Given/When/Then (`FR-XXX` / `BR-XXX`) sono soddisfatti.
+2. Tutti i comandi della Sezione 10 (lint, format, typecheck, test, build, `validate_harness.py`) **e la verifica runtime reale** passano senza test gaming.
+3. `VERSION`, `changelog.json`, `architecture/state/features.json`, `architecture/state/progress.md` e `architecture/implementation-plan.md` sono aggiornati.
+4. Per le milestone critiche e prima del rilascio finale, il Review Gate (`harness/protocols/review-protocol.md`) restituisce `PASS`.
 
 ---
 
 ## 12. Questioni Aperte
 
-- [ ] [...]
+Nessuna questione aperta bloccante.

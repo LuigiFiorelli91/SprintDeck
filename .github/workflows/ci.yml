@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  harness:
+    name: Validate AI Harness
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python harness/scripts/validate_harness.py --mode all --require-approved
+
+  backend:
+    name: Backend (PHP 8.3)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: pdo_mysql, mbstring, openssl, json
+          tools: composer:v2
+      - run: composer --working-dir=backend install --no-interaction --prefer-dist
+      - run: composer --working-dir=backend run lint
+      - run: composer --working-dir=backend run typecheck
+      - run: composer --working-dir=backend run test:unit
+      - run: composer --working-dir=backend audit
+
+  frontend:
+    name: Frontend (React + TypeScript)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm --prefix frontend ci
+      - run: npm --prefix frontend run lint
+      - run: npm --prefix frontend run format:check
+      - run: npm --prefix frontend run typecheck
+      - run: npm --prefix frontend run test:unit
+      - run: npm --prefix frontend run build
+      - run: npm --prefix frontend audit --audit-level=high

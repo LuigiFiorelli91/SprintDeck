@@ -1,234 +1,214 @@
 # ARCHITECTURE BACKEND — Specifica Architetturale Lato Server / Core
 
-- **Stato:** `[DA COMPILARE | BOZZA | APPROVATO | NON APPLICABILE]`
-- **Ultimo aggiornamento:** `[YYYY-MM-DD]`
+- **Stato:** `APPROVATO`
+- **Ultimo aggiornamento:** `2026-12-06`
 - **Dipendenze:** `functional-spec.md`, `database-schema.md`, `api-spec.md`, `security.md`
-
-> **Scopo:** definire in modo concreto stack, librerie, architettura interna,
-> organizzazione dei moduli, pattern di persistenza, validazione, resilienza,
-> job asincroni e test del backend (o della logica core per app CLI/desktop).
->
-> **Istruzioni per l'AI:**
-> - Non duplicare il catalogo endpoint (sta in `api-spec.md`), né la matrice
->   permessi (sta in `security.md`), né la topologia cloud/CI-CD (sta in
->   `infrastructure.md`): fai riferimento esplicito a quei file.
-> - Compila con precisione la **Tabella delle Librerie Chiave (Sezione 1.2)**
->   così l'AI sviluppatrice sa esattamente quali dipendenze installare.
-> - Se l'applicazione non ha backend (es. sito statico puro), imposta lo stato
->   a `NON APPLICABILE` con motivazione.
 
 ---
 
 ## 1. Stack Tecnologico e Dipendenze Chiave
 
 ### 1.1 Runtime e Framework
-- **Linguaggio e versione pinnata:** `[es. TypeScript 5.x su Node.js 22 LTS | Python 3.12 | Go 1.23 | Java 21]`
-- **Framework applicativo:** `[es. Fastify / NestJS / FastAPI / Spring Boot / Gin / ...]`
-- **Package manager & Build tool:** `[es. pnpm 9 / uv / Maven / Cargo]`
-- **Motivazione delle scelte (ADR):** `[es. Vedi ADR-001 in implementation-plan.md]`
+- **Linguaggio e versione pinnata:** `PHP 8.3+` (`declare(strict_types=1);` obbligatorio in ogni file PHP; compatibile con PHP-FPM 8.3/8.4 su VPS Linux)
+- **Framework applicativo:** `Slim Framework 4.x` (`slim/slim ^4.14` + `slim/psr7 ^1.7`) — micro-framework PSR-7/PSR-15 leggero, zero magia globale, perfetto per Nginx + PHP-FPM su VPS condiviso.
+- **Package manager & Build tool:** `Composer 2.x` (`composer.lock` committato).
+- **Motivazione delle scelte (ADR):** Vedi `ADR-001`, `ADR-002`, `ADR-003` in `implementation-plan.md`.
 
 ### 1.2 Librerie chiave approvate
+
 | Categoria | Libreria / Pacchetto | Versione / Range | Ruolo preciso |
 |---|---|---|---|
-| ORM / Query Builder | `[...]` | `[...]` | `[Accesso DB e migrazioni]` |
-| Validazione schemi | `[es. Zod / Pydantic v2]` | `[...]` | `[Validazione input API, DTO ed env]` |
-| Autenticazione / Crypto | `[...]` | `[...]` | `[Password hashing Argon2id, JWT/sessioni]` |
-| Logging strutturato | `[es. Pino / structlog]` | `[...]` | `[Log JSON con requestId]` |
-| HTTP Client outbound | `[...]` | `[...]` | `[Chiamate a servizi esterni con timeout/retry]` |
-| Mail / Queue / Storage SDK | `[...]` | `[...]` | `[...]` |
-| Testing | `[es. Vitest + Supertest / pytest + httpx]` | `[...]` | `[Unit e Integration test]` |
+| Micro-framework HTTP | `slim/slim` + `slim/psr7` | `^4.14` / `^1.7` | Routing REST, middleware PSR-15, Request/Response |
+| Database Access | `ext-pdo` (`pdo_mysql`) | PHP stdlib | Query parametrizzate native su MariaDB (no ORM pesante) |
+| Email / SMTP | `phpmailer/phpmailer` | `^7.0` | Invio email form Contatti (driver `smtp` o `mail` VPS, allineato a `LuigiFiorelli`) |
+| Logging strutturato | `monolog/monolog` | `^3.7` | Log JSON strutturati con `requestId` e redaction |
+| UUID / Token CSPRNG | `ramsey/uuid` | `^4.7` | Generazione e validazione rigorosa UUIDv4 (`session_token`, `user_token`) |
+| Analisi statica (dev) | `phpstan/phpstan` | `^1.12` | Typechecking statico livello 8 |
+| Code Style (dev) | `friendsofphp/php-cs-fixer` | `^3.64` | Formattazione PSR-12 automatica |
+| Testing (dev) | `phpunit/phpunit` | `^11.4` | Unit, Integration e Security API tests |
 
 ---
 
 ## 2. Stile Architetturale e Suddivisione Moduli
 
-- **Modello architetturale:** `[Monolite modulare | Clean/Hexagonal Architecture | Microservizi | Serverless | CLI Core]`
-- **Motivazione:** [...]
+- **Modello architetturale:** `Monolite modulare` a layer puliti (Controller → Service/Domain → Repository), con separazione netta della logica di business pura (calcolo mazzi, statistiche, consigli, sanitizzazione) dall'I/O MariaDB/SMTP.
+- **Motivazione:** Semplicità operativa per team ridotto su singolo VPS Nginx + PHP-FPM, bassissimo consumo RAM, altissima testabilità unitaria senza dipendenze esterne.
 
 ### 2.1 Diagramma dei componenti e dipendenze
 
 ```mermaid
 flowchart TB
-    Client["Client (Web/Mobile/API Consumer)"] --> Gateway["HTTP Layer / Routers / Middleware"]
-    Gateway --> Validation["Input Validation & Auth Guard"]
-    Validation --> Modules["Domain Modules (Services / Use Cases)"]
-    Modules --> Repo["Repositories / Data Access"]
-    Modules --> Adapters["External Service Adapters"]
-    Repo --> DB[("Database")]
-    Modules --> Queue["Async Queue / Worker"]
+    Client["React SPA (Polling + Actions)"] --> Nginx["Nginx Reverse Proxy"]
+    Nginx --> PublicEntry["backend/public/index.php (PHP-FPM)"]
+    PublicEntry --> MW["Middleware Pipeline (RequestId, Headers/CORS, BodyLimit, RateLimit, Auth)"]
+    MW --> Controllers["HTTP Controllers (Input Validation + DTO Mapping)"]
+    Controllers --> Services["Domain Services (Sessions, Rounds, Stats, Contact, Admin)"]
+    Services --> Repos["PDO Repositories (Parameterized SQL)"]
+    Services --> MailAdapter["MailerPort (PHPMailer / Mock)"]
+    Repos --> DB[("MariaDB")]
 ```
 
 ### 2.2 Mappa dei moduli di dominio e confini
+
 | Modulo | Responsabilità (cosa fa) | Cosa NON fa | Dipendenze interne consentite |
 |---|---|---|---|
-| `auth` | `[Registrazione, login, sessioni, token]` | `[Gestione profili business complessi]` | `users`, `notifications` |
-| `[modulo_core]` | `[...]` | `[...]` | `[...]` |
+| `Config` | Caricamento e validazione fail-fast di `backend/config/config.json`, lettura `VERSION` e `changelog.json` | Query DB o rendering HTTP | — |
+| `Security` | `InputSanitizer`, `RateLimiter`, `AdminAuthService`, `CsrfValidator`, middleware auth/RBAC/headers | Logica di Planning Poker | `Config`, `Audit` |
+| `Deck` | Definizione dei 5 mazzi (`BR-004`), costruzione mazzo da `deck_config`, validazione carta | Accesso DB | — |
+| `Stats` | Calcolo puro di media, valore più vicino, moda, distribuzione, `spreadSteps` e `adviceCode` (`BR-005`, `BR-006`) | Accesso DB | `Deck` |
+| `Session` | Creazione sessione, join/nome, polling stato, presence online/offline (`15s`), ban, export CSV/JSON | Logica admin/contatti | `Deck`, `Stats`, `Audit`, `Config` |
+| `Round` | Voto (con `SELECT ... FOR UPDATE` + auto-reveal), reveal manuale, reset, creazione/navigazione/accettazione turni | Autenticazione admin | `Deck`, `Stats`, `Audit` |
+| `Contact` | Validazione/sanitizzazione form contatti, salvataggio DB, invio email via `MailerPort` | Autenticazione stanze | `Security`, `Audit`, `Mail` |
+| `Admin` | Login/logout admin, KPI dashboard, lista sessioni, cleanup sessioni scadute (`60 gg`), gestione messaggi, audit log | Votazione stanze | `Security`, `Audit`, `Config` |
+| `Audit` | Scrittura append-only e lettura paginata su `audit_logs` | Logica di dominio | `Database` |
 
-- **Regola sui confini tra moduli:** `[es. un modulo accede ai dati di un altro solo tramite il suo Service/Facade pubblico, mai interrogandone direttamente le tabelle/repository]`
+- **Regola sui confini tra moduli:** Un modulo accede ai dati di un altro solo tramite il suo Service o Repository dedicato; i moduli puri `Deck` e `Stats` non hanno alcuna dipendenza da PDO o HTTP.
 
 ---
 
 ## 3. Struttura del Progetto
 
-Albero completo delle directory del backend con il ruolo di ciascuna:
-
 ```text
 backend/
+├── bin/
+│   ├── migrate.php              # Runner CLI migrazioni SQL (up | down | status | verify)
+│   ├── seed.php                 # Seed demo idempotente (solo dev/local)
+│   ├── cleanup-sessions.php     # Pulizia CLI sessioni scadute (schedulabile via cron)
+│   └── hash-password.php        # Helper CLI generazione hash Argon2id per config.json
+├── config/
+│   ├── config.template.json     # Template versionato in Git (nessun segreto reale)
+│   └── config.json              # Configurazione reale locale/VPS (GITIGNORED, permessi 0640)
+├── public/
+│   └── index.php                # Unico file esposto da Nginx PHP-FPM (bootstrap Slim)
 ├── src/
-│   ├── config/          # Validazione fail-fast env e configurazione
-│   ├── common/          # Errori custom, middleware globali, logger, utility pure
-│   ├── db/              # Client DB, schema, migrazioni, seed
-│   ├── modules/         # Moduli feature-based (es. auth/, users/, ...)
-│   │   └── <modulo>/
-│   │       ├── <modulo>.controller.ts
-│   │       ├── <modulo>.service.ts
-│   │       ├── <modulo>.repository.ts
-│   │       ├── <modulo>.schema.ts   # Validazione e DTO
-│   │       └── <modulo>.test.ts
-│   ├── integrations/    # Adapter verso servizi esterni (email, pagamenti, storage, AI)
-│   ├── jobs/            # Worker asincroni e task pianificati
-│   ├── app.ts           # Composizione app (testabile senza ascolto porta)
-│   └── server.ts        # Entrypoint avvio HTTP + graceful shutdown
-├── tests/               # Integration & E2E API test
-└── [...]
+│   ├── AppFactory.php           # Composizione app DI + routes + middleware (testabile in-process)
+│   ├── Config/
+│   │   ├── AppConfig.php        # Value object tipizzato + validazione fail-fast
+│   │   └── VersionProvider.php  # Lettura VERSION e changelog.json
+│   ├── Common/
+│   │   ├── Database.php         # Factory PDO (UTC, emulated prepares off, exception mode)
+│   │   ├── Exception/           # AppException, ValidationException, ForbiddenException, ConflictException...
+│   │   ├── Middleware/          # RequestId, SecurityHeaders, Cors, JsonBodyLimit, ErrorHandler, RateLimit, Auth
+│   │   ├── Security/            # InputSanitizer, CsvSanitizer, TokenValidator
+│   │   └── LoggerFactory.php    # Monolog JSON con redaction
+│   ├── Modules/
+│   │   ├── Deck/                # DeckPreset, DeckBuilder
+│   │   ├── Stats/               # RoundStatisticsCalculator, AdviceEngine
+│   │   ├── Session/             # SessionController, SessionService, SessionRepository, ExportService
+│   │   ├── Round/               # RoundController, RoundService, RoundRepository
+│   │   ├── Contact/             # ContactController, ContactService, ContactRepository
+│   │   ├── Admin/               # AdminController, AdminAuthService, AdminDashboardService, AdminRepository
+│   │   ├── Audit/               # AuditRepository
+│   │   └── System/              # HealthController, PublicConfigController, ChangelogController
+│   └── Integrations/
+│       └── Mail/                # MailerInterface, PhpMailerAdapter, NullMailerAdapter (test)
+├── tests/
+│   ├── Unit/                    # Deck, Stats, Advice, InputSanitizer, CsvSanitizer
+│   ├── Integration/             # API + MariaDB test (inclusi 401/403/IDOR/XSS/SQLi/CSV)
+│   └── Support/                 # TestAppFactory, DatabaseTestHelper
+├── composer.json
+├── composer.lock
+├── phpstan.neon
+├── .php-cs-fixer.dist.php
+└── phpunit.xml.dist
 ```
 
 ---
 
 ## 4. Strati, Dependency Injection e Flusso di una Richiesta
 
-- **Controller / Transport layer:** `[Parsing HTTP/CLI, validazione schema, chiamata al service, mapping risposta — ZERO logica di business]`
-- **Service / Use Case layer:** `[Orchestrazione logica di business, regole BR-XXX, transazioni, emissione eventi, controllo autorizzazione di dominio]`
-- **Repository / Data Access layer:** `[Query tipizzate verso DB, applicazione automatica filtro tenant_id / soft-delete]`
-- **Domain / Entity & Value Objects:** `[Tipi di dominio, invarianti, macchine a stati]`
-- **DTO & Validazione ai confini:** `[Validazione rigorosa in ingresso con stripping campi sconosciuti; serializzazione esplicita in uscita per non esporre mai campi sensibili come password_hash]`
-- **Dependency Injection:** `[es. Constructor injection manuale / container DI — tutti i service ricevono interfacce per facilitare il mocking nei test]`
+- **Controller / Transport layer:** Estrae payload JSON e header, valida formato base, chiama il Service e serializza la risposta nell'envelope standard (`api-spec.md` Sezione 2.2) — **zero logica di business nei controller**.
+- **Service / Use Case layer:** Implementa le regole `BR-001`..`BR-012`, orchestra le transazioni DB, verifica stato/ruoli e registra gli eventi in `audit_logs`.
+- **Repository / Data Access layer:** Incapsula tutte le query PDO parametrizzate; nessun SQL sparso nei controller o nei service.
+- **DTO & Validazione ai confini:** Ogni input passa attraverso `InputSanitizer` + validatori dedicati con allowlist esplicita dei campi; la serializzazione in uscita usa mapper espliciti che non includono mai `user_token` altrui né campi interni sensibili.
+- **Dependency Injection:** Constructor injection manuale esplicita in `AppFactory::create(AppConfig $config, ?MailerInterface $mailer = null)` — zero reflection overhead, sostituzione immediata di `MailerInterface` nei test.
 
 ---
 
 ## 5. Gestione Errori e Risposte
 
-> Formato esatto del payload di errore e codici in `api-spec.md`.
-
-- **Gerarchia di errori di dominio:** `[es. AppError base -> ValidationError (422), UnauthorizedError (401), ForbiddenError (403), NotFoundError (404), ConflictError (409), ExternalServiceError (502/503)]`
-- **Error Handler centralizzato:** `[Middleware globale che intercetta ogni eccezione, mappa AppError al formato api-spec.md, logga stacktrace per 5xx e restituisce messaggio generico sicuro al client]`
-- **Gestione eccezioni non catturate (`uncaughtException` / `unhandledRejection`):** `[Log critico + chiusura controllata per restart sicuro dal runtime]`
+- **Gerarchia di errori di dominio:** `AppException` (base) → `BadRequestException (400)`, `UnauthorizedException (401)`, `ForbiddenException (403)`, `NotFoundException (404)`, `ConflictException (409)`, `GoneException (410)`, `ValidationException (422, con array details)`, `RateLimitException (429, con retryAfter)`.
+- **Error Handler centralizzato:** Middleware globale Slim che intercetta `AppException` (mappandola al payload `error.{code, message, details, requestId}` di `api-spec.md`) e ogni `\Throwable` inattesa (loggando stacktrace su Monolog e restituendo `500 INTERNAL_ERROR` generico senza dettagli interni).
 
 ---
 
 ## 6. Integrazione Autenticazione e Autorizzazione
 
-> Specifiche complete di sicurezza, hashing e matrice permessi in `security.md`.
-
-- **Pipeline middleware/guard:** `[RequestId -> Security Headers/CORS -> Rate Limiter -> Auth Middleware -> Tenant Context -> RBAC Guard -> Controller]`
-- **Contesto richiesta (Request Context):** `[Oggetto tipizzato con userId, roles, tenantId, requestId propagato tramite argomento esplicito o AsyncLocalStorage/context]`
-- **Prevenzione IDOR nel backend:** `[Ogni query per ID include sempre il vincolo di ownership/tenantId a livello di repository o service]`
+- **Pipeline middleware:** `ErrorHandler` → `RequestIdMiddleware` → `SecurityHeadersMiddleware` → `CorsMiddleware` → `JsonBodyLimitMiddleware (64KB)` → `RateLimitMiddleware` → `[SessionAuthMiddleware / ModeratorGuardMiddleware / AdminAuthMiddleware + CsrfMiddleware]` → `Controller`.
+- **Contesto richiesta:** Attributi PSR-7 tipizzati sulla `ServerRequestInterface` (`requestId`, `sessionContext`, `participantContext`, `adminSession`).
+- **Prevenzione IDOR:** Ogni query di stanza risolve prima `session.id` da `sessionToken` e vincola tutte le query successive con `AND session_id = :sessionId`.
 
 ---
 
 ## 7. Persistenza, Transazioni e Concorrenza
 
-> Schema completo in `database-schema.md`.
-
-- **Pattern di accesso dati:** `[es. Repository pattern sopra ORM/Query Builder; niente query N+1]`
-- **Gestione transazioni:** `[Unit of Work / transazione esplicita nei Service per operazioni multi-tabella; livello isolamento default READ COMMITTED, SERIALIZABLE o row-lock dove necessario]`
-- **Idempotenza operazioni critiche:** `[Gestione header Idempotency-Key su pagamenti/creazioni sensibili]`
-- **Transactional Outbox (se applicabile):** `[es. scrittura evento in tabella outbox nella stessa transazione DB per garantire pubblicazione affidabile]`
+- **Pattern di accesso dati:** Repository Pattern su PDO nativo; caricamento dello stato stanza in polling eseguito con al massimo 3 query indicizzate (`sessions`, `participants`, `rounds` + `votes` del turno attivo) — zero N+1.
+- **Gestione transazioni:** `Database::transaction(callable $fn)` usato per: creazione sessione + turni iniziali + moderatore; voto + controllo auto-reveal con `SELECT ... FROM rounds WHERE id = :id FOR UPDATE`; ban partecipante + rimozione voto; accettazione turno.
 
 ---
 
 ## 8. Gestione File Upload e Download
 
-> Se non previsto, `Non applicabile — [motivo]`.
-
-- **Flusso upload:** `[es. Presigned URL verso S3/R2 oppure streaming controllato sul backend]`
-- **Validazioni obbligatorie:** `[Dimensione massima, allowlist estensioni + verifica magic bytes MIME, sanitizzazione nome file]`
+- **Upload:** Non applicabile — nessun upload file utente previsto.
+- **Download Export (`FR-009`):** `ExportService` genera in streaming/memoria i payload `text/csv; charset=utf-8` (con UTF-8 BOM e `CsvSanitizer` anti-formula `BR-012`) e `application/json; charset=utf-8` con header `Content-Disposition: attachment; filename="sprintdeck-session-<shortToken>.<ext>"`.
 
 ---
 
 ## 9. Comunicazione, Integrazioni Esterne e Resilienza
 
-> Contratti servizi esterni in `api-spec.md`.
-
-- **Pattern Adapter / Port:** `[Ogni servizio terzo (email, pagamenti, AI, ERP) è incapsulato dietro un'interfaccia con implementazione reale + implementazione mock/in-memory per dev e test]`
-- **Timeout obbligatori:** `[Nessuna chiamata HTTP esterna senza timeout esplicito, es. connect 3s / read 10s]`
-- **Retry & Circuit Breaker:** `[Retry con exponential backoff + jitter solo su errori transitori 5xx/network e operazioni idempotenti; circuit breaker su dipendenze instabili]`
-- **Comunicazione interna asincrona:** `[es. Event bus in-process | Coda Redis/RabbitMQ]`
+- **Pattern Adapter / Port:** `MailerInterface` con `PhpMailerAdapter` (supporta modalità `smtp` con TLS/auth e modalità `mail` nativa del VPS, configurabili in `backend/config/config.json`) e `NullMailerAdapter` / `InMemoryMailer` per test automatici.
+- **Timeout obbligatori:** Connect timeout `5s`, command timeout `10s` su PHPMailer.
+- **Graceful degradation:** Se l'invio SMTP fallisce su `POST /api/v1/contact`, l'eccezione viene catturata, salvata in `contact_messages.email_error` (troncata e senza segreti) e loggata, preservando il messaggio su MariaDB.
 
 ---
 
 ## 10. Cache
 
-> Se non necessaria nell'MVP, scrivere `Non applicabile — [motivo]`.
-
-- **Livelli e tecnologia:** `[es. Redis / In-memory LRU]`
-- **Dati cachati e TTL:** [...]
-- **Convenzione chiavi:** `[es. app:<env>:<tenant>:<risorsa>:<id>]`
-- **Strategia di invalidazione:** `[es. Write-through / invalidazione esplicita su mutazione + TTL di sicurezza]`
+Non applicabile — ai volumi stimati (1–100 utenti, < 35 req/s) MariaDB InnoDB con indici mirati risponde in `< 10ms` sul polling senza introdurre Redis o complessità di invalidazione sul VPS condiviso.
 
 ---
 
 ## 11. Job Asincroni, Worker e Pianificazione
 
-> Se non presenti, scrivere `Non applicabile — [motivo]`.
-
-- **Strumento / Runtime worker:** `[es. BullMQ / Celery / Cron / Cloud Scheduler]`
+- **Strumento:** Cron standard di sistema sul VPS (opzionale, configurabile dall'operatore — mai installato automaticamente in `/etc/cron*` dall'installer non invasivo) + trigger manuale dalla Dashboard Admin.
 - **Catalogo job:**
 
-| Nome Job | Trigger (Evento / Cron) | Idempotente? | Retry & Dead Letter Queue | Descrizione |
+| Nome Job | Trigger | Idempotente? | Retry & Gestione Errori | Descrizione |
 |---|---|---|---|---|
-| `[es. send_email]` | `[Evento]` | `[Sì]` | `[5 tentativi backoff -> DLQ]` | `[Invio email transazionali]` |
-| `[...]` | `[...]` | `[...]` | `[...]` | `[...]` |
+| `cleanup-sessions.php` | Cron giornaliero (es. `03:00`) o click Admin | `Sì` | Log JSON + exit code `1` su errore DB | Elimina sessioni con `last_activity_at < NOW() - session_expiration_days`, sessioni admin scadute e bucket `rate_limits` scaduti |
 
 ---
 
 ## 12. Configurazione, Health Check e Ciclo di Vita
 
-> Elenco completo delle variabili d'ambiente in `infrastructure.md`.
-
-- **Validazione configurazione allo startup (Fail-Fast):** `[All'avvio l'app valida tutte le env richieste con schema tipizzato; se ne manca una critica termina immediatamente con errore leggibile]`
-- **Health Checks:** `[Implementazione /health/live e /health/ready come da api-spec.md]`
-- **Graceful Shutdown:** `[Gestione SIGTERM/SIGINT: smette di accettare nuove connessioni, completa le richieste in corso entro timeout es. 15s, chiude pool DB/Redis/worker e termina con exit 0]`
+- **Validazione configurazione allo startup (Fail-Fast):** `AppConfig::fromFile()` verifica l'esistenza di `backend/config/config.json`, decodifica JSON con `JSON_THROW_ON_ERROR` e valida tutti i campi obbligatori (DB, polling `1..30s`, offline `5..120s`, scadenza sessioni `1..365gg`, hash Argon2id admin, parametri mail).
+- **Health Checks:** `GET /api/v1/health/live` (200 + `VERSION`) e `GET /api/v1/health/ready` (verifica `SELECT 1` su MariaDB + `VERSION`, 503 se DB irraggiungibile).
+- **Graceful Shutdown:** Gestito nativamente da PHP-FPM (`process_control_timeout`).
 
 ---
 
 ## 13. Osservabilità Applicativa
 
-> Stack centralizzato di raccolta, dashboard e alerting in `infrastructure.md`.
-
-- **Structured Logging:** `[JSON strutturato, livelli DEBUG/INFO/WARN/ERROR, campi obbligatori: timestamp, level, requestId, userId/tenantId (se presenti), durationMs, event]`
-- **Redaction obbligatoria:** `[Mascheramento automatico nei log di password, token, cookie, header Authorization, chiavi API e dati PII sensibili]`
-- **Metriche e Tracing applicativi:** `[es. OpenTelemetry / middleware conteggio richieste, latenze p95, errori 4xx/5xx]`
+- **Structured Logging:** Monolog su file rotante `backend/logs/app.log` (o `php://stderr` in locale/CI) in formato JSON con `timestamp`, `level`, `requestId`, `event`, `durationMs`, `httpStatus`.
+- **Redaction obbligatoria:** Processor Monolog che oscura chiavi `password`, `token`, `cookie`, `authorization`, `smtp_password`, `sender_email`.
 
 ---
 
-## 14. Architettura AI / LLM, Prompt Versioning ed Evals *(se applicabile)*
+## 14. Architettura AI / LLM, Prompt Versioning ed Evals
 
-> Se l'applicazione non integra funzionalità AI/LLM, scrivere `Non applicabile — nessuna funzionalità AI/LLM prevista`. Per sicurezza LLM/RAG e protezione PII, vedi `security.md` Sezione 7.3.
-
-- **Provider, modelli e strategia di fallback:** `[es. Modello primario + modello fallback economico/veloce in caso di 429/5xx o timeout, dietro interfaccia Adapter]`
-- **Prompt Management & Versioning:** `[I prompt di sistema e i template sono file versionati in codice (es. src/prompts/<nome>.v1.md) con changelog, MAI stringhe sparse nei controller]`
-- **Output strutturato e validazione:** `[JSON Schema / Structured Outputs validati con Zod/Pydantic + retry controllato con messaggio di riparazione in caso di schema mismatch]`
-- **Streaming, Timeout e Controllo Costi/Token:** `[es. SSE streaming per UX chat; max_tokens esplicito; budget giornaliero/mensile per tenant/utente; caching semantico o esatto dove sicuro]`
-- **Dataset di Evals e Test di Regressione Qualità:**
-  - `[Golden dataset versionato in tests/evals/ con casi tipici, edge case e tentativi di prompt injection]`
-  - `[Metriche target: es. accuracy/groundedness >= 90%, formato JSON valido 100%, latenza p95 < Xs, costo medio/richiesta < $Y]`
-  - `[Esecuzione evals in CI su modifiche ai prompt/modelli, con mock deterministico negli unit test ordinari]`
-- **Tracing e Osservabilità LLM:** `[Log di model, promptVersion, latencyMs, inputTokens, outputTokens, estimatedCost, outcome — senza loggare PII in chiaro]`
+Non applicabile — nessuna funzionalità AI/LLM a runtime prevista.
 
 ---
 
 ## 15. Strategia di Test Backend
 
-> Convenzioni generali e comandi in `coding-standards.md`.
-
-- **Unit test:** `[Logica di business pura, regole BR-XXX, validatori, macchine a stati — veloci, senza DB]`
-- **Integration test:** `[Endpoint API completi contro DB reale effimero/containerizzato (es. Testcontainers o DB test dedicato) con rollback/reset tra test]`
-- **Security & Auth test:** `[Test espliciti per accessi non autenticati (401), ruoli non autorizzati (403) e isolamento dati tra utenti/tenant (IDOR)]`
-- **Mock servizi esterni:** `[Stub/mock deterministico a livello HTTP o adapter per email, pagamenti, AI, webhook]`
+- **Unit test (`tests/Unit/`):** `DeckBuilder`, `RoundStatisticsCalculator`, `AdviceEngine`, `InputSanitizer`, `CsvSanitizer`, `AppConfig` (target coverage `>= 85%` su logica core).
+- **Integration test (`tests/Integration/`):** Chiamate HTTP Slim in-process contro MariaDB di test reale (creazione sessione, join, polling, presenza offline con clock iniettabile, voto + auto-reveal, ban, modalità Completa multi-turno, export CSV/JSON, contatti, dashboard admin).
+- **Security & Auth test:** Suite dedicata per `401` su `/admin/*`, `403` su azioni Moderatore da Partecipante, `403` su partecipante bannato, cross-session IDOR, payload XSS/SQLi/Header Injection/CSV Formula Injection, rate limiting.
+- **Mock servizi esterni:** `InMemoryMailer` iniettato in `AppFactory::create()`.
 
 ---
 
 ## 16. Questioni Aperte
 
-- [ ] [...]
+Nessuna questione aperta bloccante.
