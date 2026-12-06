@@ -1,0 +1,3 @@
+# Optional daily cron job to clean up expired SprintDeck sessions (older than 60 days)
+# MANUAL SETUP ONLY: Add to your user/root crontab with `crontab -e`
+0 3 * * * /usr/bin/php /var/www/sprintdeck/backend/bin/cleanup-sessions.php >> /var/www/sprintdeck/backend/logs/cleanup.log 2>&1

@@ -152,11 +152,11 @@ PlanningPoker/
 - **Obiettivo:** Completare script di build root (`build.sh` / `build.ps1`), installer non invasivo (`scripts/install.sh`), template manuali VPS (`infra/system-setup/`), audit sicurezza finale e Review Gate indipendente pre-rilascio.
 - **Requisiti coperti:** NFR (`functional-spec.md`), `security.md`, `infrastructure.md` Sezione 8.1.
 - **Task:**
-  - [ ] Implementare `build.sh` e `build.ps1` (default `production`, `--env test`), creazione archivio `.tar.gz`, pulizia file sciolti e copia di `dist/install.sh`
-  - [ ] Implementare `scripts/install.sh` non invasivo (copy-if-missing `config.json` con generazione password admin Argon2id, `migrate.php up`, zero modifiche a file di sistema condivisi)
-  - [ ] Creare template manuali in `infra/system-setup/` (`nginx-sprintdeck.conf.example`, `cron-cleanup.example`, `backup-db.sh.example`)
-  - [ ] Eseguire SCA (`composer audit`, `npm audit`), verifica security headers/CSP/CORS, test pacchetto `dist/` (entrambe le modalità `production` e `test`) e dry-run installer su directory isolata
-  - [ ] Aggiornare `README.md`, `VERSION` (`1.0.0`), `changelog.json` ed eseguire Review Gate indipendente (`harness/protocols/review-protocol.md`)
+  - [x] Implementare `build.sh` e `build.ps1` (default `production`, `--env test`), creazione archivio `.tar.gz`, pulizia file sciolti e copia di `dist/install.sh`
+  - [x] Implementare `scripts/install.sh` non invasivo (copy-if-missing `config.json` con generazione password admin Argon2id, `migrate.php up`, zero modifiche a file di sistema condivisi)
+  - [x] Creare template manuali in `infra/system-setup/` (`nginx-sprintdeck.conf.example`, `cron-cleanup.example`, `backup-db.sh.example`)
+  - [x] Eseguire SCA (`composer audit`, `npm audit`), verifica security headers/CSP/CORS, test pacchetto `dist/` (entrambe le modalità `production` e `test`) e dry-run installer su directory isolata
+  - [x] Aggiornare `README.md`, `VERSION` (`1.0.0`), `changelog.json` ed eseguire Review Gate indipendente (`harness/protocols/review-protocol.md`)
 - **Criteri di verifica (Gate M5 — Prontezza Rilascio):**
   - `./build.sh` e `./build.sh --env test` (e `build.ps1`) producono in `dist/` esclusivamente archivio `.tar.gz` + `install.sh`.
   - Test installer in directory isolata conferma: creazione `config.json` con password Argon2id al 1° run e **nessuna sovrascrittura** al 2° run.
@@ -167,15 +167,15 @@ PlanningPoker/
 
 ## 5. Checklist di Accettazione Finale (End-to-End)
 
-- [ ] Ogni requisito `MVP` (`FR-001`..`FR-014`) soddisfa tutti i criteri Given/When/Then ed è marcato `verified` con evidenze reali in `architecture/state/features.json`.
-- [ ] Tutti i comandi in `coding-standards.md` Sezione 10 e `python harness/scripts/validate_harness.py --mode all --require-approved` passano con exit code `0`.
-- [ ] Verifica runtime reale API + UI (Desktop `1280px` e Mobile `375px`) + pacchetto `dist/` superata.
-- [ ] Nessun segreto reale committato nel repository.
-- [ ] Test di sicurezza (`401`/`403`/IDOR/XSS/SQLi/CSV/Header Injection/Rate Limit) verdi al 100%.
-- [ ] Tutte le tabelle DB hanno PK intera e `created_at`/`updated_at` automatici; `migrate.php verify` (`up -> down -> up`) verde.
-- [ ] `VERSION` e `changelog.json` allineati e visibili in UI e `/api/v1/health/live`.
-- [ ] Review Report indipendente (`harness/protocols/review-protocol.md`) con verdetto `PASS`.
-- [ ] `progress.md`, `lessons-learned.md` e `HISTORY.md` aggiornati.
+- [x] Ogni requisito `MVP` (`FR-001`..`FR-014`) soddisfa tutti i criteri Given/When/Then ed è marcato `verified` con evidenze reali in `architecture/state/features.json`.
+- [x] Tutti i comandi in `coding-standards.md` Sezione 10 e `python harness/scripts/validate_harness.py --mode all --require-approved` passano con exit code `0`.
+- [x] Verifica runtime reale API + UI (Desktop `1280px` e Mobile `375px`) + pacchetto `dist/` superata.
+- [x] Nessun segreto reale committato nel repository.
+- [x] Test di sicurezza (`401`/`403`/IDOR/XSS/SQLi/CSV/Header Injection/Rate Limit) verdi al 100%.
+- [x] Tutte le tabelle DB hanno PK intera e `created_at`/`updated_at` automatici; `migrate.php verify` (`up -> down -> up`) verde.
+- [x] `VERSION` e `changelog.json` allineati e visibili in UI e `/api/v1/health/live`.
+- [x] Review Report indipendente (`harness/protocols/review-protocol.md`) con verdetto `PASS`.
+- [x] `progress.md`, `lessons-learned.md` e `HISTORY.md` aggiornati.
 
 ---
 

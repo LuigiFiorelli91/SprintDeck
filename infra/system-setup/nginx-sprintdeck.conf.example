@@ -1,0 +1,58 @@
+# Reference Nginx virtual host for SprintDeck — Planning Poker
+# MANUAL SETUP ONLY: Never applied automatically by dist/install.sh.
+# Adjust server_name, TLS certificate paths, and php-fpm socket for your VPS.
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name poker.example.com;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name poker.example.com;
+
+    ssl_certificate     /etc/letsencrypt/live/poker.example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/poker.example.com/privkey.pem;
+    ssl_protocols       TLSv1.2 TLSv1.3;
+
+    root /var/www/sprintdeck/frontend;
+    index index.html;
+
+    client_max_body_size 128k;
+
+    # Security Headers (Preset B)
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Frame-Options "DENY" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()" always;
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'" always;
+
+    # Immutable cache for versioned Vite assets and .webp cards
+    location ^~ /assets/ {
+        expires 30d;
+        add_header Cache-Control "public, max-age=2592000, immutable";
+        try_files $uri =404;
+    }
+
+    # REST API -> PHP-FPM (backend/config/ stays completely outside webroot)
+    location ^~ /api/ {
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME /var/www/sprintdeck/backend/public/index.php;
+        fastcgi_param DOCUMENT_ROOT   /var/www/sprintdeck/backend/public;
+        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+    }
+
+    # SPA History Fallback
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    # Deny hidden files
+    location ~ /\. {
+        deny all;
+    }
+}

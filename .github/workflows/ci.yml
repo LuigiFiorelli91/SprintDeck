@@ -70,3 +70,23 @@ jobs:
       - run: npm --prefix frontend run test:unit
       - run: npm --prefix frontend run build
       - run: npm --prefix frontend audit --audit-level=high
+
+  packaging:
+    name: Build & Verify dist/ Package
+    needs: [backend, frontend]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: pdo_mysql, mbstring, openssl, json
+          tools: composer:v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: chmod +x build.sh scripts/install.sh && ./build.sh --env test
+      - run: |
+          test -f dist/install.sh
+          test "$(ls -1 dist | wc -l)" -eq 2
+          ls -la dist/

@@ -5,13 +5,13 @@
 ## 1. Stato Corrente
 
 - **Progetto:** `SprintDeck — Planning Poker`
-- **Versione applicazione corrente:** `0.5.0`
-- **Fase attiva:** `FASE_2_IMPLEMENTAZIONE`
+- **Versione applicazione corrente:** `1.0.0`
+- **Fase attiva:** `FASE_3_MANUTENZIONE`
 - **Profilo Harness:** `STANDARD`
-- **Milestone corrente:** `M4`
+- **Milestone corrente:** `M5`
 - **Stato Milestone corrente:** `VERIFIED`
-- **Ultimo commit verificato verde:** `uncommitted (M4 ready)`
-- **Ultimo aggiornamento:** `2026-12-06 23:18`
+- **Ultimo commit verificato verde:** `uncommitted (MVP v1.0.0 ready)`
+- **Ultimo aggiornamento:** `2026-12-06 23:24`
 
 ---
 
@@ -20,21 +20,21 @@
 | Controllo | Comando | Esito | Data / Note |
 |---|---|---|---|
 | Validatore Harness | `python harness/scripts/validate_harness.py --mode all --require-approved` | `PASS` | `2026-12-06 — 0 errori, 0 warning, 14/14 verificati` |
-| Lint & Format | `npm run lint` + `format:check` & `composer run lint` | `PASS` | `2026-12-06 — 0 errori, 0 warning` |
-| Typecheck | `npm run typecheck` & `composer run typecheck` | `PASS` | `2026-12-06 — tsc --noEmit OK, PHPStan lv.8 OK` |
-| Test (Unit/Int/E2E) | `npm run test:unit` & `composer run test:unit` | `PASS` | `2026-12-06 — FE 4/4, BE 30/30 (232 assertions)` |
-| Build & Smoke Runtime | `npm run build` | `PASS` | `2026-12-06 — main 136.5 KB gzip, Admin lazy 113.7 KB gzip` |
+| Lint & Format | `composer run lint` & `npm run lint` + `format:check` | `PASS` | `2026-12-06 — 0 errori, 0 warning` |
+| Typecheck | `composer run typecheck` & `npm run typecheck` | `PASS` | `2026-12-06 — PHPStan lv.8 OK, tsc --noEmit OK` |
+| Test (Unit/Int/E2E) | `composer run test:unit` & `npm run test:unit` | `PASS` | `2026-12-06 — BE 30/30 (232 assertions), FE 4/4` |
+| Build & Packaging `dist/` | `.\build.ps1 -Env test` & `.\build.ps1` | `PASS` | `2026-12-06 — 1.29 MB .tar.gz + install.sh, 0 file sciolti, 0 config.json` |
 
 ---
 
 ## 3. Handoff per la Prossima Sessione
 
 - **Cosa è stato completato nell'ultima sessione:**
-  - Completata la **Milestone 4** (`0.5.0`): asset `.webp` delle carte con valore CSS, 4 lingue complete (`IT`, `EN`, `ES`, `FR`), Light/Dark mode, Home SEO, Wizard creazione (`localStorage` 120gg + Reset default), Stanza Live completa (polling 3s, sidebar partecipanti, ban, statistiche & consigli, modalità Completa ed export CSV/JSON), Guida Planning Poker, Changelog modal, Pagina Contatti e Dashboard Admin lazy-loaded con Recharts. **Tutti i 14/14 requisiti MVP risultano implementati e verificati.**
+  - Completata la **Milestone 5** e rilasciata la versione **`1.0.0`** (MVP completo): script root `build.sh` e `build.ps1` (`production` default + `--env test`), installer VPS non invasivo `scripts/install.sh`, template manuali `infra/system-setup/` (Nginx, cron cleanup, backup MariaDB), `README.md` operativo, CI completa con verifica pacchetto `dist/`.
 - **Prossimo passo esatto da eseguire (Next Action):**
-  - Avviare la **Milestone 5 (ultima milestone)**: creare gli script di build root (`build.sh` e `build.ps1`, default `production`, `--env test`), l'installer non invasivo (`scripts/install.sh`), i template manuali VPS (`infra/system-setup/`), verificare il pacchetto `dist/` (entrambe le modalità + test installer copy-if-missing su directory isolata), aggiornare `README.md`, bump `1.0.0` + Review Gate finale.
+  - Progetto pronto per commit iniziale `v1.0.0`, deploy sul VPS tramite `dist/sprintdeck-production-v1.0.0.tar.gz` + `dist/install.sh`, ed eventuali evoluzioni future (Fase 3 con Triage autonomo `SMALL`/`COMPLEX` es. `FR-015` WebSocket/Push).
 - **File chiave da leggere per il prossimo passo (secondo la Context Map):**
-  - `architecture/infrastructure.md` (Sezione 8.1), `architecture/security.md`, `architecture/implementation-plan.md` (Milestone 5), `harness/protocols/review-protocol.md`.
+  - `README.md`, `architecture/changes/HISTORY.md`, `harness/start.md` (Sezione 10 — Fase 3).
 - **Blocchi o decisioni in attesa dell'utente:**
   - Nessuno.
 
@@ -44,6 +44,7 @@
 
 | Data | Ruolo / Agente | Milestone / CR | Sintesi svolta | Esito Gate / Commit |
 |---|---|---|---|---|
+| `2026-12-06` | `Implementer` | `M5` | Script build `dist/`, installer non invasivo VPS, template `infra/system-setup/`, README, CI packaging, rilascio `1.0.0` | `PASS — MVP v1.0.0 READY` |
 | `2026-12-06` | `Implementer` | `M4` | Frontend completo React 19 + TS + `.webp` + 4 lingue + Light/Dark + Stanza + Contatti + Admin lazy | `PASS — M4 VERIFIED (v0.5.0)` |
 | `2026-12-06` | `Implementer` | `M3` | Backend Contatti (`PHPMailer` + fallback DB) + API Dashboard Admin + CLI `cleanup-sessions.php` | `PASS — M3 VERIFIED (v0.4.0)` |
 | `2026-12-06` | `Implementer` | `M2` | Core Backend Planning Poker (`Deck`, `Stats`, `Session`, `Round`, `Export`, 11 API + 29 test verdi) | `PASS — M2 VERIFIED (v0.3.0)` |

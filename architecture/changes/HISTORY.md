@@ -19,4 +19,4 @@
 
 | ID | Data | Track | Versione | Titolo / Sintesi | Piano persistito | File `architecture/` aggiornati | Stato / Commit |
 |---|---|---|---|---|---|---|---|
-| `INIT` | `—` | `BASELINE` | `0.1.0` | Rilascio iniziale / Baseline MVP (da `implementation-plan.md`) | `../implementation-plan.md` | Tutti i file applicabili | `PENDING` |
+| `INIT` | `2026-12-06` | `BASELINE` | `1.0.0` | Rilascio iniziale MVP completo (M0–M5: Backend PHP 8.3 Slim 4 + Frontend React 19 TS + Packaging `dist/` VPS) | `../implementation-plan.md` | Tutti i 10 file SSOT + 3 wireframe AI | `DONE (v1.0.0)` |

@@ -1,5 +1,16 @@
 [
   {
+    "version": "1.0.0",
+    "date": "2026-12-06",
+    "title": "Rilascio MVP 1.0.0 — Packaging dist/, Installer non invasivo e Hardening Produzione",
+    "changes": [
+      "Creati script di build root build.sh e build.ps1 (default production, opzione --env test) con pulizia dist/, compilazione FE+BE, archivio .tar.gz senza file sciolti e copia di dist/install.sh.",
+      "Creato installer VPS non invasivo scripts/install.sh (preserva backend/config/config.json se esistente, autogenera password Admin Argon2id alla prima installazione, esegue migrazioni idempotenti, non modifica mai file di sistema condivisi).",
+      "Aggiunti template manuali di riferimento per VPS in infra/system-setup/ (Nginx, cron cleanup, backup MariaDB) e aggiornati README.md e pipeline CI.",
+      "Completata verifica end-to-end di tutti i 14 requisiti MVP (FR-001..FR-014) con zero errori di lint, typecheck, sicurezza e validazione harness."
+    ]
+  },
+  {
     "version": "0.5.0",
     "date": "2026-12-06",
     "title": "Milestone 4 — Frontend Completo React 19 + TypeScript (UI, .webp, 4 Lingue, Light/Dark, Admin)",
