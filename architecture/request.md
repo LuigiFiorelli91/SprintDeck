@@ -1,0 +1,453 @@
+# REQUEST — Richiesta applicazione (Input Utente)
+
+> **Benvenuto!** Compila questo file descrivendo l'applicazione che vuoi realizzare.
+>
+> **Come compilarlo al meglio:**
+> - **Non serve essere tecnici:** scrivi in italiano semplice cosa deve fare l'app, chi la userà e quali risultati vuoi ottenere.
+> - **Legenda dei tag:**
+>   - `[OBBLIGATORIO]` → Compila sempre queste sezioni: senza questi dettagli l'AI non può partire.
+>   - `[CONSIGLIATO]` → Più dettagli fornisci, meno domande dovrà farti l'AI. Se non sai cosa scrivere, scrivi `proponi tu`.
+>   - `[FACOLTATIVO]` → Compila solo se hai già vincoli, riferimenti o preferenze; altrimenti lascia `proponi tu` o `nessuno`.
+> - **Sostituisci i segnaposto `[...]`** con il tuo testo reale e seleziona le caselle pertinenti mettendo una `x` tra parentesi (es. `- [x] Web`).
+> - **Scelte guidate e coerenza:** nei riquadri `> Consiglio:` trovi indicazioni pratiche per evitare scelte incoerenti o troppo costose. Se durante l'intervista l'AI rileva una possibile incoerenza tra le tue risposte, ti spiegherà **perché** e **cosa comporta** proponendoti un'alternativa — **la decisione finale resta sempre tua**.
+> - Gli esempi nei riquadri `> Esempio:` servono solo come guida: puoi lasciarli o rimuoverli.
+>
+> **Suggerimento rapido:** non serve compilarlo perfettamente al primo colpo!
+> Scrivi anche solo una bozza (oppure lascialo vuoto) e poi avvia l'assistente
+> guidato: *"Leggi `harness/check-request.md` e aiutami a completare
+> `architecture/request.md`."* Quando il check è verde, lancia `harness/start.md`.
+>
+> **Nota per l'AI:** questo file è la fonte di verità iniziale (vedi `harness/check-request.md` e `harness/start.md`). Prima di procedere, verifica con `python harness/scripts/validate_harness.py --mode request` che tutte le sezioni `[OBBLIGATORIO]` siano compilate con contenuto reale. Per le sezioni marcate `proponi tu` o incomplete, formula proposte sensate con pro/contro durante la fase di intervista. Se rilevi scelte incoerenti o rischiose, segnala chiaramente motivazioni e conseguenze e chiedi conferma prima di applicarle.
+
+---
+
+## 1. Identità del progetto `[OBBLIGATORIO]`
+
+- **Nome del progetto (anche provvisorio):** [...]
+- **Riassunto in una frase (elevator pitch):** [...]
+- **Tipo di iniziativa:**
+  - [ ] Nuovo progetto da zero (greenfield)
+  - [ ] Evoluzione / riscrittura di un sistema esistente *(attiva la Fase 0 — Discovery Brownfield in `harness/start.md`; specifica eventuali dettagli sotto)*
+  - [ ] Prototipo / Proof of Concept (PoC)
+  - [x] Prodotto destinato alla produzione (MVP → evoluzione continua)
+- **Profilo Harness desiderato** *(livello di profondità delle specifiche e dei gate di verifica)*:
+  - [ ] **LITE** — PoC, script, CLI o micro-tool locale (compila solo `functional-spec`, `coding-standards` e `implementation-plan`, 1–3 milestone)
+  - [ ] **STANDARD** *(Raccomandato per MVP, Web App, Mobile, API, SaaS)* — set completo dei documenti applicabili, Preset Sicurezza B, review pre-rilascio
+  - [ ] **FULL** — Progetti Enterprise, dati sensibili o mission-critical (specifiche complete, Preset Sicurezza C, Review indipendente obbligatoria su ogni milestone)
+  - [x] **Proponi tu** in base al progetto descritto
+
+> *Consiglio:* scegli **LITE** per piccoli strumenti interni o esperimenti rapidi; **STANDARD** nella maggior parte dei prodotti reali; **FULL** quando tratti dati sanitari/finanziari, multi-tenancy complesso o requisiti di compliance severi.
+
+> *Esempio:* Nome: `BookFlow` — *"Una web app per piccoli studi medici che permette ai pazienti di prenotare visite online e allo staff di gestire calendario, promemoria e referti."* — Prodotto destinato alla produzione.
+
+---
+
+## 2. Problema, scopo e obiettivi `[OBBLIGATORIO]`
+
+### 2.1 Quale problema risolve e perché serve?
+Descrivi la situazione attuale, cosa oggi non funziona o fa perdere tempo, e quale valore porta questa applicazione.
+
+L'applicativo sarà una SPA per la gestione live del planning poker, l'idea è che quando un utente si collega alla pagina principale del sito veda un pulsante per creare una nuova sessione, sotto possa leggere alcune informazioni su cosa sia il planning poker, come funziona e come sia gestito dal sito. 
+Quando l'utente crea una sessione viene generato un guid che sarà il token di accesso alla sessione e nella local storage verrà creato un ulteriore token che collegherà l'utente. Da questo momento ogni api inviata al backend conterrà il token della sessione e il token dell'utente.
+L'utente che ha creato la sessione sarà lo "scrum master" o moderatore.
+Lo scrum master condividerà il link (sarà presente un pulsante per copiare l'indirizzo) e lo potrà dare agli altri utenti, chi accederà al link otterrà un token utente automatico e avrà accesso come "Partecipante" (trova un nome adatto al ruolo).
+Il moderatore/scrum master, appena generata la sessione potrà scegliere un titolo per la sessione e una descrizione, dopo potrà scegliere un sistema di voto (fibonacci (default), potenze di 2, incrementale ecc., inserisci tutto quello che ha senso per il planning poker e fai in modo che il moderatore possa anche decidere i limiti, quindi attivare o meno lo 0, dare il valore massimo inserendo un default modificabile e definire se il ? sia disponibile), dopo potrà far partire la sessione.
+Salva le ultime impostazioni nel local storage in modo che ci siano di nuovo la volta successiva, metti un pulsante per resettare al default.
+Una volta partita la sessione, gli utenti potranno accedere e, una volta fatto l'accesso potranno scegliere il proprio nome.
+Dopo, gli utenti potranno votare (tutti possono votare).
+Tutti gli utenti vedono sulla destra la lista degli utenti connessi (i loro nomi).
+Quando un utente vota, tutti vedono nella lista a destra che l'utente ha votato (mettiamo una spunta o un testo), mentre al centro dello schermo vediamo la carta coperta dell'utente. Quando tutti hanno votato oppure il moderatore preme il pulsante di "gira carte" gli utenti non possono più votare e vengono mostrate tutte le carte.
+Il sistema calcola e mostra a tutti in automatico la media aritmetica, il valore nel sistema più vicino, la moda ed eventualmente da dei consigli su comoe agire.
+I consigli devono essere discreti, nel senso che sono solo consigli e che comunque il moderatore continua a decidere cosa fare.
+In qualsiasi momento il moderatore ha dei pulsanti per: resettare il turno, girare le carte, bannare gli utenti.
+Vorrei che nel sito sia sempre presente una guida completa al planning poker, possiamo farla chiusa e apribile o con modale in modo che in ogni momento sia possibile leggerla. La guida deve essere completa sul planning poker, spiegare i passaggi e enfatizzare il fatto che se ci sono valori discordanti è utile discuterne e rivotare (il voto scelto per media non è un bene).
+Vorrei che il sito abbia uno stile professionale ma delle immagini carini e una grafica carina, le immagini delle carte dovrebbero essere generate in webp e adatte allo stile, aggiungiamo il valore della carta (che deve essere ben visibile) con CSS mentre l'immagine in sè deve essere una webp.
+Per la sincronizzazione vorrei che per ora ci sia un polling con delle richieste da FE a BE, ogni tot secondi (3 secondi di default, configurabile da configurazioni) il FE chiede al BE lo stato e il BE manda ogni volta tutto lo stato (Titolo, descrizione, voti, utenti attivi e il loro stato ecc.0).
+Quando un utente chiama il backend per l'aggiornamento viene aggiornata la riga del suo utente collegata alla sessione aggiornando l'ultima data di richiesta, se l'utente non fa la richiesta per più di 15 secondi viene considerato "offline".
+La sessione scade dopo 60 giorni (configurabili, 60 è il default) dall''ultimo accesso.
+I dati del token salvati in locale rimangono per 30 giorni, i dati di preferenze per 120 giorni. 
+Deve essere presente una console di amministrazione con un utente amministratore cablato (password in configurazione autogenerata alla prima installazione) che deve poter vedere i dati e le statistiche del sito comprese le informazioni su tutte le sessioni, gli ingressi, l'uso e tutto quello che è utile da vedere. Il link alla dashboard deve essere presente in basso.
+
+### 2.2 Obiettivi principali (cosa deve essere vero per considerare il progetto riuscito?)
+Elenca 2–5 obiettivi concreti.
+
+1. Permettere il planning poker
+2. Far funzionare l'applicativo online e multiutente
+3. Essere intuitiva e bella da vedere con un tocco professionale
+4. Deve essere presente una pagina di contatti per permettere di inviare messaggi che verranno salvati nella dashboard e inviati a una mail configurata
+5. Deve essere presente la Dashboard con le statistiche accessibile con utente admin
+6. Ogni singolo valore inserito o inviato al backend deve essere pulito per evitare qualsiasi possibile problema di sicurezza sia per il database che per chi legge che per il backend o qualsiasi altra cosa.
+
+### 2.3 Cosa NON deve fare l'applicazione (Fuori perimetro / Out of Scope) `[CONSIGLIATO]`
+Indicare cosa **non** vuoi (almeno nella prima versione) evita complessità inutile e fraintendimenti.
+
+- Notifiche push: prevediamole in futuro, ma non saranno presenti ora
+
+> *Esempio Out of Scope:* "Nella v1 non serve la fatturazione elettronica verso SDI, né un'app mobile nativa negli store."
+
+---
+
+## 3. Utenti target, ruoli e accesso `[OBBLIGATORIO]`
+
+### 3.1 Chi userà l'applicazione?
+Compila la tabella per ogni tipologia di utente/ruolo (aggiungi o rimuovi righe se necessario).
+
+| Ruolo / Tipo utente | Chi è | Cosa può fare in sintesi | Deve fare login? |
+|---|---|---|---|
+| `Scrum Muster / Moderatore` | `Utente che modera una sessione` | `Può moderare una sessione creata da lui` | `No` |
+| ` Utente standard` | `Utente giocatore del poker` | `Può accedere a una sessione tramite link e votare` | `No` |
+| `Amministratore` | `Staff interno` | `Vede le statistiche e può pulire dalle vecchie sessioni o leggere i messaggi.` | `Sì` |
+
+### 3.2 Come accedono gli utenti?
+- [x] Nessun login richiesto (app pubblica o strumento locale monoutente)
+- [ ] Registrazione autonoma aperta a tutti
+- [x] Accesso solo su invito o creazione da parte di un amministratore
+- [ ] Login aziendale / SSO (es. Google Workspace, Microsoft Entra ID, Okta)
+- [ ] Social login (es. Google, Apple, GitHub)
+- [ ] Altro / proponi tu: [...]
+
+### 3.3 L'applicazione è multi-organizzazione / multi-tenant?
+*(Es. più aziende/clienti usano la stessa app, ma ognuno deve vedere solo i propri dati)*
+- [x] No, un'unica organizzazione / spazio condiviso
+- [ ] Sì, ogni cliente/azienda/team ha il proprio spazio dati isolato (multi-tenant)
+- [ ] Non so / proponi tu
+
+---
+
+## 4. Funzionalità principali e priorità `[OBBLIGATORIO]`
+
+Elenca tutto ciò che l'applicazione deve fare, indicando la priorità:
+- **MVP (Essenziale):** deve esserci subito nella prima versione.
+- **Importante:** molto utile, da includere subito se veloce o nella fase 2.
+- **Futuro:** bella idea ma non prioritaria ora.
+
+| # | Area / Modulo | Descrizione della funzionalità | Chi la usa | Priorità |
+|---|---|---|---|---|
+| 1 | `[es. Autenticazione]` | `[es. Registrazione, login, recupero password]` | `[Tutti]` | `[MVP]` |
+| 2 | `[es. ...]` | `[...]` | `[...]` | `[MVP / Importante / Futuro]` |
+| 3 | `[es. ...]` | `[...]` | `[...]` | `[MVP / Importante / Futuro]` |
+
+### 4.1 Flussi utente chiave (User Journeys) `[CONSIGLIATO]`
+Racconta 2–4 scenari d'uso concreti passo dopo passo (dal punto di vista di chi usa l'app). Questo aiuta enormemente l'AI a capire come funzionano insieme le schermate e i dati.
+
+- **Flusso 1 — `[Nome flusso, es. Prenotazione visita]`:**
+  1. [...]
+  2. [...]
+  3. [...]
+- **Flusso 2 — `[Nome flusso]`:**
+  1. [...]
+  2. [...]
+  3. [...]
+
+### 4.2 Regole di business e casi particolari `[CONSIGLIATO]`
+Ci sono calcoli specifici, stati/approvazioni, limiti o regole che l'app DEVE rispettare?
+
+> *Esempi:* "Un appuntamento non può essere annullato a meno di 24 ore dall'orario", "Gli importi includono IVA al 22%", "Ogni documento passa dagli stati Bozza → In Revisione → Approvato".
+
+- [...]
+
+---
+
+## 5. Tipo di applicazione, piattaforme e canali `[OBBLIGATORIO]`
+
+Seleziona tutto ciò che l'applicazione deve includere:
+
+- [x] **Web App desktop** (browser su PC/Mac)
+- [x] **Web App responsive / mobile web** (browser su smartphone/tablet)
+- [ ] **PWA** (installabile da browser, eventuale supporto offline/notifiche)
+- [ ] **App Mobile nativa o cross-platform** (iOS / Android)
+- [ ] **App Desktop** (Windows / macOS / Linux)
+- [ ] **Solo API / Backend / Microservizio** (nessuna interfaccia grafica)
+- [ ] **Strumento CLI / Script / Automazione da terminale**
+- [ ] **Bot / Integrazione chat** (Telegram, Slack, WhatsApp, Discord, ecc.)
+- [ ] **Estensione browser / Plugin**
+- [ ] **Altro:** [...]
+
+**Note su piattaforme o dispositivi specifici (es. uso su tablet in magazzino, funzionamento offline, browser aziendali datati):**
+Desktop e mobile
+
+---
+
+## 6. Dati, file e contenuti gestiti `[OBBLIGATORIO]`
+
+### 6.1 Quali informazioni principali gestisce l'app?
+Elenca gli "oggetti" principali del tuo dominio e le informazioni più importanti di ciascuno.
+
+> *Esempio:* "Pazienti (nome, codice fiscale, email, telefono), Medici (nome, specializzazione, disponibilità oraria), Prenotazioni (paziente, medico, data/ora, stato, note)."
+
+- [...]
+
+### 6.2 File, immagini, documenti o media
+L'app deve gestire upload, download, anteprime o generazione di file?
+- [x] No, solo dati testuali/numerici
+- [ ] Immagini / foto (es. avatar, gallerie)
+- [ ] Documenti (es. PDF, DOCX, CSV, Excel)
+- [ ] Audio / Video
+- [ ] Generazione automatica di report / PDF / export CSV-Excel
+- **Dettagli (dimensione massima stimata, chi può vederli):** [...]
+
+### 6.3 Importazione o migrazione di dati esistenti `[FACOLTATIVO]`
+Esistono già fogli Excel, vecchi database o sistemi da cui importare dati iniziali?
+
+No
+
+---
+
+## 7. Esperienza utente (UX), stile visivo e comunicazioni `[CONSIGLIATO]`
+
+- **Stile grafico desiderato:** (es. minimal/pulito, dashboard aziendale densa di dati, consumer moderno, stile simile a `[prodotto]`, o `proponi tu`)
+  [...]
+- **Tema:**
+  - [ ] Solo Light mode
+  - [ ] Solo Dark mode
+  - [x] Light + Dark mode selezionabile dall'utente
+  - [x] Proponi tu
+- **Identità visiva e mockup già esistenti?** (logo, colori brand, font, Figma):
+  - Se hai immagini, schizzi o wireframe di pagine/funzioni, puoi inserirli nella cartella **`architecture/mockup/`** e descriverli in **`architecture/mockup/mockup.md`** *(facoltativo)*. I mockup non verranno presi alla lettera (possono essere anche in bianco e nero o solo indicativi per il layout): l'AI li userà come guida generale e potrà ottimizzarli. Se non inserisci mockup e l'app ha una UI, anche l'AI può proporne lì dentro prima dello sviluppo.
+  - Note o link aggiuntivi: [...]
+- **Notifiche verso gli utenti:**
+  - [ ] Email transazionali (conferme, reset password, avvisi)
+  - [ ] Notifiche in-app (campanella / centro notifiche)
+  - [ ] Notifiche push (web o mobile)
+  - [ ] SMS / WhatsApp
+  - [ ] Nessuna / proponi tu
+- **Aggiornamenti in tempo reale (real-time)?** (es. chat, dashboard live, modifica collaborativa, notifiche istantanee senza ricaricare la pagina):
+  - [ ] Sì — descrivere dove: [...]
+  - [ ] No, è sufficiente il normale caricamento delle pagine
+  - [ ] Proponi tu
+
+---
+
+## 8. Integrazioni esterne e funzionalità AI `[CONSIGLIATO]`
+
+Seleziona eventuali servizi esterni o capacità speciali richieste:
+
+- [ ] **Pagamenti / Abbonamenti** (es. Stripe, PayPal, bonifico, fatturazione): [...]
+- [ ] **Email / Newsletter / SMS** (es. Resend, SendGrid, Postmark, Twilio): [...]
+- [ ] **Mappe / Geolocalizzazione** (es. Google Maps, Mapbox, OpenStreetMap): [...]
+- [ ] **Calendari / Produttività** (es. Google Calendar, Outlook, Slack, Notion): [...]
+- [ ] **ERP / CRM / Gestionali aziendali** (es. SAP, Salesforce, HubSpot, API custom): [...]
+- [ ] **Analytics / Tracciamento** (es. Plausible, PostHog, Google Analytics): [...]
+- [ ] **Funzionalità AI / LLM** (es. chatbot, riassunti, ricerca semantica/RAG, estrazione dati da documenti, generazione immagini): [...]
+- [ ] **Altre API esterne o webhook (in ingresso o in uscita):** [...]
+- [ ] **Nessuna integrazione esterna prevista**
+
+---
+
+## 9. Infrastruttura, hosting e budget `[CONSIGLIATO]`
+
+> *Se non hai preferenze tecniche, seleziona "Proponi tu": l'AI sceglierà una soluzione solida, manutenibile e commisurata al tuo budget.*
+> *Consiglio:* mantieni coerenti **budget**, **team operativo** e **disponibilità** (es. alta disponibilità 24/7 con zero-downtime non è compatibile con un piano gratuito; per un team ridotto conviene un PaaS o un monolite containerizzato invece di cluster complessi).
+
+- **Dove vorresti che girasse l'applicazione?**
+  - [ ] Solo in locale sul mio computer (nessun deploy pubblico per ora)
+  - [ ] PaaS gestito semplice (es. Vercel, Railway, Render, Fly.io, Supabase)
+  - [ ] Cloud provider (es. AWS, Google Cloud, Azure, DigitalOcean, Hetzner)
+  - [ ] Server aziendale / VPS / On-premise con Docker
+  - [ ] Proponi tu
+- **Esiste già un dominio, account cloud o infrastruttura aziendale da riutilizzare?**
+  [...]
+- **Budget mensile indicativo per l'infrastruttura (hosting, DB, servizi terzi):**
+  - [ ] Gratis / Free tier (0 €/mese)
+  - [ ] Contenuto (< 30–50 €/mese)
+  - [ ] Medio (50–300 €/mese)
+  - [ ] Enterprise / senza vincolo stretto
+  - [ ] Proponi tu
+- **Esigenze di manutenzione / team operativo:**
+  - [ ] Gestita da una sola persona o piccolo team (preferire semplicità operativa)
+  - [ ] Team DevOps / IT dedicato
+
+### 9.1 Sistema di deploy e rilascio `[CONSIGLIATO]`
+
+> *Scegli come vuoi costruire e distribuire l'applicazione sugli ambienti di test e produzione, oppure seleziona **"Proponi tu"** per far scegliere all'AI la soluzione più adatta al tuo hosting e al tuo team.*
+
+- **Come vuoi gestire build e deploy?**
+  - [x] **Pacchetto `dist/` auto-installante (Script di build in root + Archivio + Installer non invasivo)**
+    - *Come funziona:* nella root del progetto viene creato uno **script di build** (lanciato senza parametri esegue la build di **produzione**; con un parametro esegue la build di **test**). Lo script pulisce `dist/` nella root, compila tutto il **BE** e tutto il **FE**, copia tutti i file in `dist/`, crea un **archivio compresso** con tutto il contenuto cancellando i file sciolti e copia in `dist/` uno **script di installazione completo**.
+    - *Cosa fa l'installer:* scompatta l'archivio, copia eventuali file utili, **crea le configurazioni di sistema/app solo se non esistono** (se esistono già le **lascia inalterate**), esegue eventuali **migration** e riavvia eventuali servizi utili (es. `nginx`).
+    - *Sicurezza multi-app:* lo script di installazione **non modifica mai file di sistema condivisi** (es. configurazioni `nginx`, unit `systemd`); eventuali interventi di sistema si fanno a mano o con script separati dedicati da lanciare sempre manualmente e consapevolmente (perché sullo stesso server possono convivere più applicativi).
+  - [ ] **Container Docker + Pipeline CI/CD** (immagini multi-stage, registry e deploy automatizzato via Compose / orchestratore / PaaS)
+  - [ ] **Deploy gestito PaaS / Git-push** (es. Vercel, Railway, Render, Fly.io)
+  - [ ] **Solo locale / Nessun deploy remoto** (esecuzione locale, CLI o pacchetto manuale)
+  - [ ] **Altro / personalizzato:** [...]
+  - [ ] **Proponi tu** *(l'AI proporrà il sistema di deploy più adatto a infrastruttura, budget e team)*
+- **Note o vincoli sul deploy (es. OS server target, percorso di installazione, servizi da riavviare come `nginx` / `systemd`):**
+  nginx
+
+### 9.2 Gestione delle configurazioni applicative `[CONSIGLIATO]`
+
+> *Scegli come vuoi strutturare e distribuire le configurazioni dell'applicazione (parametri di connessione, porte, chiavi, opzioni ambiente), seleziona uno dei preset sotto, proponi una tua soluzione oppure scegli **"Proponi tu"**.*
+
+- **Come vuoi gestire le configurazioni?**
+  - [x] **Cartella `config/` nel progetto BE con file template (non distruttivo all'installazione)**
+    - *Come funziona:* le configurazioni risiedono in una cartella dedicata `config/` dentro il progetto Backend (es. `config/config.json`, `config/config.yaml` o file equivalente), accompagnate da un file **template** versionato nel repository (es. `config/config.template.*`).
+    - *Comportamento all'installazione:* il sistema verifica se il file di configurazione reale esiste già: **se non esiste**, copia quello del template come nuova configurazione; **se esiste già**, lo **lascia inalterato** (senza mai sovrascriverlo).
+  - [ ] **Variabili d'ambiente con file `.env` + `.env.example` (12-Factor App)** — standard per Docker, PaaS e CI/CD: configurazioni iniettate via ambiente con `.env.example` versionato e validazione fail-fast allo startup.
+  - [ ] **Configurazioni gerarchiche multi-ambiente con override locale** — file base versionato (`default`) + override per ambiente (`development`, `test`, `production`) + override `local` escluso da Git (es. `appsettings.json`, `application.yml`, `node-config`).
+  - [ ] **Secret Manager / Configurazione centralizzata cloud** — parametri e segreti gestiti esternamente (es. AWS Secrets Manager / Parameter Store, HashiCorp Vault, Doppler, Azure Key Vault, GCP Secret Manager), raccomandato per scenari Enterprise / Preset Sicurezza C.
+  - [ ] **Ibrida: bootstrap minimo da file/`config/` + impostazioni dinamiche su Database** — credenziali DB e bootstrap in file locale/env, mentre parametri operativi e feature flag sono gestibili a runtime da backoffice/admin.
+  - [ ] **Altro / personalizzato (proponi il tuo schema):** [...]
+  - [ ] **Proponi tu** *(l'AI proporrà la modalità di gestione configurazioni più coerente con stack, deploy e preset di sicurezza)*
+- **Formato preferito e note sulle configurazioni (es. JSON, YAML, TOML, `.env`, nomi file o vincoli specifici):**
+  [...]
+
+---
+
+## 10. Vincoli tecnici e preferenze `[FACOLTATIVO]`
+
+Hai già deciso o hai vincoli obbligatori su uno di questi punti? (Se no, scrivi `proponi tu`.)
+
+> *Consiglio sugli standard database del template:* per garantire solidità,
+> performance e aggiornamenti sicuri nel tempo, l'AI progetterà il database di
+> default con **chiavi primarie intere**, **colonne di creazione e modifica
+> automatiche a livello DB** (`created_at`, `updated_at`) e un **sistema di
+> migrazioni idempotente** (anche scrivibile/modificabile a mano) con script
+> **`up` e `down` retrocompatibili** per ogni evoluzione dello schema. Indica
+> sotto solo se hai preferenze sul motore DB o sullo strumento di migrazione.
+
+- **Linguaggi / Framework preferiti o obbligatori:** php react typescript
+- **Database preferito o obbligatorio:** MariaDb
+- **Preferenza gestione migrazioni DB:**
+  - [x] Migrazioni SQL esplicite scritte/modificabili a mano con `up` e `down` (es. `golang-migrate`, `Flyway`, `Liquibase`, `dbmate`, `node-pg-migrate`) *(Raccomandato per controllo totale e retrocompatibilità)*
+  - [ ] Migrazioni generate da ORM ma **con file SQL/script modificabili a mano e coppia `up`/`down` esplicita** (es. `Alembic`, `Knex`, `TypeORM`/`Drizzle` con rollback verificato)
+  - [ ] Proponi tu in base allo stack scelto (garantendo sempre idempotenza e `up`/`down` retrocompatibili)
+- **Tecnologie da EVITARE assolutamente:** [...]
+- **Struttura repository:** (es. monorepo unico vs repo separati, o `proponi tu`): [...]
+- **Licenza / Tipo codice:** (proprietario chiuso, open source MIT/Apache/GPL, ecc.): [...]
+- **Lingua in cui scrivere il codice (nomi variabili, commenti, commit):**
+  - [x] Inglese (raccomandato per standard internazionali)
+  - [ ] Italiano
+  - [ ] Proponi tu
+
+### 10.1 Versionamento e Changelog `[CONSIGLIATO]`
+
+> *Nota:* per ogni applicazione sviluppata verrà sempre mantenuta una
+> **versione aggiornata ad ogni modifica** (di default Semantic Versioning
+> `MAJOR.MINOR.PATCH`, es. `0.1.0` → `0.1.1` → `0.2.0`). Qui puoi scegliere
+> come gestire lo storico delle modifiche (changelog) e se mostrarlo agli utenti.
+
+- **Come vuoi supportare il changelog?**
+  - [ ] **File dedicato aggiornato ad ogni modifica** *(Raccomandato)* — l'AI crea e aggiorna ad ogni modifica un file (es. `CHANGELOG.md` o `changelog.json`) contenente per ogni voce: **versione**, **data**, **titolo** ed **elenco puntato delle modifiche**. Deciderai poi tu cosa farne e se/come mostrarlo.
+  - [x] **File dedicato + visualizzazione integrata nell'app** — come sopra, ma l'app mostra già il changelog agli utenti (es. sezione "Novità / What's New", pagina Info o endpoint/comando dedicato).
+  - [ ] **Generato automaticamente dalla cronologia Git / Release** (es. da Conventional Commits, mantenendo versione, data, titolo e lista puntata).
+  - [ ] **Gestito da backoffice / database** (note di rilascio pubblicabili dagli amministratori).
+  - [ ] **Nessun changelog** (mantenendo comunque la versione aggiornata ad ogni modifica).
+  - [ ] **Proponi tu**
+- **Se scegli il file dedicato, quale formato preferisci?**
+  - [ ] Markdown (`CHANGELOG.md`, ideale per lettura umana e facile da convertire)
+  - [x] Strutturato (`changelog.json` o `changelog.yaml`, ideale se prevedi di leggerlo e mostrarlo in UI/API)
+  - [ ] Proponi tu
+- **Mostrare il numero di versione corrente nell'app?** (es. nel footer, pagina Info, risposta `/health` o `--version` in CLI):
+  - [x] Sì (indica dove, se hai preferenze): [...]
+  - [ ] Solo su endpoint tecnico / CLI / interno
+  - [ ] Proponi tu
+
+---
+
+## 11. Requisiti non funzionali (Scala, Qualità, Lingue) `[CONSIGLIATO]`
+
+Seleziona l'opzione più vicina al tuo scenario (o scrivi `proponi tu`):
+
+- **Scala prevista (utenti attivi e crescita):**
+  - [x] Piccola (1–100 utenti, uso interno o nicchia)
+  - [ ] Media (100–10.000 utenti, crescita graduale)
+  - [ ] Alta (10.000+ utenti o picchi di traffico elevati)
+  - [ ] Stima specifica: [...]
+- **Performance e reattività:**
+  - [x] Standard (pagine fluide, risposte API < 500 ms)
+  - [ ] Alta reattività / bassa latenza (specificare): [...]
+- **Disponibilità e continuità operativa (uptime):**
+  - [x] Best effort (qualche minuto di manutenzione pianificata è accettabile)
+  - [ ] Business critical (orario lavorativo garantito, backup giornalieri)
+  - [ ] Alta disponibilità 24/7 (zero-downtime deploy, failover)
+- **Lingue dell'interfaccia (i18n):**
+  - [ ] Solo Italiano
+  - [ ] Solo Inglese
+  - [x] Multilingua — elencare lingue: Italiano, Inglese, Spagnolo, Francese
+- **Fusi orari e valute:**
+  - [x] Un solo fuso orario e valuta (es. Europe/Rome, EUR)
+  - [ ] Più fusi orari e/o più valute — specificare: [...]
+- **Accessibilità:**
+  - [x] Buone pratiche standard (navigazione tastiera, contrasto leggibile)
+  - [ ] Conformità formale richiesta (es. WCAG 2.1 AA / Legge Stanca / EAA)
+
+---
+
+## 12. Sicurezza, privacy e compliance normativa `[CONSIGLIATO]`
+
+> *Consiglio:* scegli il **Preset di sicurezza** coerente con i dati che tratti.
+> Se tratti dati personali o pagamenti, seleziona almeno il **Preset B**. L'AI
+> verificherà che il preset scelto sia adeguato ai tuoi dati e ti avviserà in
+> caso di incongruenze.
+
+### 12.1 Preset di sicurezza desiderato (selezionane uno)
+- [ ] **Preset A — Base (Uso locale, prototipo o tool interno a basso rischio):**
+  nessun dato personale sensibile; protezione base (validazione input, query sicure, nessun segreto nel codice, HTTPS se esposto in rete).
+- [x] **Preset B — Standard Produzione *(Raccomandato per Web/Mobile/SaaS)*:**
+  tutto il Preset A + password hashing forte (Argon2id), sessioni sicure (cookie HttpOnly o token con rotazione), ruoli/permessi default-deny, protezione IDOR, rate limiting, security headers (CSP/HSTS), backup cifrati, audit login, controllo vulnerabilità dipendenze e GDPR base.
+- [ ] **Preset C — Elevato / Dati Sensibili & Multi-Tenant (Enterprise, Sanità, Fintech):**
+  tutto il Preset B + 2FA/MFA obbligatoria, isolamento tenant rigoroso a livello DB, audit trail completo immutabile su tutte le modifiche critiche, cifratura applicativa campi ultra-sensibili, secret manager con rotazione, scan sicurezza bloccanti in CI e compliance avanzata.
+- [ ] **Preset D — Personalizzato:** parto da uno dei preset sopra con le eccezioni indicate sotto.
+- [ ] **Proponi tu** il preset più adatto in base ai dati e all'uso descritti.
+
+### 12.2 Tipo di dati trattati
+- [x] Solo dati pubblici o non personali
+- [ ] Dati personali comuni (nome, email, indirizzo, telefono)
+- [ ] Dati sensibili / particolari (salute, dati finanziari, minori, documenti d'identità)
+- [ ] Segreti aziendali / proprietà intellettuale riservata
+
+### 12.3 Check di sicurezza consapevoli (seleziona ciò che vuoi attivo o chiedi all'AI)
+- [ ] **Pagamenti delegati a provider certificato** (es. Stripe/PayPal — l'app NON salva mai numeri di carta) *(fortemente raccomandato se gestisci pagamenti)*
+- [ ] **Verifica email obbligatoria** alla registrazione prima di accedere alle funzioni critiche
+- [ ] **Autenticazione a due fattori (2FA/MFA):**
+  - [ ] Obbligatoria per gli amministratori
+  - [ ] Opzionale per tutti gli utenti
+  - [ ] Obbligatoria per tutti gli utenti
+  - [ ] Non necessaria / proponi tu
+- [x] **Registro attività (Audit Log):** tracciare chi ha creato/modificato/eliminato dati critici e quando
+- [ ] **Controllo rigoroso sugli upload file** (limite peso, verifica tipo reale file, archivio privato)
+- [ ] **Privacy GDPR integrata:** export dei propri dati e cancellazione/anonimizzazione account su richiesta
+- [ ] **Protezione dati verso AI esterne** *(se l'app usa LLM)*: mascherare/non inviare dati sensibili a modelli di terze parti
+
+### 12.4 Normative applicabili (seleziona se note)
+- [ ] GDPR (utenti in Unione Europea)
+- [ ] PCI-DSS (gestione carte di pagamento — consigliato delegare a Stripe/PSP)
+- [ ] HIPAA / dati sanitari
+- [ ] ISO 27001 / SOC 2 / audit aziendali
+- [x] Nessuna normativa speciale nota / proponi tu
+
+### 12.5 Altre esigenze specifiche di sicurezza (o deroghe desiderate rispetto al preset)
+Tutto quello che viene passato al BE deve essere controllato per essere sicuro sia dal punto di vista del BE, del database e della renderizzazione su altri sistemi frontend, oltre che ogni altra cosa.
+
+---
+
+## 13. Tempistiche, fasi di rilascio e riferimenti `[FACOLTATIVO]`
+
+- **Tempistiche o scadenze (es. demo, lancio MVP, fasi successive):**
+  [...]
+- **Applicazioni simili, competitor o riferimenti di ispirazione:**
+  *(Indica cosa ti piace e cosa NON ti piace di questi esempi)*
+  - [...]
+- **Documenti, schizzi o file allegati nel repository:**
+  *(Ricorda: eventuali immagini/file mockup di pagine o funzioni vanno inseriti nella cartella `architecture/mockup/` ed elencati in `architecture/mockup/mockup.md`.)*
+  - [...]
+
+---
+
+## 14. Altre informazioni e note libere `[FACOLTATIVO]`
+
+Scrivi qui qualsiasi altro dettaglio, dubbio o idea che non rientra nelle sezioni precedenti.
+
+Vorrei che il moderatore quando inizia a creare la sessione possa scegliere tra "semplificata" e "completa", quella descritta sopra è la "semplificata", la differenza nella "completa" è che si aggiunge il pulsante per "passare al turno successivo" e vengono mostrati tutti i vari turni (permettendo anche di tornare indietro) e ad ogni turno il moderatore può scegliere di accettare il voto così che venga salvato sia i voti che il risulato di quel turno. Inoltre nella versione compelta il moderatore in fase di creazione può "creare i turni" inserendo la descrizione diversa per ognuno (poi verranno mostrati in ordine), inoltre durante il gioco può sempre creare un nuovo turno inserendo la descrizione.
+
+---
+
+## Checklist di controllo prima di avviare l'AI
+
+Prima di lanciare `harness/start.md` (oppure lascia che ci pensi `harness/check-request.md` insieme a te!):
+- [ ] Ho compilato tutte le sezioni marcate **`[OBBLIGATORIO]`** (Sezioni 1, 2, 3, 4, 5, 6).
+- [ ] Ho scelto il **Profilo Harness** (`LITE` / `STANDARD` / `FULL` o `Proponi tu`).
+- [ ] Ho indicato quali funzionalità sono **MVP** (essenziali subito) e quali possono aspettare.
+- [ ] Dove non avevo una preferenza tecnica ho scritto **`proponi tu`**.
+- [ ] Ho elencato eventuali vincoli non negoziabili (budget, stack obbligatorio, normative, piattaforme).
+- [ ] *(Facoltativo ma consigliato)* Ho eseguito `harness/check-request.md` o `python harness/scripts/validate_harness.py --mode request --strict-warnings` con esito verde.

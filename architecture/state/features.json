@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0",
+  "project": "",
+  "profile": "STANDARD",
+  "updatedAt": "",
+  "rules": {
+    "immutability": "Non eliminare o indebolire mai un requisito o un criterio di accettazione esistente. In caso di cambio requisito, aggiorna prima architecture/functional-spec.md con approvazione utente.",
+    "verification": "Un requisito puo passare allo stato 'verified' SOLO dopo esecuzione reale dei test automatici e/o della verifica runtime indicata in verificationEvidence."
+  },
+  "features": [
+    {
+      "id": "FR-001",
+      "title": "[Esempio — sostituire durante Fase 1 con i requisiti reali di architecture/functional-spec.md]",
+      "priority": "MVP",
+      "milestone": "M1",
+      "status": "pending",
+      "businessRules": [
+        "BR-001"
+      ],
+      "acceptanceCriteria": [
+        "Dato [stato iniziale] Quando [azione] Allora [risultato verificabile]"
+      ],
+      "verificationEvidence": {
+        "tests": [],
+        "runtimeCheck": "",
+        "lastVerifiedCommit": "",
+        "lastVerifiedAt": "",
+        "reviewerStatus": "pending"
+      }
+    }
+  ]
+}
