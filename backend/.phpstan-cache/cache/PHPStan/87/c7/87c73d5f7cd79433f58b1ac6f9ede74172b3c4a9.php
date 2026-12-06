@@ -119,5 +119,97 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
       array (
       ),
     ),
+    'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Support\\InMemoryPlanningPokerRepository.php' => 
+    array (
+      0 => '38e1cdf95da4d95e9fd73500378d7e6aee7e75f7',
+      1 => 
+      array (
+        0 => 'sprintdeck\\tests\\support\\inmemoryplanningpokerrepository',
+      ),
+      2 => 
+      array (
+        0 => 'sprintdeck\\tests\\support\\createsession',
+        1 => 'sprintdeck\\tests\\support\\findsessionbytoken',
+        2 => 'sprintdeck\\tests\\support\\touchsessionactivity',
+        3 => 'sprintdeck\\tests\\support\\findparticipantbytoken',
+        4 => 'sprintdeck\\tests\\support\\findparticipantbyid',
+        5 => 'sprintdeck\\tests\\support\\upsertparticipant',
+        6 => 'sprintdeck\\tests\\support\\touchparticipant',
+        7 => 'sprintdeck\\tests\\support\\listparticipants',
+        8 => 'sprintdeck\\tests\\support\\banparticipant',
+        9 => 'sprintdeck\\tests\\support\\listrounds',
+        10 => 'sprintdeck\\tests\\support\\findround',
+        11 => 'sprintdeck\\tests\\support\\addround',
+        12 => 'sprintdeck\\tests\\support\\setactiveround',
+        13 => 'sprintdeck\\tests\\support\\listvotesforround',
+        14 => 'sprintdeck\\tests\\support\\listvotesforsession',
+        15 => 'sprintdeck\\tests\\support\\castvoteandcheckautoreveal',
+        16 => 'sprintdeck\\tests\\support\\checkautorevealonpolling',
+        17 => 'sprintdeck\\tests\\support\\revealround',
+        18 => 'sprintdeck\\tests\\support\\resetround',
+        19 => 'sprintdeck\\tests\\support\\acceptround',
+        20 => 'sprintdeck\\tests\\support\\evaluateautoreveal',
+      ),
+      3 => 
+      array (
+      ),
+    ),
+    'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\DeckBuilderTest.php' => 
+    array (
+      0 => '703e21d81b9278cf90bf8f8350b97eeefade7f4f',
+      1 => 
+      array (
+        0 => 'sprintdeck\\tests\\unit\\deckbuildertest',
+      ),
+      2 => 
+      array (
+        0 => 'sprintdeck\\tests\\unit\\testbuildsdefaultmodifiedfibonaccideck',
+        1 => 'sprintdeck\\tests\\unit\\testrespectsallowzeromaxvalueandspecialtoggles',
+        2 => 'sprintdeck\\tests\\unit\\testbuildstshirtdeckasnonnumeric',
+        3 => 'sprintdeck\\tests\\unit\\testrejectsinvalidmaxvaluefordeck',
+      ),
+      3 => 
+      array (
+      ),
+    ),
+    'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\PlanningPokerApiTest.php' => 
+    array (
+      0 => 'a8746b5cb281c4203172c0bdc4acad9284ff791d',
+      1 => 
+      array (
+        0 => 'sprintdeck\\tests\\unit\\planningpokerapitest',
+      ),
+      2 => 
+      array (
+        0 => 'sprintdeck\\tests\\unit\\setup',
+        1 => 'sprintdeck\\tests\\unit\\__construct',
+        2 => 'sprintdeck\\tests\\unit\\now',
+        3 => 'sprintdeck\\tests\\unit\\call',
+        4 => 'sprintdeck\\tests\\unit\\testfullcompletemodelifecyclevotingautorevealacceptreopenandexport',
+        5 => 'sprintdeck\\tests\\unit\\testofflineparticipantdoesnotblockautorevealandbanremovesvote',
+        6 => 'sprintdeck\\tests\\unit\\testcrosssessionidorisblockedwith404',
+      ),
+      3 => 
+      array (
+      ),
+    ),
+    'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\RoundStatisticsCalculatorTest.php' => 
+    array (
+      0 => '9d78bb7f668bc4427ad063d71c37c614548e21fa',
+      1 => 
+      array (
+        0 => 'sprintdeck\\tests\\unit\\roundstatisticscalculatortest',
+      ),
+      2 => 
+      array (
+        0 => 'sprintdeck\\tests\\unit\\testexcludesspecialcardsfromaverageanddetectsspread',
+        1 => 'sprintdeck\\tests\\unit\\testtiebreakingselectshigherconservativecard',
+        2 => 'sprintdeck\\tests\\unit\\testtshirtdeckcomputesmodeandspreadwithoutaverage',
+        3 => 'sprintdeck\\tests\\unit\\testunanimousconsensusreturnspositiveadvice',
+      ),
+      3 => 
+      array (
+      ),
+    ),
   ),
 ));

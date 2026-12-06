@@ -113,10 +113,10 @@ PlanningPoker/
 - **Obiettivo:** Implementazione completa di tutti gli endpoint di stanza, logica pura mazzi/statistiche/consigli, presenza online/offline, ban, modalità Completa multi-turno ed export CSV/JSON.
 - **Requisiti coperti:** `FR-002`, `FR-003`, `FR-004`, `FR-005`, `FR-006`, `FR-007`, `FR-008`, `FR-009`, `BR-001`..`BR-012`.
 - **Task:**
-  - [ ] Implementare moduli puri `Deck` (5 mazzi configurabili, `BR-004`) e `Stats` (`RoundStatisticsCalculator` + `AdviceEngine`, `BR-005`, `BR-006`) con unit test completi
-  - [ ] Implementare `Session` (`POST /sessions`, `POST /join`, `GET /state` con `last_seen_at` e offline `15s`, `POST /ban`, `GET /export` CSV/JSON anti-formula)
-  - [ ] Implementare `Round` (`PUT /vote` con `SELECT ... FOR UPDATE` e auto-reveal, `POST /reveal`, `POST /reset`, `POST /rounds`, `POST /activate`, `POST /accept`)
-  - [ ] Scrivere integration test completi + test negativi sicurezza (`403` partecipante su azioni moderatore, `403` bannato, cross-session IDOR, XSS/SQLi/CSV injection, scadenza 60gg `410`)
+  - [x] Implementare moduli puri `Deck` (5 mazzi configurabili, `BR-004`) e `Stats` (`RoundStatisticsCalculator` + `AdviceEngine`, `BR-005`, `BR-006`) con unit test completi
+  - [x] Implementare `Session` (`POST /sessions`, `POST /join`, `GET /state` con `last_seen_at` e offline `15s`, `POST /ban`, `GET /export` CSV/JSON anti-formula)
+  - [x] Implementare `Round` (`PUT /vote` con `SELECT ... FOR UPDATE` e auto-reveal, `POST /reveal`, `POST /reset`, `POST /rounds`, `POST /activate`, `POST /accept`)
+  - [x] Scrivere integration test completi + test negativi sicurezza (`403` partecipante su azioni moderatore, `403` bannato, cross-session IDOR, XSS/SQLi/CSV injection, scadenza 60gg `410`)
 - **Criteri di verifica (Gate M2):**
   - Tutti gli unit, integration e security test BE verdi (`coverage >= 85%` su core).
   - Verifica Runtime Reale: flusso end-to-end API su ambiente avviato con MariaDB reale.

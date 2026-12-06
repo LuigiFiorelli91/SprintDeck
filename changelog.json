@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.3.0",
+    "date": "2026-12-06",
+    "title": "Milestone 2 — Core Backend Planning Poker (Sessioni, Votazione, Statistiche, Completa & Export)",
+    "changes": [
+      "Implementati i 5 mazzi configurabili (Fibonacci modificato, Fibonacci classico, Potenze di 2, Sequenziale, T-Shirt) con toggle 0, maxValue, ? e coffee (DeckBuilder).",
+      "Implementato il motore di statistiche e consigli discreti (media, valore piu vicino prudenziale, moda, distribuzione, spreadSteps, adviceCode).",
+      "Implementate tutte le API di stanza (creazione, join, polling stato con presenza online/offline 15s, voto con auto-reveal atomico, reveal manuale, reset, ban partecipante).",
+      "Implementata la modalita Completa multi-turno (pre-creazione, aggiunta, navigazione avanti/indietro, accettazione qualsiasi carta, riapertura) e l'export CSV (anti-formula injection) e JSON."
+    ]
+  },
+  {
     "version": "0.2.0",
     "date": "2026-12-06",
     "title": "Milestone 1 — Schema MariaDB, Migrazioni up/down, Sanitizer e Auth Admin",

@@ -27,6 +27,13 @@ use SprintDeck\Modules\Admin\AdminAuthService;
 use SprintDeck\Modules\Admin\AdminSessionRepositoryInterface;
 use SprintDeck\Modules\Admin\DatabaseAdminSessionRepository;
 use SprintDeck\Modules\Audit\AuditRepository;
+use SprintDeck\Modules\Round\RoundController;
+use SprintDeck\Modules\Round\RoundService;
+use SprintDeck\Modules\Session\DatabasePlanningPokerRepository;
+use SprintDeck\Modules\Session\ExportService;
+use SprintDeck\Modules\Session\PlanningPokerRepositoryInterface;
+use SprintDeck\Modules\Session\SessionController;
+use SprintDeck\Modules\Session\SessionService;
 use SprintDeck\Modules\System\ChangelogController;
 use SprintDeck\Modules\System\HealthController;
 use SprintDeck\Modules\System\PublicConfigController;
@@ -44,6 +51,7 @@ final class AppFactory
         ?RateLimiterInterface $rateLimiter = null,
         ?AdminSessionRepositoryInterface $adminSessions = null,
         ?AuditRepository $auditRepository = null,
+        ?PlanningPokerRepositoryInterface $pokerRepo = null,
     ): App {
         $app = SlimAppFactory::create();
 
@@ -56,21 +64,45 @@ final class AppFactory
         $clk = $clock ?? new SystemClock();
         $limiter = $rateLimiter ?? new DatabaseRateLimiter($db, $clk);
         $adminRepo = $adminSessions ?? new DatabaseAdminSessionRepository($db);
-        $audit = $auditRepository ?? ($adminSessions === null ? new AuditRepository($db) : null);
+        $ppRepo = $pokerRepo ?? new DatabasePlanningPokerRepository($db);
+        $audit = $auditRepository ?? (($adminSessions === null && $pokerRepo === null) ? new AuditRepository($db) : null);
 
         $healthController = new HealthController($versionProvider, $db);
         $publicConfigController = new PublicConfigController($config, $versionProvider);
         $changelogController = new ChangelogController($versionProvider);
 
+        $sessionService = new SessionService($ppRepo, $config, $clk, $audit);
+        $exportService = new ExportService($ppRepo, $sessionService);
+        $sessionController = new SessionController($sessionService, $exportService);
+
+        $roundService = new RoundService($ppRepo, $sessionService, $config, $clk, $audit);
+        $roundController = new RoundController($roundService);
+
         $adminAuthService = new AdminAuthService($config, $adminRepo, $limiter, $clk, $audit);
         $adminAuthController = new AdminAuthController($adminAuthService, $config);
         $adminAuthMiddleware = new AdminAuthMiddleware($adminAuthService);
 
+        // System routes
         $app->get('/api/v1/health/live', [$healthController, 'live']);
         $app->get('/api/v1/health/ready', [$healthController, 'ready']);
         $app->get('/api/v1/config/public', [$publicConfigController, 'show']);
         $app->get('/api/v1/changelog', [$changelogController, 'index']);
 
+        // Planning Poker Session & Round routes
+        $app->post('/api/v1/sessions', [$sessionController, 'create']);
+        $app->post('/api/v1/sessions/{sessionToken}/join', [$sessionController, 'join']);
+        $app->get('/api/v1/sessions/{sessionToken}/state', [$sessionController, 'state']);
+        $app->post('/api/v1/sessions/{sessionToken}/participants/{participantId}/ban', [$sessionController, 'ban']);
+        $app->get('/api/v1/sessions/{sessionToken}/export', [$sessionController, 'export']);
+
+        $app->post('/api/v1/sessions/{sessionToken}/rounds', [$roundController, 'create']);
+        $app->put('/api/v1/sessions/{sessionToken}/rounds/{roundId}/vote', [$roundController, 'vote']);
+        $app->post('/api/v1/sessions/{sessionToken}/rounds/{roundId}/reveal', [$roundController, 'reveal']);
+        $app->post('/api/v1/sessions/{sessionToken}/rounds/{roundId}/reset', [$roundController, 'reset']);
+        $app->post('/api/v1/sessions/{sessionToken}/rounds/{roundId}/activate', [$roundController, 'activate']);
+        $app->post('/api/v1/sessions/{sessionToken}/rounds/{roundId}/accept', [$roundController, 'accept']);
+
+        // Admin Auth routes
         $app->post('/api/v1/admin/login', [$adminAuthController, 'login']);
         $app->group('/api/v1/admin', static function (RouteCollectorProxy $group) use ($adminAuthController): void {
             $group->get('/me', [$adminAuthController, 'me']);

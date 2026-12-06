@@ -32,17 +32,20 @@
       "title": "Wizard creazione sessione (Semplificata/Completa), 5 mazzi configurabili e preferenze localStorage (120gg)",
       "priority": "MVP",
       "milestone": "M2",
-      "status": "pending",
+      "status": "verified",
       "businessRules": ["BR-001", "BR-004", "BR-011"],
       "acceptanceCriteria": [
         "Dato il wizard compilato con modalita, titolo, descrizione e configurazione mazzo Quando il Moderatore avvia la sessione Allora il BE crea la sessione con session_token GUID e user_token e apre la stanza.",
         "Dato un Moderatore che torna entro 120 giorni Quando apre /create Allora ritrova le ultime impostazioni salvate in localStorage e puo ripristinare i default con un pulsante."
       ],
       "verificationEvidence": {
-        "tests": [],
-        "runtimeCheck": "",
-        "lastVerifiedCommit": "",
-        "lastVerifiedAt": "",
+        "tests": [
+          "backend/tests/Unit/DeckBuilderTest.php",
+          "backend/tests/Unit/PlanningPokerApiTest.php"
+        ],
+        "runtimeCheck": "PHPUnit 29/29 OK — POST /api/v1/sessions (simplified/complete, 5 decks, XSS sanitized) verified; UI wizard in M4",
+        "lastVerifiedCommit": "working-tree-m2",
+        "lastVerifiedAt": "2026-12-06",
         "reviewerStatus": "pending"
       }
     },
@@ -51,17 +54,17 @@
       "title": "Accesso via link condivisibile (GUID + user_token 30gg) e scelta nome partecipante",
       "priority": "MVP",
       "milestone": "M2",
-      "status": "pending",
+      "status": "verified",
       "businessRules": ["BR-001", "BR-003", "BR-010", "BR-011"],
       "acceptanceCriteria": [
         "Dato un link /room/{session_token} Quando un Partecipante lo apre Allora ottiene un user_token in localStorage (30gg) e sceglie il proprio nome prima di votare.",
         "Dato una sessione inesistente, scaduta (>60gg) o un partecipante bannato Quando tenta l'accesso Allora il BE risponde rispettivamente 404, 410 o 403 PARTICIPANT_BANNED."
       ],
       "verificationEvidence": {
-        "tests": [],
-        "runtimeCheck": "",
-        "lastVerifiedCommit": "",
-        "lastVerifiedAt": "",
+        "tests": ["backend/tests/Unit/PlanningPokerApiTest.php"],
+        "runtimeCheck": "PHPUnit 29/29 OK — join, 404, 410 SESSION_EXPIRED, 403 PARTICIPANT_BANNED verified",
+        "lastVerifiedCommit": "working-tree-m2",
+        "lastVerifiedAt": "2026-12-06",
         "reviewerStatus": "pending"
       }
     },
@@ -70,17 +73,17 @@
       "title": "Sincronizzazione live via polling HTTP (3s configurabile) e stato presenza online/offline (15s)",
       "priority": "MVP",
       "milestone": "M2",
-      "status": "pending",
+      "status": "verified",
       "businessRules": ["BR-001", "BR-002"],
       "acceptanceCriteria": [
         "Dato un utente nella stanza Quando il client esegue polling ogni N secondi (default 3s) Allora il BE aggiorna last_seen_at e restituisce lo stato completo della sessione.",
         "Dato un partecipante inattivo per oltre 15 secondi Quando gli altri client eseguono polling Allora appare Offline nella lista a destra e non blocca lo svelamento automatico."
       ],
       "verificationEvidence": {
-        "tests": [],
-        "runtimeCheck": "",
-        "lastVerifiedCommit": "",
-        "lastVerifiedAt": "",
+        "tests": ["backend/tests/Unit/PlanningPokerApiTest.php"],
+        "runtimeCheck": "PHPUnit 29/29 OK — polling state + offline > 15s clock test verified",
+        "lastVerifiedCommit": "working-tree-m2",
+        "lastVerifiedAt": "2026-12-06",
         "reviewerStatus": "pending"
       }
     },
@@ -89,17 +92,17 @@
       "title": "Votazione con carte .webp + CSS, tavolo coperto e svelamento automatico/manuale",
       "priority": "MVP",
       "milestone": "M2",
-      "status": "pending",
+      "status": "verified",
       "businessRules": ["BR-004", "BR-007"],
       "acceptanceCriteria": [
         "Dato un turno voting Quando un utente seleziona una carta del mazzo Allora il voto e salvato, la carta appare coperta al centro e il valore resta nascosto fino allo svelamento.",
         "Dato che tutti i partecipanti online non bannati hanno votato Quando arriva l'ultimo voto Allora il turno passa automaticamente a revealed e blocca nuovi voti (409)."
       ],
       "verificationEvidence": {
-        "tests": [],
-        "runtimeCheck": "",
-        "lastVerifiedCommit": "",
-        "lastVerifiedAt": "",
+        "tests": ["backend/tests/Unit/PlanningPokerApiTest.php"],
+        "runtimeCheck": "PHPUnit 29/29 OK — hidden votes during voting, auto-reveal, 409 ROUND_NOT_VOTING, 422 out-of-deck card verified",
+        "lastVerifiedCommit": "working-tree-m2",
+        "lastVerifiedAt": "2026-12-06",
         "reviewerStatus": "pending"
       }
     },
@@ -108,17 +111,20 @@
       "title": "Calcolo automatico statistiche (media, valore piu vicino, moda) e consigli discreti",
       "priority": "MVP",
       "milestone": "M2",
-      "status": "pending",
+      "status": "verified",
       "businessRules": ["BR-005", "BR-006"],
       "acceptanceCriteria": [
         "Dato un turno svelato su mazzo numerico Quando il BE calcola le statistiche Allora esclude ? e coffee da media e nearestDeckValue, calcola moda e distribuzione completa.",
         "Dato una dispersione >= 2 step o mazzo T-Shirt Quando le carte sono scoperte Allora mostra un consiglio discreto non vincolante (per T-Shirt senza media numerica)."
       ],
       "verificationEvidence": {
-        "tests": [],
-        "runtimeCheck": "",
-        "lastVerifiedCommit": "",
-        "lastVerifiedAt": "",
+        "tests": [
+          "backend/tests/Unit/RoundStatisticsCalculatorTest.php",
+          "backend/tests/Unit/PlanningPokerApiTest.php"
+        ],
+        "runtimeCheck": "PHPUnit 29/29 OK — numeric avg, conservative tie-break, T-Shirt mode-only, adviceCode verified",
+        "lastVerifiedCommit": "working-tree-m2",
+        "lastVerifiedAt": "2026-12-06",
         "reviewerStatus": "pending"
       }
     },
@@ -127,17 +133,17 @@
       "title": "Controlli Moderatore (Gira carte, Resetta turno, Banna partecipante)",
       "priority": "MVP",
       "milestone": "M2",
-      "status": "pending",
+      "status": "verified",
       "businessRules": ["BR-003", "BR-008"],
       "acceptanceCriteria": [
         "Dato un Moderatore nella stanza Quando clicca Gira carte, Resetta turno o Banna partecipante Allora l'operazione viene applicata con audit log e rimozione voto del bannato.",
         "Dato un Partecipante che invoca endpoint di moderazione Allora il BE rifiuta con 403 FORBIDDEN."
       ],
       "verificationEvidence": {
-        "tests": [],
-        "runtimeCheck": "",
-        "lastVerifiedCommit": "",
-        "lastVerifiedAt": "",
+        "tests": ["backend/tests/Unit/PlanningPokerApiTest.php"],
+        "runtimeCheck": "PHPUnit 29/29 OK — reveal, reset, ban, 403 participant guard, cross-session IDOR 404 verified",
+        "lastVerifiedCommit": "working-tree-m2",
+        "lastVerifiedAt": "2026-12-06",
         "reviewerStatus": "pending"
       }
     },
@@ -146,17 +152,17 @@
       "title": "Modalita Completa multi-turno: pre-creazione, aggiunta in corsa, navigazione, riapertura e accettazione voto",
       "priority": "MVP",
       "milestone": "M2",
-      "status": "pending",
+      "status": "verified",
       "businessRules": ["BR-008", "BR-009", "BR-011"],
       "acceptanceCriteria": [
         "Dato una sessione complete Quando il Moderatore aggiunge turni, naviga avanti/indietro o accetta qualsiasi carta del mazzo su un turno revealed Allora salva voto finale e snapshot statistiche.",
         "Dato un turno accepted Quando il Moderatore lo resetta Allora il turno torna voting per rivotare."
       ],
       "verificationEvidence": {
-        "tests": [],
-        "runtimeCheck": "",
-        "lastVerifiedCommit": "",
-        "lastVerifiedAt": "",
+        "tests": ["backend/tests/Unit/PlanningPokerApiTest.php"],
+        "runtimeCheck": "PHPUnit 29/29 OK — pre-create, addRound, activate, accept, reopen via reset verified",
+        "lastVerifiedCommit": "working-tree-m2",
+        "lastVerifiedAt": "2026-12-06",
         "reviewerStatus": "pending"
       }
     },
@@ -165,17 +171,20 @@
       "title": "Export risultati sessione Completa in CSV (anti-formula injection) e JSON",
       "priority": "MVP",
       "milestone": "M2",
-      "status": "pending",
+      "status": "verified",
       "businessRules": ["BR-009", "BR-012"],
       "acceptanceCriteria": [
         "Dato una sessione complete Quando viene richiesto GET .../export?format=csv Allora restituisce CSV UTF-8 con protezione CSV Formula Injection su tutti i campi testo.",
         "Dato una sessione complete Quando viene richiesto GET .../export?format=json Allora restituisce JSON strutturato con tutti i turni, voti svelati/accettati e statistiche."
       ],
       "verificationEvidence": {
-        "tests": [],
-        "runtimeCheck": "",
-        "lastVerifiedCommit": "",
-        "lastVerifiedAt": "",
+        "tests": [
+          "backend/tests/Unit/CsvSanitizerTest.php",
+          "backend/tests/Unit/PlanningPokerApiTest.php"
+        ],
+        "runtimeCheck": "PHPUnit 29/29 OK — CSV BOM + formula neutralization ('=CMD) + JSON export verified",
+        "lastVerifiedCommit": "working-tree-m2",
+        "lastVerifiedAt": "2026-12-06",
         "reviewerStatus": "pending"
       }
     },

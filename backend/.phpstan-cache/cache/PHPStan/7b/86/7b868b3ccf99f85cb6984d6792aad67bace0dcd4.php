@@ -7,7 +7,7 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
   array (
     'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\AppFactory.php' => 
     array (
-      0 => '3e9c849ad9b3108cf429281dacd54cacc11cfed9',
+      0 => '21862fd2c67d193f30e93a9674343f1cc4567319',
       1 => 
       array (
         0 => 'sprintdeck\\appfactory',
@@ -478,6 +478,242 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
         0 => 'sprintdeck\\modules\\audit\\__construct',
         1 => 'sprintdeck\\modules\\audit\\record',
         2 => 'sprintdeck\\modules\\audit\\paginate',
+      ),
+      3 => 
+      array (
+      ),
+    ),
+    'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Deck\\DeckBuilder.php' => 
+    array (
+      0 => 'db42468fb81e4b2f74c0587f75bcf4f00872f247',
+      1 => 
+      array (
+        0 => 'sprintdeck\\modules\\deck\\deckbuilder',
+      ),
+      2 => 
+      array (
+        0 => 'sprintdeck\\modules\\deck\\build',
+      ),
+      3 => 
+      array (
+      ),
+    ),
+    'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Deck\\DeckConfig.php' => 
+    array (
+      0 => 'f879d3237077afdb61e47b6f9b939114c5615434',
+      1 => 
+      array (
+        0 => 'sprintdeck\\modules\\deck\\deckconfig',
+      ),
+      2 => 
+      array (
+        0 => 'sprintdeck\\modules\\deck\\__construct',
+        1 => 'sprintdeck\\modules\\deck\\toarray',
+        2 => 'sprintdeck\\modules\\deck\\fromarray',
+        3 => 'sprintdeck\\modules\\deck\\isnumericdeck',
+        4 => 'sprintdeck\\modules\\deck\\hascard',
+        5 => 'sprintdeck\\modules\\deck\\scalecards',
+      ),
+      3 => 
+      array (
+      ),
+    ),
+    'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Round\\RoundController.php' => 
+    array (
+      0 => '4f59a25ae62a7f9687ccdf551bf5198188dee478',
+      1 => 
+      array (
+        0 => 'sprintdeck\\modules\\round\\roundcontroller',
+      ),
+      2 => 
+      array (
+        0 => 'sprintdeck\\modules\\round\\__construct',
+        1 => 'sprintdeck\\modules\\round\\vote',
+        2 => 'sprintdeck\\modules\\round\\reveal',
+        3 => 'sprintdeck\\modules\\round\\reset',
+        4 => 'sprintdeck\\modules\\round\\create',
+        5 => 'sprintdeck\\modules\\round\\activate',
+        6 => 'sprintdeck\\modules\\round\\accept',
+        7 => 'sprintdeck\\modules\\round\\requireusertoken',
+        8 => 'sprintdeck\\modules\\round\\requirepositiveint',
+        9 => 'sprintdeck\\modules\\round\\parsejsonbody',
+        10 => 'sprintdeck\\modules\\round\\clientip',
+      ),
+      3 => 
+      array (
+      ),
+    ),
+    'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Round\\RoundService.php' => 
+    array (
+      0 => 'cdc978365253dc4977aff9062eee184d506bb05a',
+      1 => 
+      array (
+        0 => 'sprintdeck\\modules\\round\\roundservice',
+      ),
+      2 => 
+      array (
+        0 => 'sprintdeck\\modules\\round\\__construct',
+        1 => 'sprintdeck\\modules\\round\\castvote',
+        2 => 'sprintdeck\\modules\\round\\revealround',
+        3 => 'sprintdeck\\modules\\round\\resetround',
+        4 => 'sprintdeck\\modules\\round\\addround',
+        5 => 'sprintdeck\\modules\\round\\activateround',
+        6 => 'sprintdeck\\modules\\round\\acceptround',
+      ),
+      3 => 
+      array (
+      ),
+    ),
+    'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Session\\DatabasePlanningPokerRepository.php' => 
+    array (
+      0 => 'e9fbd5f363340868b1033bdc7a99ec36c6a47686',
+      1 => 
+      array (
+        0 => 'sprintdeck\\modules\\session\\databaseplanningpokerrepository',
+      ),
+      2 => 
+      array (
+        0 => 'sprintdeck\\modules\\session\\__construct',
+        1 => 'sprintdeck\\modules\\session\\createsession',
+        2 => 'sprintdeck\\modules\\session\\findsessionbytoken',
+        3 => 'sprintdeck\\modules\\session\\touchsessionactivity',
+        4 => 'sprintdeck\\modules\\session\\findparticipantbytoken',
+        5 => 'sprintdeck\\modules\\session\\findparticipantbyid',
+        6 => 'sprintdeck\\modules\\session\\upsertparticipant',
+        7 => 'sprintdeck\\modules\\session\\touchparticipant',
+        8 => 'sprintdeck\\modules\\session\\listparticipants',
+        9 => 'sprintdeck\\modules\\session\\banparticipant',
+        10 => 'sprintdeck\\modules\\session\\listrounds',
+        11 => 'sprintdeck\\modules\\session\\findround',
+        12 => 'sprintdeck\\modules\\session\\addround',
+        13 => 'sprintdeck\\modules\\session\\setactiveround',
+        14 => 'sprintdeck\\modules\\session\\listvotesforround',
+        15 => 'sprintdeck\\modules\\session\\listvotesforsession',
+        16 => 'sprintdeck\\modules\\session\\castvoteandcheckautoreveal',
+        17 => 'sprintdeck\\modules\\session\\checkautorevealonpolling',
+        18 => 'sprintdeck\\modules\\session\\revealround',
+        19 => 'sprintdeck\\modules\\session\\resetround',
+        20 => 'sprintdeck\\modules\\session\\acceptround',
+        21 => 'sprintdeck\\modules\\session\\evaluateautorevealintx',
+        22 => 'sprintdeck\\modules\\session\\mapparticipant',
+        23 => 'sprintdeck\\modules\\session\\mapround',
+      ),
+      3 => 
+      array (
+      ),
+    ),
+    'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Session\\ExportService.php' => 
+    array (
+      0 => 'db22e0c2f0fa5813a5fc2989f464e90cf9b19bff',
+      1 => 
+      array (
+        0 => 'sprintdeck\\modules\\session\\exportservice',
+      ),
+      2 => 
+      array (
+        0 => 'sprintdeck\\modules\\session\\__construct',
+        1 => 'sprintdeck\\modules\\session\\export',
+        2 => 'sprintdeck\\modules\\session\\buildjson',
+        3 => 'sprintdeck\\modules\\session\\buildcsv',
+      ),
+      3 => 
+      array (
+      ),
+    ),
+    'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Session\\PlanningPokerRepositoryInterface.php' => 
+    array (
+      0 => '1caa0efcb8a6f631f8c39e38df0cb57fa0e1075f',
+      1 => 
+      array (
+        0 => 'sprintdeck\\modules\\session\\planningpokerrepositoryinterface',
+      ),
+      2 => 
+      array (
+        0 => 'sprintdeck\\modules\\session\\createsession',
+        1 => 'sprintdeck\\modules\\session\\findsessionbytoken',
+        2 => 'sprintdeck\\modules\\session\\touchsessionactivity',
+        3 => 'sprintdeck\\modules\\session\\findparticipantbytoken',
+        4 => 'sprintdeck\\modules\\session\\findparticipantbyid',
+        5 => 'sprintdeck\\modules\\session\\upsertparticipant',
+        6 => 'sprintdeck\\modules\\session\\touchparticipant',
+        7 => 'sprintdeck\\modules\\session\\listparticipants',
+        8 => 'sprintdeck\\modules\\session\\banparticipant',
+        9 => 'sprintdeck\\modules\\session\\listrounds',
+        10 => 'sprintdeck\\modules\\session\\findround',
+        11 => 'sprintdeck\\modules\\session\\addround',
+        12 => 'sprintdeck\\modules\\session\\setactiveround',
+        13 => 'sprintdeck\\modules\\session\\listvotesforround',
+        14 => 'sprintdeck\\modules\\session\\listvotesforsession',
+        15 => 'sprintdeck\\modules\\session\\castvoteandcheckautoreveal',
+        16 => 'sprintdeck\\modules\\session\\checkautorevealonpolling',
+        17 => 'sprintdeck\\modules\\session\\revealround',
+        18 => 'sprintdeck\\modules\\session\\resetround',
+        19 => 'sprintdeck\\modules\\session\\acceptround',
+      ),
+      3 => 
+      array (
+      ),
+    ),
+    'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Session\\SessionController.php' => 
+    array (
+      0 => '4eb07caa3b7eaa3766ca4dfbf7bf5fa1b9d5d866',
+      1 => 
+      array (
+        0 => 'sprintdeck\\modules\\session\\sessioncontroller',
+      ),
+      2 => 
+      array (
+        0 => 'sprintdeck\\modules\\session\\__construct',
+        1 => 'sprintdeck\\modules\\session\\create',
+        2 => 'sprintdeck\\modules\\session\\join',
+        3 => 'sprintdeck\\modules\\session\\state',
+        4 => 'sprintdeck\\modules\\session\\ban',
+        5 => 'sprintdeck\\modules\\session\\export',
+        6 => 'sprintdeck\\modules\\session\\requireusertoken',
+        7 => 'sprintdeck\\modules\\session\\requirepositiveint',
+        8 => 'sprintdeck\\modules\\session\\parsejsonbody',
+        9 => 'sprintdeck\\modules\\session\\clientip',
+      ),
+      3 => 
+      array (
+      ),
+    ),
+    'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Session\\SessionService.php' => 
+    array (
+      0 => 'a76323f3bc0b738ffa4f0577ee44b3ba68059467',
+      1 => 
+      array (
+        0 => 'sprintdeck\\modules\\session\\sessionservice',
+      ),
+      2 => 
+      array (
+        0 => 'sprintdeck\\modules\\session\\__construct',
+        1 => 'sprintdeck\\modules\\session\\createsession',
+        2 => 'sprintdeck\\modules\\session\\joinsession',
+        3 => 'sprintdeck\\modules\\session\\getstate',
+        4 => 'sprintdeck\\modules\\session\\banparticipant',
+        5 => 'sprintdeck\\modules\\session\\requireactivesession',
+        6 => 'sprintdeck\\modules\\session\\requiremoderator',
+        7 => 'sprintdeck\\modules\\session\\requirejoinedparticipant',
+        8 => 'sprintdeck\\modules\\session\\parseutc',
+      ),
+      3 => 
+      array (
+      ),
+    ),
+    'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Stats\\RoundStatisticsCalculator.php' => 
+    array (
+      0 => '522cc365412a31bf0542670bf52fabbb4db2fd6a',
+      1 => 
+      array (
+        0 => 'sprintdeck\\modules\\stats\\roundstatisticscalculator',
+      ),
+      2 => 
+      array (
+        0 => 'sprintdeck\\modules\\stats\\calculate',
+        1 => 'sprintdeck\\modules\\stats\\findnearestdeckvalue',
+        2 => 'sprintdeck\\modules\\stats\\computemode',
+        3 => 'sprintdeck\\modules\\stats\\determineadvice',
       ),
       3 => 
       array (
