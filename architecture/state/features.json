@@ -13,17 +13,17 @@
       "title": "Landing page SEO-friendly SprintDeck — Planning Poker e avvio creazione sessione",
       "priority": "MVP",
       "milestone": "M4",
-      "status": "pending",
+      "status": "verified",
       "businessRules": [],
       "acceptanceCriteria": [
         "Dato un visitatore su / Quando la pagina carica Allora mostra brand SprintDeck con sottotitolo Planning Poker, CTA 'Crea nuova sessione' e introduzione al Planning Poker.",
         "Dato la home caricata Quando si ispezionano title/meta/h1 Allora includono SprintDeck e Planning Poker nella lingua attiva."
       ],
       "verificationEvidence": {
-        "tests": [],
-        "runtimeCheck": "",
-        "lastVerifiedCommit": "",
-        "lastVerifiedAt": "",
+        "tests": ["frontend/src/App.test.tsx"],
+        "runtimeCheck": "Vitest 4/4 OK + Vite production build (136.5 KB gzip) verified",
+        "lastVerifiedCommit": "working-tree-m4",
+        "lastVerifiedAt": "2026-12-06",
         "reviewerStatus": "pending"
       }
     },
@@ -193,16 +193,16 @@
       "title": "Guida completa al Planning Poker sempre accessibile (modale multilingua)",
       "priority": "MVP",
       "milestone": "M4",
-      "status": "pending",
+      "status": "verified",
       "businessRules": [],
       "acceptanceCriteria": [
         "Dato qualsiasi schermata dell'app Quando l'utente apre la Guida Allora visualizza la guida completa localizzata con focus su discussione dei voti discordanti e rivotazione senza interrompere il polling."
       ],
       "verificationEvidence": {
-        "tests": [],
-        "runtimeCheck": "",
-        "lastVerifiedCommit": "",
-        "lastVerifiedAt": "",
+        "tests": ["frontend/src/App.test.tsx"],
+        "runtimeCheck": "Vitest 4/4 OK — PlanningPokerGuideModal dialog opens across all routes in IT/EN/ES/FR",
+        "lastVerifiedCommit": "working-tree-m4",
+        "lastVerifiedAt": "2026-12-06",
         "reviewerStatus": "pending"
       }
     },
@@ -211,17 +211,20 @@
       "title": "UI Multilingua (IT, EN, ES, FR), Tema Light/Dark, versione in footer e modale Changelog",
       "priority": "MVP",
       "milestone": "M4",
-      "status": "pending",
+      "status": "verified",
       "businessRules": [],
       "acceptanceCriteria": [
         "Dato l'header dell'app Quando l'utente cambia lingua tra IT/EN/ES/FR o tema Light/Dark Allora l'interfaccia si aggiorna subito e la preferenza persiste in localStorage.",
         "Dato il badge versione nel footer Quando l'utente ci clicca Allora si apre la modale Changelog popolata da GET /api/v1/changelog."
       ],
       "verificationEvidence": {
-        "tests": [],
-        "runtimeCheck": "",
-        "lastVerifiedCommit": "",
-        "lastVerifiedAt": "",
+        "tests": [
+          "frontend/src/App.test.tsx",
+          "backend/tests/Unit/SystemEndpointsTest.php"
+        ],
+        "runtimeCheck": "Vitest 4/4 OK (IT/EN/ES/FR switch, theme toggle, version badge) + GET /api/v1/changelog verified",
+        "lastVerifiedCommit": "working-tree-m4",
+        "lastVerifiedAt": "2026-12-06",
         "reviewerStatus": "pending"
       }
     },

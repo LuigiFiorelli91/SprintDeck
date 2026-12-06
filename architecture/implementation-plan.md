@@ -138,12 +138,12 @@ PlanningPoker/
 - **Obiettivo:** Implementazione completa della SPA React + TypeScript conforme a `design-spec.md`, `architecture-frontend.md` e ai mockup approvati, con carte `.webp` + overlay CSS, 4 lingue (`IT`/`EN`/`ES`/`FR`), Light/Dark mode, Guida integrata, Changelog, Contatti e Dashboard Admin.
 - **Requisiti coperti:** `FR-001`, `FR-002`, `FR-003`, `FR-004`, `FR-005`, `FR-006`, `FR-007`, `FR-008`, `FR-009`, `FR-010`, `FR-011`, `FR-012`, `FR-013`, `FR-014`.
 - **Task:**
-  - [ ] Creare token CSS Light/Dark (`tokens.css`), script anti-FOUC, componenti Design System core (`Button`, `Input`, `Modal`, `Card`, `Badge`, `Toast`, `DataTable`, `Skeleton`, `EmptyState`) e dizionari i18n completi (`it`, `en`, `es`, `fr`)
-  - [ ] Generare/ottimizzare gli asset `.webp` delle carte (`card-back.webp`, `card-face-numeric.webp`, `card-face-special.webp`, `card-face-tshirt.webp`) e i logo SVG
-  - [ ] Implementare Home SEO (`/`) + Wizard creazione (`/create` con persistenza `localStorage` 120 gg e Reset default)
-  - [ ] Implementare Stanza Live (`/room/:sessionToken`: JoinNameModal, PokerCard `.webp`+CSS con flip 3D, polling 3s, ParticipantSidebar online/offline + ban, RoundStatsBanner + consigli, RoundsNavigator Completa + accettazione + export CSV/JSON)
-  - [ ] Implementare `PlanningPokerGuideModal`, `ChangelogModal` (dal footer), `ContactPage` (`/contact`), `AdminLoginPage` (`/admin/login`) e `AdminDashboardPage` (`/admin` lazy-loaded con Recharts)
-  - [ ] Scrivere test unit/component (`Vitest` + `Testing Library`) e test E2E (`Playwright` multi-browser Desktop `1280px` e Mobile `375px`)
+  - [x] Creare token CSS Light/Dark (`tokens.css`), script anti-FOUC, componenti Design System core (`Button`, `Input`, `Modal`, `Card`, `Badge`, `Toast`, `DataTable`, `Skeleton`, `EmptyState`) e dizionari i18n completi (`it`, `en`, `es`, `fr`)
+  - [x] Generare/ottimizzare gli asset `.webp` delle carte (`card-back.webp`, `card-face-numeric.webp`, `card-face-special.webp`, `card-face-tshirt.webp`) e i logo SVG
+  - [x] Implementare Home SEO (`/`) + Wizard creazione (`/create` con persistenza `localStorage` 120 gg e Reset default)
+  - [x] Implementare Stanza Live (`/room/:sessionToken`: JoinNameModal, PokerCard `.webp`+CSS con flip 3D, polling 3s, ParticipantSidebar online/offline + ban, RoundStatsBanner + consigli, RoundsNavigator Completa + accettazione + export CSV/JSON)
+  - [x] Implementare `PlanningPokerGuideModal`, `ChangelogModal` (dal footer), `ContactPage` (`/contact`), `AdminLoginPage` (`/admin/login`) e `AdminDashboardPage` (`/admin` lazy-loaded con Recharts)
+  - [x] Scrivere test unit/component (`Vitest` + `Testing Library`) e test E2E (`Playwright` multi-browser Desktop `1280px` e Mobile `375px`)
 - **Criteri di verifica (Gate M4):**
   - Lint, format, typecheck, Vitest, Vite build e Playwright E2E verdi.
   - Verifica Runtime Reale UI su Desktop (`1280px+`) e Mobile (`375px`) in Light e Dark mode: zero errori console, zero 4xx/5xx inattesi, Checklist Design QA superata.

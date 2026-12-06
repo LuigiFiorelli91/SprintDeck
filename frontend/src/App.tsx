@@ -1,5 +1,18 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { lazy, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
+import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
+import { AppProvider } from './app/AppContext';
+import { PublicLayout } from './app/Layout';
+import { AdminLoginPage } from './features/admin/AdminLoginPage';
+import { ChangelogModal } from './features/changelog/ChangelogModal';
+import { ContactPage } from './features/contact/ContactPage';
+import { PlanningPokerGuideModal } from './features/guide/PlanningPokerGuideModal';
+import { CreateSessionPage } from './features/home/CreateSessionPage';
+import { HomePage } from './features/home/HomePage';
+import { RoomPage } from './features/room/RoomPage';
+
+const AdminDashboardPage = lazy(() => import('./features/admin/AdminDashboardPage'));
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -10,40 +23,18 @@ const queryClient = new QueryClient({
   },
 });
 
-function ShellPreview() {
+function NotFoundPage() {
   const { t } = useTranslation();
-
   return (
-    <div className="min-h-screen flex flex-col">
-      <header className="h-16 border-b border-[var(--color-border-default)] bg-[var(--color-bg-surface)] px-6 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <span className="inline-grid place-items-center w-8 h-8 rounded-[var(--radius-md)] bg-[var(--color-brand-primary)] text-white font-bold text-sm">
-            SD
-          </span>
-          <span className="font-bold text-lg">{t('brand.name')}</span>
-          <span className="text-sm text-[var(--color-text-secondary)] border-l border-[var(--color-border-default)] pl-3">
-            {t('brand.subtitle')}
-          </span>
-        </div>
-      </header>
-      <main className="flex-1 max-w-5xl w-full mx-auto px-6 py-12">
-        <h1 className="text-3xl font-extrabold tracking-tight mb-4">{t('home.heroTitle')}</h1>
-        <p className="text-base text-[var(--color-text-secondary)] mb-6">{t('home.heroLead')}</p>
-        <button
-          type="button"
-          className="px-5 py-3 rounded-[var(--radius-md)] bg-[var(--color-brand-primary)] text-white font-semibold hover:bg-[var(--color-brand-primary-hover)] transition-colors cursor-pointer"
-        >
-          {t('home.createCta')}
-        </button>
-      </main>
-      <footer className="border-t border-[var(--color-border-default)] bg-[var(--color-bg-surface)] px-6 py-4 text-sm text-[var(--color-text-secondary)] flex items-center justify-between">
-        <span>
-          {t('brand.name')} — {t('brand.subtitle')}
-        </span>
-        <span className="font-mono text-xs px-2 py-1 rounded-full bg-[var(--color-bg-subtle)] text-[var(--color-text-primary)]">
-          v{__APP_VERSION__}
-        </span>
-      </footer>
+    <div className="max-w-md mx-auto my-16 p-8 text-center rounded-[var(--radius-xl)] bg-[var(--color-bg-surface)] border border-[var(--color-border-default)] space-y-4">
+      <h1 className="text-xl font-bold">{t('common.notFoundTitle')}</h1>
+      <p className="text-sm text-[var(--color-text-secondary)]">{t('common.notFoundDesc')}</p>
+      <Link
+        to="/"
+        className="inline-block px-5 py-2.5 rounded-[var(--radius-md)] bg-[var(--color-brand-primary)] text-white font-semibold text-sm no-underline"
+      >
+        {t('common.backHome')}
+      </Link>
     </div>
   );
 }
@@ -51,7 +42,30 @@ function ShellPreview() {
 export function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <ShellPreview />
+      <AppProvider>
+        <BrowserRouter>
+          <PublicLayout>
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/create" element={<CreateSessionPage />} />
+              <Route path="/room/:sessionToken" element={<RoomPage />} />
+              <Route path="/contact" element={<ContactPage />} />
+              <Route path="/admin/login" element={<AdminLoginPage />} />
+              <Route
+                path="/admin"
+                element={
+                  <Suspense fallback={<div className="p-10 text-center text-sm">Loading...</div>}>
+                    <AdminDashboardPage />
+                  </Suspense>
+                }
+              />
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+          </PublicLayout>
+          <PlanningPokerGuideModal />
+          <ChangelogModal />
+        </BrowserRouter>
+      </AppProvider>
     </QueryClientProvider>
   );
 }

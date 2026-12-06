@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.5.0",
+    "date": "2026-12-06",
+    "title": "Milestone 4 — Frontend Completo React 19 + TypeScript (UI, .webp, 4 Lingue, Light/Dark, Admin)",
+    "changes": [
+      "Generate le 4 illustrazioni statiche .webp delle carte (dorso, numeriche, speciali, T-Shirt) con valore renderizzato ad alto contrasto via CSS (PokerCard).",
+      "Implementati dizionari completi i18n in 4 lingue (IT, EN, ES, FR), selettore tema Light/Dark senza FOUC, Guida Planning Poker integrata e modale Changelog nel footer.",
+      "Implementate Home SEO (SprintDeck — Planning Poker), Wizard creazione sessione (5 mazzi, preferenze 120 gg in localStorage + Reset default, turni iniziali) e Stanza Live (polling 3s, presenza online/offline, controlli Moderatore, statistiche, consigli discreti, modalita Completa ed export CSV/JSON).",
+      "Implementate Pagina Contatti (GDPR + honeypot), Login Admin e Dashboard Amministrativa lazy-loaded con grafici Recharts 30 giorni, pulizia sessioni scadute, gestione/cancellazione contatti e Audit Log."
+    ]
+  },
+  {
     "version": "0.4.0",
     "date": "2026-12-06",
     "title": "Milestone 3 — Backend Contatti (SMTP) e Dashboard Amministrativa",
