@@ -3,6 +3,9 @@
     "name": "SprintDeck",
     "subtitle": "Planning Poker Online"
   },
+  "footer": {
+    "createdBy": "Creado por"
+  },
   "nav": {
     "guide": "Guía",
     "contact": "Contacto",
@@ -153,6 +156,7 @@
   "contact": {
     "title": "Contacto",
     "subtitle": "¿Tienes preguntas o sugerencias sobre SprintDeck? Escríbenos.",
+    "authorNote": "Este sitio fue creado por",
     "name": "Nombre",
     "email": "Correo electrónico",
     "subject": "Asunto",

@@ -86,7 +86,15 @@ export function PublicLayout({ children }: { children: ReactNode }) {
           <strong className="text-[var(--color-text-primary)]">
             {t('brand.name')} — {t('brand.subtitle')}
           </strong>{' '}
-          · MIT License
+          · {t('footer.createdBy')} Luigi Fiorelli —{' '}
+          <a
+            href="https://luigifiorelli.it"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-[var(--color-brand-primary)] hover:underline"
+          >
+            luigifiorelli.it
+          </a>
         </div>
         <nav className="flex flex-wrap items-center gap-4">
           <button

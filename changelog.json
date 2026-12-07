@@ -1,5 +1,14 @@
 [
   {
+    "version": "1.1.2",
+    "date": "2026-12-07",
+    "title": "Crediti autore Luigi Fiorelli nel footer e in Contatti",
+    "changes": [
+      "Aggiunto riferimento all'autore Luigi Fiorelli con link a luigifiorelli.it nel footer e nella pagina Contatti (localizzato in IT/EN/ES/FR).",
+      "Rimosso il riferimento alla licenza MIT dal footer."
+    ]
+  },
+  {
     "version": "1.1.1",
     "date": "2026-12-07",
     "title": "Creazione automatica database nella prima migrazione",
