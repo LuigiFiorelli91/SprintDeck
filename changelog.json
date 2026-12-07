@@ -1,5 +1,24 @@
 [
   {
+    "version": "1.1.0",
+    "date": "2026-12-07",
+    "title": "CR-001 — Supporto deploy in sottopercorso /app/sprintdeck su luigifiorelli.it",
+    "changes": [
+      "Aggiunto supporto sottopercorso configurabile su Backend (app.base_path in config.json, Slim setBasePath e cookie Path=/app/sprintdeck/api/v1/admin).",
+      "Aggiornato Frontend (base Vite /app/sprintdeck/ in produzione, BrowserRouter basename, API e asset .webp relativi a BASE_URL, rimosso inline script da index.html per piena conformita CSP script-src 'self' di luigifiorelli.it).",
+      "Aggiornati build.sh, build.ps1, scripts/install.sh (target default /var/www/luigifiorelli.it/app/sprintdeck) e snippet Nginx in infra/system-setup/nginx-sprintdeck.conf.example."
+    ]
+  },
+  {
+    "version": "1.0.2",
+    "date": "2026-12-07",
+    "title": "Rifinitura box consigli allo svelamento",
+    "changes": [
+      "Semplificata l'etichetta del box consigli in 'Consiglio' (IT), 'Tip' (EN), 'Consejo' (ES), 'Conseil' (FR).",
+      "Nascosto il box consigli quando i voti sono unanimi o quasi unanimi (UNANIMOUS_CONSENSUS / CLOSE_CONSENSUS)."
+    ]
+  },
+  {
     "version": "1.0.1",
     "date": "2026-12-06",
     "title": "Default sistema di voto: Fibonacci classico con limite 21",

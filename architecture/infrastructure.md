@@ -66,7 +66,8 @@ flowchart LR
 | Parametro / Chiave JSON | Componente (`BE` / `FE` / `INFRA`) | Obbligatoria | Segreto? | Default / Esempio locale | Descrizione |
 |---|---|---|---|---|---|
 | `app.env` | `BE` | Sì | No | `development` | Ambiente (`development`, `test`, `production`) |
-| `app.base_url` | `BE` | Sì | No | `http://localhost:5173` | URL pubblico dell'app (usato in link email e CORS) |
+| `app.base_path` | `BE` | No | No | `""` (`"/app/sprintdeck"` in prod) | Prefisso sottopercorso HTTP per coabitazione su `luigifiorelli.it` |
+| `app.base_url` | `BE` | Sì | No | `http://localhost:5173` | URL pubblico dell'app (es. `https://luigifiorelli.it/app/sprintdeck`) |
 | `app.timezone` | `BE` | Sì | No | `Europe/Rome` | Timezone display di riferimento (DB sempre UTC) |
 | `database.host` | `BE` | Sì | No | `127.0.0.1` | Host MariaDB |
 | `database.port` | `BE` | Sì | No | `3306` | Porta MariaDB |
@@ -90,7 +91,8 @@ flowchart LR
 | `mail.from_address` | `BE` | Sì | No | `noreply@example.com` | Indirizzo mittente email |
 | `mail.from_name` | `BE` | Sì | No | `SprintDeck` | Nome mittente email |
 | `mail.contact_recipient` | `BE` | Sì | No | `admin@example.com` | Destinatario messaggi pagina Contatti |
-| `VITE_API_BASE_URL` | `FE` | No | No | `/api/v1` | Base URL API lato build Vite (client-safe, mai segreti) |
+| `VITE_API_BASE_URL` | `FE` | No | No | `/api/v1` | Base URL API opzionale lato build Vite (default `<BASE_URL>api/v1`) |
+| `VITE_BASE_PATH` | `FE` | No | No | `/` (`"/app/sprintdeck/"` in prod) | Base path Vite per deploy in sottopercorso su `luigifiorelli.it` |
 
 ---
 

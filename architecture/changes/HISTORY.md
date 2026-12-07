@@ -19,5 +19,7 @@
 
 | ID | Data | Track | Versione | Titolo / Sintesi | Piano persistito | File `architecture/` aggiornati | Stato / Commit |
 |---|---|---|---|---|---|---|---|
+| `CR-001` | `2026-12-07` | `COMPLEX` | `1.1.0` | Supporto deploy in sottopercorso `/app/sprintdeck` su `luigifiorelli.it` + CSP `script-src 'self'` | [`CR-001-subpath-deploy-luigifiorelli.md`](./CR-001-subpath-deploy-luigifiorelli.md) | `infrastructure.md`, `architecture-frontend.md`, `api-spec.md` | `DONE (v1.1.0)` |
+| `CHG-002` | `2026-12-07` | `SMALL` | `1.0.2` | Etichetta "Consiglio" e nascondimento box su voto unanime o quasi | `—` | `—` | `DONE (v1.0.2)` |
 | `CHG-001` | `2026-12-06` | `SMALL` | `1.0.1` | Default sistema di voto cambiato a Fibonacci classico con limite 21 | `—` | `functional-spec.md` | `DONE (v1.0.1)` |
 | `INIT` | `2026-12-06` | `BASELINE` | `1.0.0` | Rilascio iniziale MVP completo (M0–M5: Backend PHP 8.3 Slim 4 + Frontend React 19 TS + Packaging `dist/` VPS) | `../implementation-plan.md` | Tutti i 10 file SSOT + 3 wireframe AI | `DONE (v1.0.0)` |

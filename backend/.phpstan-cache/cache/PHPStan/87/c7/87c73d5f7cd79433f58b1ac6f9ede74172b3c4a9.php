@@ -23,7 +23,7 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
     ),
     'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\SystemEndpointsTest.php' => 
     array (
-      0 => 'e56c82f88294fb84555a30690071e5feaa482657',
+      0 => '096a53257b91f4018c17e0c64d1028a27777de10',
       1 => 
       array (
         0 => 'sprintdeck\\tests\\unit\\systemendpointstest',
@@ -35,6 +35,7 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
         2 => 'sprintdeck\\tests\\unit\\testpublicconfigreturnspollingandpresets',
         3 => 'sprintdeck\\tests\\unit\\testchangelogreturnsstructuredentries',
         4 => 'sprintdeck\\tests\\unit\\testunknownroutereturnsstandard404envelope',
+        5 => 'sprintdeck\\tests\\unit\\testsubpathbasepathroutescorrectly',
       ),
       3 => 
       array (

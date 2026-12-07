@@ -79,4 +79,20 @@ final class SystemEndpointsTest extends TestCase
         self::assertIsArray($body);
         self::assertSame('RESOURCE_NOT_FOUND', $body['error']['code']);
     }
+
+    public function testSubpathBasePathRoutesCorrectly(): void
+    {
+        $raw = file_get_contents(dirname(__DIR__, 2) . '/config/config.template.json');
+        self::assertIsString($raw);
+        $data = json_decode($raw, true, 16, JSON_THROW_ON_ERROR);
+        self::assertIsArray($data);
+        $data['app']['env'] = 'test';
+        $data['app']['base_path'] = '/app/sprintdeck';
+
+        $app = AppFactory::create(AppConfig::fromArray($data), dirname(__DIR__, 3));
+        $request = (new ServerRequestFactory())->createServerRequest('GET', '/app/sprintdeck/api/v1/health/live');
+        $response = $app->handle($request);
+
+        self::assertSame(200, $response->getStatusCode());
+    }
 }

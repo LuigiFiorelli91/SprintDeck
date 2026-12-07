@@ -116,7 +116,7 @@
       "accepted": "Accepted vote"
     },
     "advice": {
-      "label": "Discreet tip",
+      "label": "Tip",
       "UNANIMOUS_CONSENSUS": "Unanimous consensus! You can move forward quickly.",
       "CLOSE_CONSENSUS": "Votes are very close. A quick alignment check is usually enough.",
       "DISCUSS_SPREAD_AND_REVOTE": "There is spread in the votes: let the lowest and highest voters briefly explain their reasoning and re-vote rather than blindly taking the average.",

@@ -13,6 +13,7 @@ final readonly class AppConfig
      */
     public function __construct(
         public string $env,
+        public string $basePath,
         public string $baseUrl,
         public string $timezone,
         public string $dbHost,
@@ -113,8 +114,14 @@ final readonly class AppConfig
             throw new RuntimeException('Invalid mail.smtp_encryption; expected tls, ssl, or none.');
         }
 
+        $rawBasePath = trim(self::optionalString($app, 'base_path', ''));
+        $basePath = $rawBasePath === '' || $rawBasePath === '/'
+            ? ''
+            : '/' . trim($rawBasePath, '/');
+
         return new self(
             env: $env,
+            basePath: $basePath,
             baseUrl: rtrim(self::requireString($app, 'base_url', 'app.base_url'), '/'),
             timezone: self::requireString($app, 'timezone', 'app.timezone'),
             dbHost: self::requireString($db, 'host', 'database.host'),

@@ -108,9 +108,10 @@ final readonly class AdminAuthController
 
     private function buildCookieHeader(string $value, int $maxAge): string
     {
+        $cookiePath = $this->config->basePath . '/api/v1/admin';
         $parts = [
             sprintf('%s=%s', AdminAuthService::COOKIE_NAME, $value),
-            'Path=/api/v1/admin',
+            sprintf('Path=%s', $cookiePath),
             sprintf('Max-Age=%d', $maxAge),
             'HttpOnly',
             'SameSite=Strict',

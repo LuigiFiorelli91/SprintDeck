@@ -11,16 +11,17 @@ interface PokerCardProps {
 }
 
 function getCardBackground(value: string | null, deckType: DeckType, faceDown: boolean): string {
+  const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
   if (faceDown) {
-    return '/assets/cards/card-back.webp';
+    return `${base}/assets/cards/card-back.webp`;
   }
   if (value === '?' || value === 'coffee') {
-    return '/assets/cards/card-face-special.webp';
+    return `${base}/assets/cards/card-face-special.webp`;
   }
   if (deckType === 'tshirt') {
-    return '/assets/cards/card-face-tshirt.webp';
+    return `${base}/assets/cards/card-face-tshirt.webp`;
   }
-  return '/assets/cards/card-face-numeric.webp';
+  return `${base}/assets/cards/card-face-numeric.webp`;
 }
 
 function formatCardLabel(value: string | null): string {

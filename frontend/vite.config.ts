@@ -9,7 +9,11 @@ const appVersion = fs.existsSync(versionFile)
   ? fs.readFileSync(versionFile, 'utf-8').trim()
   : '0.1.0';
 
+const rawBase = process.env.VITE_BASE_PATH?.trim() || '/';
+const normalizedBase = rawBase === '/' ? '/' : `/${rawBase.replace(/^\/+|\/+$/g, '')}/`;
+
 export default defineConfig({
+  base: normalizedBase,
   plugins: [react(), tailwindcss()],
   define: {
     __APP_VERSION__: JSON.stringify(appVersion),

@@ -5,7 +5,7 @@
 ## 1. Stato Corrente
 
 - **Progetto:** `SprintDeck — Planning Poker`
-- **Versione applicazione corrente:** `1.0.1`
+- **Versione applicazione corrente:** `1.1.0`
 - **Fase attiva:** `FASE_3_MANUTENZIONE`
 - **Profilo Harness:** `STANDARD`
 - **Milestone corrente:** `M5`
@@ -44,6 +44,8 @@
 
 | Data | Ruolo / Agente | Milestone / CR | Sintesi svolta | Esito Gate / Commit |
 |---|---|---|---|---|
+| `2026-12-07` | `Implementer` | `CR-001` | Supporto deploy in sottopercorso `/app/sprintdeck` su `luigifiorelli.it`, CSP `script-src 'self'`, build `v1.1.0` | `PASS — v1.1.0` |
+| `2026-12-07` | `Implementer` | `CHG-002` | Etichetta box consigli semplificata ("Consiglio") e nascosta su consenso unanime o quasi | `PASS — v1.0.2` |
 | `2026-12-06` | `Implementer` | `CHG-001` | Default sistema di voto aggiornato a Fibonacci classico con limite 21 (FE + BE + test + spec) | `PASS — v1.0.1` |
 | `2026-12-06` | `Implementer` | `M5` | Script build `dist/`, installer non invasivo VPS, template `infra/system-setup/`, README, CI packaging, rilascio `1.0.0` | `PASS — MVP v1.0.0 READY` |
 | `2026-12-06` | `Implementer` | `M4` | Frontend completo React 19 + TS + `.webp` + 4 lingue + Light/Dark + Stanza + Contatti + Admin lazy | `PASS — M4 VERIFIED (v0.5.0)` |

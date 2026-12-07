@@ -128,7 +128,7 @@ Ogni schermata implementa: `Skeleton` al caricamento iniziale, `EmptyState` chia
 ## 6. Integrazione Design System, Stile e UX
 
 - **Approccio CSS:** Tailwind CSS v4 + `src/styles/tokens.css` mappato 1:1 ai token di `design-spec.md`.
-- **Theming / Dark Mode:** Attributo `data-theme="dark"` su `<html>`, applicato prima del mount React via inline script anti-FOUC in `index.html`.
+- **Theming / Dark Mode:** Attributo `data-theme="dark"` su `<html>`, applicato sincronamente all'avvio in `main.tsx` (nessuno script inline in `index.html`, piena conformità CSP `script-src 'self'` su `luigifiorelli.it`).
 - **Componenti riusabili core:** Componenti tipizzati in `src/components/` conformi a `design-spec.md` Sezione 4.
 - **Versione app e Changelog in UI:** Badge `vX.Y.Z` nel footer (letto da `/api/v1/config/public` con fallback versione build) che apre `ChangelogModal` (`GET /api/v1/changelog`).
 

@@ -545,12 +545,15 @@ export function RoomPage() {
                 )}
               </div>
 
-              <div className="p-3.5 rounded-[var(--radius-md)] bg-[var(--color-status-warning-bg)] border border-[var(--color-status-warning)]/40 text-sm">
-                <strong className="text-[var(--color-status-warning)]">
-                  {t('room.advice.label')}:{' '}
-                </strong>
-                <span>{t(`room.advice.${activeRound.statistics.adviceCode}`)}</span>
-              </div>
+              {activeRound.statistics.adviceCode !== 'UNANIMOUS_CONSENSUS' &&
+                activeRound.statistics.adviceCode !== 'CLOSE_CONSENSUS' && (
+                  <div className="p-3.5 rounded-[var(--radius-md)] bg-[var(--color-status-warning-bg)] border border-[var(--color-status-warning)]/40 text-sm">
+                    <strong className="text-[var(--color-status-warning)]">
+                      {t('room.advice.label')}:{' '}
+                    </strong>
+                    <span>{t(`room.advice.${activeRound.statistics.adviceCode}`)}</span>
+                  </div>
+                )}
             </section>
           )}
 

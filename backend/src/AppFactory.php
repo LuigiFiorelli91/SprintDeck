@@ -66,6 +66,9 @@ final class AppFactory
         ?MailerInterface $mailer = null,
     ): App {
         $app = SlimAppFactory::create();
+        if ($config->basePath !== '') {
+            $app->setBasePath($config->basePath);
+        }
 
         $logger = LoggerFactory::create($config->env, $projectRoot . '/backend/logs');
         $versionProvider = new VersionProvider(

@@ -2,6 +2,7 @@
 set -euo pipefail
 
 # SprintDeck — Planning Poker Non-Invasive VPS Installer
+# Default target: /var/www/luigifiorelli.it/app/sprintdeck
 # - Extracts the packaged release archive into the target directory
 # - Creates backend/config/config.json ONLY if missing (never overwrites existing config)
 # - Auto-generates a strong Admin password (Argon2id hash) on first install
@@ -9,7 +10,11 @@ set -euo pipefail
 # - NEVER modifies shared system files (/etc/nginx/*, /etc/systemd/*, /etc/php/*, /etc/cron*)
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-TARGET_DIR="/var/www/sprintdeck"
+TARGET_DIR="/var/www/luigifiorelli.it/app/sprintdeck"
+BASE_PATH="/app/sprintdeck"
+PUBLIC_BASE_URL="https://luigifiorelli.it/app/sprintdeck"
+CORS_ORIGIN="https://luigifiorelli.it"
+WEB_USER="${WEB_USER:-www-data}"
 SKIP_RELOAD=0
 
 while [[ $# -gt 0 ]]; do
@@ -18,12 +23,16 @@ while [[ $# -gt 0 ]]; do
       TARGET_DIR="$2"
       shift 2
       ;;
+    --base-path)
+      BASE_PATH="$2"
+      shift 2
+      ;;
     --skip-reload)
       SKIP_RELOAD=1
       shift
       ;;
     -h|--help)
-      echo "Usage: ./install.sh [--target /var/www/sprintdeck] [--skip-reload]"
+      echo "Usage: sudo bash install.sh [--target /var/www/luigifiorelli.it/app/sprintdeck] [--base-path /app/sprintdeck] [--skip-reload]"
       exit 0
       ;;
     *)
@@ -36,7 +45,7 @@ done
 command -v php >/dev/null 2>&1 || { echo "Error: php CLI is required." >&2; exit 1; }
 command -v tar >/dev/null 2>&1 || { echo "Error: tar is required." >&2; exit 1; }
 
-ARCHIVE="$(ls -1 "${SCRIPT_DIR}"/sprintdeck-*.tar.gz 2>/dev/null | head -n 1 || true)"
+ARCHIVE="$(ls -1t "${SCRIPT_DIR}"/sprintdeck-*.tar.gz 2>/dev/null | head -n 1 || true)"
 if [[ -z "${ARCHIVE}" || ! -f "${ARCHIVE}" ]]; then
   echo "Error: No sprintdeck-*.tar.gz archive found in ${SCRIPT_DIR}." >&2
   exit 1
@@ -70,7 +79,7 @@ fi
 # Extract new release
 tar -xzf "${ARCHIVE}" -C "${TARGET_DIR}"
 
-# Restore existing config OR initialize from template with auto-generated Admin password
+# Restore existing config OR initialize from template with production defaults & auto-generated Admin password
 if [[ -n "${PRESERVED_CONFIG}" && -f "${PRESERVED_CONFIG}" ]]; then
   mv -f "${PRESERVED_CONFIG}" "${CONFIG_FILE}"
   chmod 0640 "${CONFIG_FILE}" || true
@@ -86,13 +95,21 @@ elif [[ ! -f "${CONFIG_FILE}" ]]; then
 
   GENERATED_PASS="$(php -r '
     $cfgPath = $argv[1];
+    $basePath = $argv[2];
+    $baseUrl = $argv[3];
+    $corsOrigin = $argv[4];
     $pass = bin2hex(random_bytes(16));
     $hash = password_hash($pass, PASSWORD_ARGON2ID, ["memory_cost" => 65536, "time_cost" => 4, "threads" => 1]);
     $data = json_decode(file_get_contents($cfgPath), true, 16, JSON_THROW_ON_ERROR);
+    $data["app"]["env"] = "production";
+    $data["app"]["base_path"] = $basePath;
+    $data["app"]["base_url"] = $baseUrl;
+    $data["security"]["cors_allowed_origins"] = [$corsOrigin];
+    $data["security"]["cookie_secure"] = true;
     $data["admin"]["password_hash"] = $hash;
     file_put_contents($cfgPath, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . "\n");
     echo $pass;
-  ' "${CONFIG_FILE}")"
+  ' "${CONFIG_FILE}" "${BASE_PATH}" "${PUBLIC_BASE_URL}" "${CORS_ORIGIN}")"
 
   echo "========================================================================"
   echo " FIRST-TIME INSTALLATION: backend/config/config.json created from template"
@@ -107,6 +124,11 @@ fi
 mkdir -p "${TARGET_DIR}/backend/logs"
 chmod 0750 "${TARGET_DIR}/backend/logs" || true
 
+if [[ ${EUID} -eq 0 ]] && id "${WEB_USER}" >/dev/null 2>&1; then
+  chown -R "${WEB_USER}:${WEB_USER}" "${TARGET_DIR}/backend/logs" 2>/dev/null || true
+  chown "root:${WEB_USER}" "${CONFIG_FILE}" 2>/dev/null || chown "${WEB_USER}:${WEB_USER}" "${CONFIG_FILE}" 2>/dev/null || true
+fi
+
 # Run idempotent migrations if DB is already reachable
 if php "${TARGET_DIR}/backend/bin/migrate.php" up --config "${CONFIG_FILE}" >/dev/null 2>&1; then
   echo "==> Database migrations applied successfully."
@@ -115,13 +137,15 @@ else
   echo "    After configuring ${CONFIG_FILE}, run: php ${TARGET_DIR}/backend/bin/migrate.php up"
 fi
 
-# Non-invasive service reload (never modifies any config file)
+# Non-invasive service reload (never modifies any Nginx/systemd config file)
 if [[ "${SKIP_RELOAD}" -eq 0 ]]; then
+  if command -v nginx >/dev/null 2>&1 && nginx -t >/dev/null 2>&1; then
+    systemctl reload nginx 2>/dev/null || service nginx reload 2>/dev/null || true
+    echo "==> Nginx reloaded (configuration left untouched)."
+  fi
   if command -v systemctl >/dev/null 2>&1; then
-    if systemctl is-active --quiet nginx 2>/dev/null; then
-      systemctl reload nginx 2>/dev/null || echo "==> Note: run 'sudo systemctl reload nginx' manually if needed."
-    fi
+    systemctl reload php8.3-fpm 2>/dev/null || true
   fi
 fi
 
-echo "==> Installation finished successfully."
+echo "==> Installation finished successfully (version $(tr -d '[:space:]' < "${TARGET_DIR}/VERSION"))."

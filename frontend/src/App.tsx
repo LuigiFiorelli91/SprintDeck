@@ -39,11 +39,13 @@ function NotFoundPage() {
   );
 }
 
+const routerBasename = import.meta.env.BASE_URL.replace(/\/+$/, '') || undefined;
+
 export function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <AppProvider>
-        <BrowserRouter>
+        <BrowserRouter basename={routerBasename}>
           <PublicLayout>
             <Routes>
               <Route path="/" element={<HomePage />} />

@@ -1,6 +1,7 @@
 param(
     [ValidateSet('production', 'test')]
-    [string]$Env = 'production'
+    [string]$Env = 'production',
+    [string]$BasePath = '/app/sprintdeck/'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -22,12 +23,15 @@ New-Item -ItemType Directory -Force -Path (Join-Path $StageDir 'frontend') | Out
 New-Item -ItemType Directory -Force -Path (Join-Path $StageDir 'migrations') | Out-Null
 
 # 2. Build Frontend
-Write-Host "==> Building Frontend ($Env)..."
+Write-Host "==> Building Frontend ($Env, base=$BasePath)..."
 Push-Location (Join-Path $RootDir 'frontend')
+$prevBase = $env:VITE_BASE_PATH
+$env:VITE_BASE_PATH = $BasePath
 try {
     & npm.cmd run build -- --mode $Env
     if ($LASTEXITCODE -ne 0) { throw "Frontend build failed with exit code $LASTEXITCODE" }
 } finally {
+    $env:VITE_BASE_PATH = $prevBase
     Pop-Location
 }
 

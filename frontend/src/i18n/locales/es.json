@@ -116,7 +116,7 @@
       "accepted": "Voto aceptado"
     },
     "advice": {
-      "label": "Consejo discreto",
+      "label": "Consejo",
       "UNANIMOUS_CONSENSUS": "¡Consenso unánime! Podéis continuar.",
       "CLOSE_CONSENSUS": "Estimaciones muy cercanas.",
       "DISCUSS_SPREAD_AND_REVOTE": "Hay dispersión en los votos: conviene comentar brevemente los extremos y volver a votar en lugar de usar la media.",

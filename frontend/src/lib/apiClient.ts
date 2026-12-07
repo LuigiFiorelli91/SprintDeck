@@ -2,7 +2,8 @@ import i18n from '../i18n';
 import type { PaginatedMeta } from '../types/api';
 import { getOrCreateUserToken } from './storage';
 
-const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? '/api/v1';
+const defaultApiBase = `${import.meta.env.BASE_URL.replace(/\/+$/, '')}/api/v1`;
+const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? defaultApiBase;
 
 export class ApiError extends Error {
   constructor(

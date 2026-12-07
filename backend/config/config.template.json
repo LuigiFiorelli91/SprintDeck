@@ -1,6 +1,7 @@
 {
   "app": {
     "env": "development",
+    "base_path": "",
     "base_url": "http://localhost:5173",
     "timezone": "Europe/Rome"
   },

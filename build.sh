@@ -39,9 +39,10 @@ echo "==> Building SprintDeck v${VERSION} (${ENV_MODE})"
 rm -rf "${DIST_DIR}"
 mkdir -p "${STAGE_DIR}/backend" "${STAGE_DIR}/frontend" "${STAGE_DIR}/migrations"
 
-# 2. Build Frontend
-echo "==> Building Frontend (${ENV_MODE})..."
-(cd "${ROOT_DIR}/frontend" && npm ci --no-audit --no-fund && npm run build -- --mode "${ENV_MODE}")
+# 2. Build Frontend (default subpath /app/sprintdeck/ for luigifiorelli.it)
+BASE_PATH="${VITE_BASE_PATH:-/app/sprintdeck/}"
+echo "==> Building Frontend (${ENV_MODE}, base=${BASE_PATH})..."
+(cd "${ROOT_DIR}/frontend" && npm ci --no-audit --no-fund && VITE_BASE_PATH="${BASE_PATH}" npm run build -- --mode "${ENV_MODE}")
 
 # 3. Prepare Backend production dependencies
 echo "==> Preparing Backend..."

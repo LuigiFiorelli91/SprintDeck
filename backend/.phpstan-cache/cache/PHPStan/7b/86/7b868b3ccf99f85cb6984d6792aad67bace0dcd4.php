@@ -7,7 +7,7 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
   array (
     'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\AppFactory.php' => 
     array (
-      0 => '166596e8669af60c2b9aa580019fef5dfe819ea1',
+      0 => 'e89c9a93dc01a2f4677ef5dffa34a1ba8f014c80',
       1 => 
       array (
         0 => 'sprintdeck\\appfactory',
@@ -169,7 +169,7 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
     ),
     'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Config\\AppConfig.php' => 
     array (
-      0 => 'adc89dea1203cacbad95134eb092e44948324b6f',
+      0 => '82405253e10f1a83382ec2d74a330af956d034db',
       1 => 
       array (
         0 => 'sprintdeck\\config\\appconfig',
@@ -376,7 +376,7 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
     ),
     'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Admin\\AdminAuthController.php' => 
     array (
-      0 => '893b34cf18bcdb2e15285651f4a041744ac36ff6',
+      0 => 'b276bfc2cf14f83dc30195c1cca0d017dfed7966',
       1 => 
       array (
         0 => 'sprintdeck\\modules\\admin\\adminauthcontroller',

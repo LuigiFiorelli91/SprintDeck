@@ -116,7 +116,7 @@
       "accepted": "Voto accettato"
     },
     "advice": {
-      "label": "Consiglio discreto",
+      "label": "Consiglio",
       "UNANIMOUS_CONSENSUS": "Consenso unanime! Potete procedere rapidamente.",
       "CLOSE_CONSENSUS": "Stime molto vicine tra loro. Un breve allineamento può bastare.",
       "DISCUSS_SPREAD_AND_REVOTE": "C'è dispersione tra i voti: conviene far spiegare brevemente chi ha votato gli estremi e rivotare invece di accettare la media.",

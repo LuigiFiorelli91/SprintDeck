@@ -1093,7 +1093,7 @@ return [
 	'dependencies' => array (
   'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\AppFactory.php' => 
   array (
-    'fileHash' => '166596e8669af60c2b9aa580019fef5dfe819ea1',
+    'fileHash' => 'e89c9a93dc01a2f4677ef5dffa34a1ba8f014c80',
     'dependentFiles' => 
     array (
       0 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\AdminAuthTest.php',
@@ -1290,7 +1290,7 @@ return [
   ),
   'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Config\\AppConfig.php' => 
   array (
-    'fileHash' => 'adc89dea1203cacbad95134eb092e44948324b6f',
+    'fileHash' => '82405253e10f1a83382ec2d74a330af956d034db',
     'dependentFiles' => 
     array (
       0 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\AppFactory.php',
@@ -1343,7 +1343,7 @@ return [
   ),
   'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Admin\\AdminAuthController.php' => 
   array (
-    'fileHash' => '893b34cf18bcdb2e15285651f4a041744ac36ff6',
+    'fileHash' => 'b276bfc2cf14f83dc30195c1cca0d017dfed7966',
     'dependentFiles' => 
     array (
       0 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\AppFactory.php',
@@ -1668,7 +1668,7 @@ return [
   ),
   'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\SystemEndpointsTest.php' => 
   array (
-    'fileHash' => 'e56c82f88294fb84555a30690071e5feaa482657',
+    'fileHash' => '096a53257b91f4018c17e0c64d1028a27777de10',
     'dependentFiles' => 
     array (
     ),
@@ -3753,7 +3753,7 @@ return [
             )),
             1 => 
             \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
-               'name' => 'baseUrl',
+               'name' => 'basePath',
                'type' => 'string',
                'byRef' => false,
                'variadic' => false,
@@ -3764,7 +3764,7 @@ return [
             )),
             2 => 
             \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
-               'name' => 'timezone',
+               'name' => 'baseUrl',
                'type' => 'string',
                'byRef' => false,
                'variadic' => false,
@@ -3775,7 +3775,7 @@ return [
             )),
             3 => 
             \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
-               'name' => 'dbHost',
+               'name' => 'timezone',
                'type' => 'string',
                'byRef' => false,
                'variadic' => false,
@@ -3786,6 +3786,17 @@ return [
             )),
             4 => 
             \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'dbHost',
+               'type' => 'string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            5 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
                'name' => 'dbPort',
                'type' => 'int',
                'byRef' => false,
@@ -3795,7 +3806,7 @@ return [
               array (
               ),
             )),
-            5 => 
+            6 => 
             \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
                'name' => 'dbName',
                'type' => 'string',
@@ -3806,7 +3817,7 @@ return [
               array (
               ),
             )),
-            6 => 
+            7 => 
             \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
                'name' => 'dbUser',
                'type' => 'string',
@@ -3817,7 +3828,7 @@ return [
               array (
               ),
             )),
-            7 => 
+            8 => 
             \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
                'name' => 'dbPassword',
                'type' => 'string',
@@ -3828,7 +3839,7 @@ return [
               array (
               ),
             )),
-            8 => 
+            9 => 
             \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
                'name' => 'pollingIntervalSeconds',
                'type' => 'int',
@@ -3839,7 +3850,7 @@ return [
               array (
               ),
             )),
-            9 => 
+            10 => 
             \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
                'name' => 'offlineTimeoutSeconds',
                'type' => 'int',
@@ -3850,7 +3861,7 @@ return [
               array (
               ),
             )),
-            10 => 
+            11 => 
             \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
                'name' => 'sessionExpirationDays',
                'type' => 'int',
@@ -3861,7 +3872,7 @@ return [
               array (
               ),
             )),
-            11 => 
+            12 => 
             \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
                'name' => 'adminUsername',
                'type' => 'string',
@@ -3872,7 +3883,7 @@ return [
               array (
               ),
             )),
-            12 => 
+            13 => 
             \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
                'name' => 'adminPasswordHash',
                'type' => 'string',
@@ -3883,7 +3894,7 @@ return [
               array (
               ),
             )),
-            13 => 
+            14 => 
             \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
                'name' => 'adminSessionTtlHours',
                'type' => 'int',
@@ -3894,7 +3905,7 @@ return [
               array (
               ),
             )),
-            14 => 
+            15 => 
             \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
                'name' => 'corsAllowedOrigins',
                'type' => 'array',
@@ -3905,7 +3916,7 @@ return [
               array (
               ),
             )),
-            15 => 
+            16 => 
             \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
                'name' => 'cookieSecure',
                'type' => 'bool',
@@ -3916,7 +3927,7 @@ return [
               array (
               ),
             )),
-            16 => 
+            17 => 
             \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
                'name' => 'mailDriver',
                'type' => 'string',
@@ -3927,7 +3938,7 @@ return [
               array (
               ),
             )),
-            17 => 
+            18 => 
             \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
                'name' => 'smtpHost',
                'type' => 'string',
@@ -3938,7 +3949,7 @@ return [
               array (
               ),
             )),
-            18 => 
+            19 => 
             \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
                'name' => 'smtpPort',
                'type' => 'int',
@@ -3949,7 +3960,7 @@ return [
               array (
               ),
             )),
-            19 => 
+            20 => 
             \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
                'name' => 'smtpEncryption',
                'type' => 'string',
@@ -3960,7 +3971,7 @@ return [
               array (
               ),
             )),
-            20 => 
+            21 => 
             \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
                'name' => 'smtpUsername',
                'type' => 'string',
@@ -3971,7 +3982,7 @@ return [
               array (
               ),
             )),
-            21 => 
+            22 => 
             \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
                'name' => 'smtpPassword',
                'type' => 'string',
@@ -3982,7 +3993,7 @@ return [
               array (
               ),
             )),
-            22 => 
+            23 => 
             \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
                'name' => 'mailFromAddress',
                'type' => 'string',
@@ -3993,7 +4004,7 @@ return [
               array (
               ),
             )),
-            23 => 
+            24 => 
             \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
                'name' => 'mailFromName',
                'type' => 'string',
@@ -4004,7 +4015,7 @@ return [
               array (
               ),
             )),
-            24 => 
+            25 => 
             \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
                'name' => 'mailContactRecipient',
                'type' => 'string',
@@ -14621,6 +14632,24 @@ return [
         3 => 
         \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
            'name' => 'testUnknownRouteReturnsStandard404Envelope',
+           'phpDoc' => NULL,
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => 'void',
+           'parameters' => 
+          array (
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+        4 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => 'testSubpathBasePathRoutesCorrectly',
            'phpDoc' => NULL,
            'byRef' => false,
            'public' => true,

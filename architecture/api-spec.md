@@ -12,7 +12,7 @@
 - **Base URL (per ambiente):**
   - Locale: `http://localhost:8080/api/v1` (proxied da Vite su `http://localhost:5173/api/v1`)
   - Test / Staging: `https://<test-domain>/api/v1`
-  - Produzione: `https://<prod-domain>/api/v1`
+  - Produzione: `https://luigifiorelli.it/app/sprintdeck/api/v1` *(configurabile tramite `app.base_path`)*
 - **Strategia di versioning:** Prefisso URI path `/api/v1`.
 - **Content-Type & Encoding:** `application/json; charset=utf-8` (e `text/csv; charset=utf-8` per l'export CSV).
 - **Formato identificativi, date, orari e valute:**
