@@ -43,4 +43,22 @@ final class MigrationSchemaTest extends TestCase
             self::assertStringContainsString('DROP TABLE IF EXISTS', $stmt);
         }
     }
+
+    public function testParticipantIpMigrationIsIdempotentAndReversible(): void
+    {
+        $migrationsDir = dirname(__DIR__, 3) . '/migrations';
+        $upPath = $migrationsDir . '/000002_participant_ip_address.up.sql';
+        $downPath = $migrationsDir . '/000002_participant_ip_address.down.sql';
+
+        self::assertFileExists($upPath);
+        self::assertFileExists($downPath);
+
+        $upSql = file_get_contents($upPath);
+        $downSql = file_get_contents($downPath);
+        self::assertIsString($upSql);
+        self::assertIsString($downSql);
+
+        self::assertStringContainsString('ADD COLUMN IF NOT EXISTS ip_address VARCHAR(45)', $upSql);
+        self::assertStringContainsString('DROP COLUMN IF EXISTS ip_address', $downSql);
+    }
 }

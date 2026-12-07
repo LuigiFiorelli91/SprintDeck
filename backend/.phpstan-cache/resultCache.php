@@ -1093,7 +1093,7 @@ return [
 	'dependencies' => array (
   'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\AppFactory.php' => 
   array (
-    'fileHash' => 'e89c9a93dc01a2f4677ef5dffa34a1ba8f014c80',
+    'fileHash' => '1be67b196efab2ff6b34f5cc9beaa88c6e2e65c2',
     'dependentFiles' => 
     array (
       0 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\AdminAuthTest.php',
@@ -1371,7 +1371,7 @@ return [
   ),
   'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Admin\\AdminDashboardController.php' => 
   array (
-    'fileHash' => '742c40593aced69404174d761eec5732f5280d24',
+    'fileHash' => 'ceba2c7e1a5c1821dcd421256be113ddf4ccf33f',
     'dependentFiles' => 
     array (
       0 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\AppFactory.php',
@@ -1379,7 +1379,7 @@ return [
   ),
   'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Admin\\AdminRepositoryInterface.php' => 
   array (
-    'fileHash' => '73aceb377f345d3a58dee8b55fb14bf1f2b03a02',
+    'fileHash' => '2cb6d40a6c82afd9a1b243596129490f828939da',
     'dependentFiles' => 
     array (
       0 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\AppFactory.php',
@@ -1402,7 +1402,7 @@ return [
   ),
   'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Admin\\DatabaseAdminRepository.php' => 
   array (
-    'fileHash' => 'dc9a724dacd12619d85be844c7f7f4c4932b11ad',
+    'fileHash' => '35cf3dfe8a1a5ca83cc6f0fcf14f7ab91d614f0c',
     'dependentFiles' => 
     array (
       0 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\AppFactory.php',
@@ -1481,16 +1481,17 @@ return [
     'fileHash' => 'f879d3237077afdb61e47b6f9b939114c5615434',
     'dependentFiles' => 
     array (
-      0 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Deck\\DeckBuilder.php',
-      1 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Round\\RoundService.php',
-      2 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Session\\DatabasePlanningPokerRepository.php',
-      3 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Session\\ExportService.php',
-      4 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Session\\PlanningPokerRepositoryInterface.php',
-      5 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Session\\SessionService.php',
-      6 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Stats\\RoundStatisticsCalculator.php',
-      7 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Support\\InMemoryPlanningPokerRepository.php',
-      8 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\DeckBuilderTest.php',
-      9 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\RoundStatisticsCalculatorTest.php',
+      0 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Admin\\DatabaseAdminRepository.php',
+      1 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Deck\\DeckBuilder.php',
+      2 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Round\\RoundService.php',
+      3 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Session\\DatabasePlanningPokerRepository.php',
+      4 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Session\\ExportService.php',
+      5 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Session\\PlanningPokerRepositoryInterface.php',
+      6 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Session\\SessionService.php',
+      7 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Stats\\RoundStatisticsCalculator.php',
+      8 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Support\\InMemoryPlanningPokerRepository.php',
+      9 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\DeckBuilderTest.php',
+      10 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\RoundStatisticsCalculatorTest.php',
     ),
   ),
   'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Round\\RoundController.php' => 
@@ -1512,7 +1513,7 @@ return [
   ),
   'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Session\\DatabasePlanningPokerRepository.php' => 
   array (
-    'fileHash' => 'e9fbd5f363340868b1033bdc7a99ec36c6a47686',
+    'fileHash' => 'f2d7ed81626ba3c12698940b01ebe780a78bbe9b',
     'dependentFiles' => 
     array (
       0 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\AppFactory.php',
@@ -1529,7 +1530,7 @@ return [
   ),
   'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Session\\PlanningPokerRepositoryInterface.php' => 
   array (
-    'fileHash' => '1caa0efcb8a6f631f8c39e38df0cb57fa0e1075f',
+    'fileHash' => 'f1465446d77542c71b953d2131a989fa5788a275',
     'dependentFiles' => 
     array (
       0 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\AppFactory.php',
@@ -1551,7 +1552,7 @@ return [
   ),
   'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Session\\SessionService.php' => 
   array (
-    'fileHash' => '5e41ea60e6186dc2d742ec502af33b08adc6f2a4',
+    'fileHash' => '3ff1dc3f8087208db8236453d2f7453319446a35',
     'dependentFiles' => 
     array (
       0 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\AppFactory.php',
@@ -1565,10 +1566,11 @@ return [
     'fileHash' => '522cc365412a31bf0542670bf52fabbb4db2fd6a',
     'dependentFiles' => 
     array (
-      0 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Round\\RoundService.php',
-      1 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Session\\ExportService.php',
-      2 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Session\\SessionService.php',
-      3 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\RoundStatisticsCalculatorTest.php',
+      0 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Admin\\DatabaseAdminRepository.php',
+      1 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Round\\RoundService.php',
+      2 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Session\\ExportService.php',
+      3 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Session\\SessionService.php',
+      4 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\RoundStatisticsCalculatorTest.php',
     ),
   ),
   'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\System\\ChangelogController.php' => 
@@ -1597,7 +1599,7 @@ return [
   ),
   'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Support\\InMemoryPlanningPokerRepository.php' => 
   array (
-    'fileHash' => '38e1cdf95da4d95e9fd73500378d7e6aee7e75f7',
+    'fileHash' => 'ad2e07f492f0887f4db01703c8228b92757b94a1',
     'dependentFiles' => 
     array (
       0 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\PlanningPokerApiTest.php',
@@ -1619,7 +1621,7 @@ return [
   ),
   'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\ContactAndAdminApiTest.php' => 
   array (
-    'fileHash' => '5be411b32c1d2f6d6c963aa07ed7c0daca696546',
+    'fileHash' => 'cc65ec69b535aaa12c7924e8524ad1d9913f9387',
     'dependentFiles' => 
     array (
     ),
@@ -1647,7 +1649,7 @@ return [
   ),
   'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\MigrationSchemaTest.php' => 
   array (
-    'fileHash' => 'a6802bf77db3b6698b004cdfebaea1017ccf08c2',
+    'fileHash' => 'cdd0b9ed3c10860d74876fb3c2ab296f68bd3993',
     'dependentFiles' => 
     array (
     ),
@@ -5219,6 +5221,77 @@ return [
         )),
         3 => 
         \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => 'sessionDetail',
+           'phpDoc' => 
+          \PHPStan\Dependency\ExportedNode\ExportedPhpDocNode::__set_state(array(
+             'phpDocString' => '/**
+     * @param array<string, string> $args
+     */',
+             'namespace' => 'SprintDeck\\Modules\\Admin',
+             'uses' => 
+            array (
+              'responseinterface' => 'Psr\\Http\\Message\\ResponseInterface',
+              'serverrequestinterface' => 'Psr\\Http\\Message\\ServerRequestInterface',
+              'clockinterface' => 'SprintDeck\\Common\\ClockInterface',
+              'appexception' => 'SprintDeck\\Common\\Exception\\AppException',
+              'jsonresponder' => 'SprintDeck\\Common\\JsonResponder',
+              'appconfig' => 'SprintDeck\\Config\\AppConfig',
+              'auditrepository' => 'SprintDeck\\Modules\\Audit\\AuditRepository',
+              'contactrepositoryinterface' => 'SprintDeck\\Modules\\Contact\\ContactRepositoryInterface',
+            ),
+             'constUses' => 
+            array (
+            ),
+          )),
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => 'Psr\\Http\\Message\\ResponseInterface',
+           'parameters' => 
+          array (
+            0 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'request',
+               'type' => 'Psr\\Http\\Message\\ServerRequestInterface',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            1 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'response',
+               'type' => 'Psr\\Http\\Message\\ResponseInterface',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            2 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'args',
+               'type' => 'array',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+        4 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
            'name' => 'cleanupSessions',
            'phpDoc' => NULL,
            'byRef' => false,
@@ -5257,7 +5330,7 @@ return [
           array (
           ),
         )),
-        4 => 
+        5 => 
         \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
            'name' => 'contacts',
            'phpDoc' => NULL,
@@ -5297,7 +5370,7 @@ return [
           array (
           ),
         )),
-        5 => 
+        6 => 
         \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
            'name' => 'updateContactStatus',
            'phpDoc' => 
@@ -5368,7 +5441,7 @@ return [
           array (
           ),
         )),
-        6 => 
+        7 => 
         \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
            'name' => 'deleteContact',
            'phpDoc' => 
@@ -5439,7 +5512,7 @@ return [
           array (
           ),
         )),
-        7 => 
+        8 => 
         \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
            'name' => 'auditLogs',
            'phpDoc' => NULL,
@@ -5508,9 +5581,20 @@ return [
      *     activeSessions: int,
      *     expiredSessions: int,
      *     totalParticipants: int,
+     *     liveOnlineParticipants: int,
+     *     totalRounds: int,
+     *     acceptedRounds: int,
      *     totalVotes: int,
+     *     avgParticipantsPerSession: float,
+     *     avgVotesPerSession: float,
+     *     sessionsLast7Days: int,
+     *     votesLast7Days: int,
      *     unreadContacts: int
      *   },
+     *   modeBreakdown: array{simplified: int, complete: int},
+     *   deckBreakdown: list<array{deckType: string, count: int}>,
+     *   emailHealth: array{sent: int, failed: int},
+     *   recentSessions: list<array<string, mixed>>,
      *   dailyTrend: list<array{date: string, sessions: int, participants: int, votes: int}>
      * }
      */',
@@ -5550,6 +5634,17 @@ return [
                'byRef' => false,
                'variadic' => false,
                'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            2 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'offlineTimeoutSeconds',
+               'type' => 'int',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => true,
                'attributes' => 
               array (
               ),
@@ -5662,12 +5757,98 @@ return [
               array (
               ),
             )),
+            7 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'offlineTimeoutSeconds',
+               'type' => 'int',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => true,
+               'attributes' => 
+              array (
+              ),
+            )),
           ),
            'attributes' => 
           array (
           ),
         )),
         2 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => 'getSessionDetail',
+           'phpDoc' => 
+          \PHPStan\Dependency\ExportedNode\ExportedPhpDocNode::__set_state(array(
+             'phpDocString' => '/**
+     * @return array<string, mixed>|null
+     */',
+             'namespace' => 'SprintDeck\\Modules\\Admin',
+             'uses' => 
+            array (
+              'datetimeimmutable' => 'DateTimeImmutable',
+            ),
+             'constUses' => 
+            array (
+            ),
+          )),
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => '?array',
+           'parameters' => 
+          array (
+            0 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'sessionId',
+               'type' => 'int',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            1 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'now',
+               'type' => 'DateTimeImmutable',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            2 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'expirationDays',
+               'type' => 'int',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            3 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'offlineTimeoutSeconds',
+               'type' => 'int',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => true,
+               'attributes' => 
+              array (
+              ),
+            )),
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+        3 => 
         \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
            'name' => 'countExpiredSessions',
            'phpDoc' => NULL,
@@ -5707,7 +5888,7 @@ return [
           array (
           ),
         )),
-        3 => 
+        4 => 
         \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
            'name' => 'cleanupExpiredSessions',
            'phpDoc' => NULL,
@@ -6033,6 +6214,17 @@ return [
               array (
               ),
             )),
+            2 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'offlineTimeoutSeconds',
+               'type' => 'int',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => true,
+               'attributes' => 
+              array (
+              ),
+            )),
           ),
            'attributes' => 
           array (
@@ -6128,12 +6320,85 @@ return [
               array (
               ),
             )),
+            7 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'offlineTimeoutSeconds',
+               'type' => 'int',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => true,
+               'attributes' => 
+              array (
+              ),
+            )),
           ),
            'attributes' => 
           array (
           ),
         )),
         3 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => 'getSessionDetail',
+           'phpDoc' => NULL,
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => '?array',
+           'parameters' => 
+          array (
+            0 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'sessionId',
+               'type' => 'int',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            1 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'now',
+               'type' => 'DateTimeImmutable',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            2 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'expirationDays',
+               'type' => 'int',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            3 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'offlineTimeoutSeconds',
+               'type' => 'int',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => true,
+               'attributes' => 
+              array (
+              ),
+            )),
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+        4 => 
         \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
            'name' => 'countExpiredSessions',
            'phpDoc' => NULL,
@@ -6173,7 +6438,7 @@ return [
           array (
           ),
         )),
-        4 => 
+        5 => 
         \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
            'name' => 'cleanupExpiredSessions',
            'phpDoc' => NULL,
@@ -9117,6 +9382,17 @@ return [
               array (
               ),
             )),
+            9 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'moderatorIp',
+               'type' => '?string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => true,
+               'attributes' => 
+              array (
+              ),
+            )),
           ),
            'attributes' => 
           array (
@@ -9324,6 +9600,17 @@ return [
                'byRef' => false,
                'variadic' => false,
                'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            4 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'ipAddress',
+               'type' => '?string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => true,
                'attributes' => 
               array (
               ),
@@ -10337,6 +10624,17 @@ return [
               array (
               ),
             )),
+            9 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'moderatorIp',
+               'type' => '?string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => true,
+               'attributes' => 
+              array (
+              ),
+            )),
           ),
            'attributes' => 
           array (
@@ -10600,6 +10898,17 @@ return [
                'byRef' => false,
                'variadic' => false,
                'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            4 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'ipAddress',
+               'type' => '?string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => true,
                'attributes' => 
               array (
               ),
@@ -12954,6 +13263,17 @@ return [
               array (
               ),
             )),
+            9 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'moderatorIp',
+               'type' => '?string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => true,
+               'attributes' => 
+              array (
+              ),
+            )),
           ),
            'attributes' => 
           array (
@@ -13161,6 +13481,17 @@ return [
                'byRef' => false,
                'variadic' => false,
                'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            4 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'ipAddress',
+               'type' => '?string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => true,
                'attributes' => 
               array (
               ),
@@ -14349,6 +14680,24 @@ return [
         0 => 
         \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
            'name' => 'testInitialMigrationContainsAllTablesWithIntegerPkAndAutomaticTimestamps',
+           'phpDoc' => NULL,
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => 'void',
+           'parameters' => 
+          array (
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+        1 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => 'testParticipantIpMigrationIsIdempotentAndReversible',
            'phpDoc' => NULL,
            'byRef' => false,
            'public' => true,

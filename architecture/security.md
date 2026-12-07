@@ -63,7 +63,7 @@
 |---|---|---|
 | **Pubblico** | Landing page, guida Planning Poker, `changelog.json`, configurazione pubblica (`pollingIntervalSeconds`, preset mazzi) | Integrità, disponibilità, cache headers |
 | **Interno** | Titoli/descrizioni sessioni e turni, nickname (`display_name`), voti, statistiche aggregate | Isolamento via `session_token` GUID (128 bit), sanitizzazione anti-XSS, scadenza 60 gg |
-| **Confidenziale (PII)** | `sender_name`, `sender_email`, `subject`, `message_body` in `contact_messages`; `ip_address` in `audit_logs`/`admin_sessions` | TLS obbligatorio, accesso esclusivo `ROLE_ADMIN`, zero PII nei log applicativi, cancellazione GDPR |
+| **Confidenziale (PII)** | `sender_name`, `sender_email`, `subject`, `message_body` in `contact_messages`; `ip_address` in `participants`/`audit_logs`/`admin_sessions` | TLS obbligatorio, accesso esclusivo `ROLE_ADMIN`, zero PII nei log applicativi, cancellazione GDPR (`CASCADE` 60 gg su `participants`) |
 | **Riservato / Critico** | `user_token` (per stanza), hash Argon2id password admin, credenziali DB/SMTP in `config.json`, `token_hash` sessione admin | Fuori webroot pubblica, permessi file `0640`, mai loggati, mai esposti in API ad altri utenti |
 
 ---

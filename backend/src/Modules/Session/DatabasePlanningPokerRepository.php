@@ -27,6 +27,7 @@ final readonly class DatabasePlanningPokerRepository implements PlanningPokerRep
         string $moderatorName,
         array $initialRounds,
         DateTimeImmutable $now,
+        ?string $moderatorIp = null,
     ): array {
         $nowStr = $now->format('Y-m-d H:i:s.u');
         $deckJson = json_encode($deck->toArray(), JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
@@ -42,6 +43,7 @@ final readonly class DatabasePlanningPokerRepository implements PlanningPokerRep
             $moderatorName,
             $initialRounds,
             $nowStr,
+            $moderatorIp,
         ): array {
             $insSession = $pdo->prepare(
                 'INSERT INTO sessions (session_token, mode, title, description, deck_type, deck_config_json, last_activity_at)
@@ -59,14 +61,15 @@ final readonly class DatabasePlanningPokerRepository implements PlanningPokerRep
             $sessionId = (int) $pdo->lastInsertId();
 
             $insMod = $pdo->prepare(
-                'INSERT INTO participants (session_id, user_token, display_name, role, is_banned, last_seen_at)
-                 VALUES (:session_id, :user_token, :display_name, :role, 0, :last_seen_at)',
+                'INSERT INTO participants (session_id, user_token, display_name, role, ip_address, is_banned, last_seen_at)
+                 VALUES (:session_id, :user_token, :display_name, :role, :ip_address, 0, :last_seen_at)',
             );
             $insMod->execute([
                 'session_id' => $sessionId,
                 'user_token' => $moderatorToken,
                 'display_name' => $moderatorName,
                 'role' => 'moderator',
+                'ip_address' => $moderatorIp,
                 'last_seen_at' => $nowStr,
             ]);
             $moderatorId = (int) $pdo->lastInsertId();
@@ -176,18 +179,23 @@ final readonly class DatabasePlanningPokerRepository implements PlanningPokerRep
         string $userToken,
         string $displayName,
         DateTimeImmutable $now,
+        ?string $ipAddress = null,
     ): array {
         $nowStr = $now->format('Y-m-d H:i:s.u');
         $stmt = $this->database->pdo()->prepare(
-            'INSERT INTO participants (session_id, user_token, display_name, role, is_banned, last_seen_at)
-             VALUES (:session_id, :user_token, :display_name, :role, 0, :last_seen_at)
-             ON DUPLICATE KEY UPDATE display_name = VALUES(display_name), last_seen_at = VALUES(last_seen_at)',
+            'INSERT INTO participants (session_id, user_token, display_name, role, ip_address, is_banned, last_seen_at)
+             VALUES (:session_id, :user_token, :display_name, :role, :ip_address, 0, :last_seen_at)
+             ON DUPLICATE KEY UPDATE
+                display_name = VALUES(display_name),
+                ip_address = COALESCE(VALUES(ip_address), ip_address),
+                last_seen_at = VALUES(last_seen_at)',
         );
         $stmt->execute([
             'session_id' => $sessionId,
             'user_token' => $userToken,
             'display_name' => $displayName,
             'role' => 'participant',
+            'ip_address' => $ipAddress,
             'last_seen_at' => $nowStr,
         ]);
 

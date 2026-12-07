@@ -55,6 +55,7 @@ interface PlanningPokerRepositoryInterface
         string $moderatorName,
         array $initialRounds,
         DateTimeImmutable $now,
+        ?string $moderatorIp = null,
     ): array;
 
     /**
@@ -82,6 +83,7 @@ interface PlanningPokerRepositoryInterface
         string $userToken,
         string $displayName,
         DateTimeImmutable $now,
+        ?string $ipAddress = null,
     ): array;
 
     public function touchParticipant(int $participantId, DateTimeImmutable $now): void;

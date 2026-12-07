@@ -2,9 +2,9 @@
 
 - **ID:** `CR-002`
 - **Track:** `COMPLEX` *(motivo: multi-modulo Backend + Frontend, nuova migrazione DB `000002` per IP partecipanti, nuovo endpoint admin `GET /api/v1/admin/sessions/{id}`, estensione payload KPI/sessioni e impatto su PII/privacy IP in dashboard admin)*
-- **Stato:** `PROPOSTA`
+- **Stato:** `COMPLETATA`
 - **Data creazione:** `2026-12-07`
-- **Data completamento:** `—`
+- **Data completamento:** `2026-12-07`
 - **Tipo bump versione previsto:** `MINOR` (`1.1.1` → `1.2.0`)
 
 ---
@@ -56,19 +56,19 @@
 
 ## 3. Piano di Implementazione e Verifica
 
-- [ ] **Step 1 — Aggiornamento specifiche SSOT:** aggiornare `functional-spec.md`, `database-schema.md`, `api-spec.md`, `security.md`, `architecture-frontend.md` e `architecture/state/features.json`.
-- [ ] **Step 2 — Migrazione DB (`000002`):** creare `migrations/000002_participant_ip_address.up.sql` e `.down.sql` idempotenti e retrocompatibili (`ADD COLUMN IF NOT EXISTS` / `DROP COLUMN IF EXISTS`) + salvare `ip_address` in `DatabasePlanningPokerRepository` (`createSession`, `upsertParticipant`) e `SessionService`.
-- [ ] **Step 3 — Backend Admin API:**
+- [x] **Step 1 — Aggiornamento specifiche SSOT:** aggiornare `functional-spec.md`, `database-schema.md`, `api-spec.md`, `security.md`, `architecture-frontend.md` e `architecture/state/features.json`.
+- [x] **Step 2 — Migrazione DB (`000002`):** creare `migrations/000002_participant_ip_address.up.sql` e `.down.sql` idempotenti e retrocompatibili (`ADD COLUMN IF NOT EXISTS` / `DROP COLUMN IF EXISTS`) + salvare `ip_address` in `DatabasePlanningPokerRepository` (`createSession`, `upsertParticipant`) e `SessionService`.
+- [x] **Step 3 — Backend Admin API:**
   - Arricchire `DatabaseAdminRepository::getDashboardStats()` (nuovi KPI, `modeBreakdown`, `deckBreakdown`, `emailHealth`, `recentSessions`).
   - Arricchire `DatabaseAdminRepository::paginateSessions()` (`votesCount`, `acceptedRoundsCount`, `onlineParticipantsCount`, `bannedParticipantsCount`, `expiresAt`, `hasDescription`).
   - Implementare `DatabaseAdminRepository::getSessionDetail()` e `AdminDashboardController::sessionDetail()` + registrare rotta `GET /api/v1/admin/sessions/{id}` in `AppFactory.php`.
-- [ ] **Step 4 — Frontend Dashboard & Modale Dettagli:**
+- [x] **Step 4 — Frontend Dashboard & Modale Dettagli:**
   - Aggiornare `frontend/src/types/api.ts` e `Modal.tsx` (supporto `maxWidth` personalizzabile).
   - Creare `frontend/src/features/admin/SessionDetailModal.tsx`.
   - Potenziare `frontend/src/features/admin/AdminDashboardPage.tsx` (KPI estesi, widget modalità/mazzi/recenti, filtri + paginazione + nuove colonne tabella Sessioni + bottone Dettagli).
   - Aggiornare traduzioni in `it.json`, `en.json`, `es.json`, `fr.json`.
-- [ ] **Step 5 — Test & Verifica Meccanica:**
+- [x] **Step 5 — Test & Verifica Meccanica:**
   - Aggiornare/aggiungere test PHPUnit (incl. test sicurezza `401` su `/admin/sessions/{id}`, `404`, `400`, payload dettaglio e KPI estesi) e test Frontend Vitest.
   - Eseguire `composer run lint`, `composer run typecheck`, `composer run test:unit`, `npm run lint`, `npm run typecheck`, `npm run test:unit`, `npm run build` e `python harness/scripts/validate_harness.py --mode all --require-approved`.
-- [ ] **Step 6 — Chiusura & Versioning:**
+- [x] **Step 6 — Chiusura & Versioning:**
   - Bump versione a `1.2.0` (`VERSION`, `changelog.json`, `frontend/package.json`), aggiornare `architecture/state/progress.md`, marcare questo piano `COMPLETATA` e registrare la voce in `architecture/changes/HISTORY.md`.

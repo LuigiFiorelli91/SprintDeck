@@ -1,5 +1,16 @@
 [
   {
+    "version": "1.2.0",
+    "date": "2026-12-07",
+    "title": "CR-002 — Potenziamento Dashboard Admin e Modale Dettagli Sessione",
+    "changes": [
+      "Aggiunta migrazione DB 000002_participant_ip_address per tracciare l'indirizzo IP tecnico dei partecipanti (con fallback retroattivo su audit_logs e retention GDPR 60 gg).",
+      "Aggiunto endpoint amministrativo GET /api/v1/admin/sessions/{id} con descrizione sessione, mazzo, partecipanti (nome, ruolo, IP, numero voti, stato) e lista turni/sessioni di voto salvate con statistiche e singoli voti.",
+      "Potenziata la tabella Sessioni in Dashboard Admin con colonne aggiuntive (partecipanti online, turni/voti, data creazione, mazzo), filtri di ricerca/modalita/stato, paginazione e modale Dettagli.",
+      "Potenziata la Panoramica Dashboard con nuovi KPI (online live, turni totali/accettati, medie per sessione, attivita ultimi 7 giorni, stato consegne email SMTP), grafici ripartizione modalita/mazzi e lista sessioni recenti."
+    ]
+  },
+  {
     "version": "1.1.2",
     "date": "2026-12-07",
     "title": "Crediti autore Luigi Fiorelli nel footer e in Contatti",

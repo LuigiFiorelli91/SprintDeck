@@ -134,6 +134,7 @@ final class AppFactory
             $group->post('/logout', [$adminAuthController, 'logout']);
             $group->get('/dashboard', [$adminDashboardController, 'dashboard']);
             $group->get('/sessions', [$adminDashboardController, 'sessions']);
+            $group->get('/sessions/{id}', [$adminDashboardController, 'sessionDetail']);
             $group->post('/sessions/cleanup', [$adminDashboardController, 'cleanupSessions']);
             $group->get('/contacts', [$adminDashboardController, 'contacts']);
             $group->patch('/contacts/{id}', [$adminDashboardController, 'updateContactStatus']);

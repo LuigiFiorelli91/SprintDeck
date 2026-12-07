@@ -96,7 +96,7 @@ frontend/
 | `/room/:sessionToken` | `RoomLayout` | `ROLE_MODERATOR`, `ROLE_PARTICIPANT` | `FR-003`, `FR-004`, `FR-005`, `FR-006`, `FR-007`, `FR-008`, `FR-009` | `ai-room.html` | Scelta nome iniziale, tavolo carte `.webp`+CSS, polling 3s, lista partecipanti online/offline, statistiche+consigli, controlli Moderatore, turni Completa, export CSV/JSON |
 | `/contact` | `PublicLayout` | `ROLE_PUBLIC` | `FR-012` | — | Form contatti sanitizzato con informativa privacy GDPR e feedback invio |
 | `/admin/login` | `AuthLayout` | `ROLE_PUBLIC` (redirect `/admin` se loggato) | `FR-013` | — | Form login Amministratore protetto da rate limiting |
-| `/admin` | `AdminLayout` | `ROLE_ADMIN` | `FR-014` | `ai-admin.html` | Panoramica KPI + trend 30 gg, tabella sessioni + cleanup scadute, gestione/eliminazione messaggi contatti, Audit Log |
+| `/admin` | `AdminLayout` | `ROLE_ADMIN` | `FR-014` | `ai-admin.html` | Panoramica KPI avanzati + trend 30 gg + breakdown modalità/mazzi + recenti, tabella sessioni filtrabile + modale `SessionDetailModal` (partecipanti/IP/turni) + cleanup scadute, gestione/eliminazione messaggi contatti, Audit Log |
 | `*` (404) | `PublicLayout` | Tutti | — | — | Pagina 404 pulita con ritorno alla Home |
 
 ### 4.2 Guard di navigazione e Deep Linking

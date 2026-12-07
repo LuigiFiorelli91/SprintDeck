@@ -7,7 +7,7 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
   array (
     'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\AppFactory.php' => 
     array (
-      0 => 'e89c9a93dc01a2f4677ef5dffa34a1ba8f014c80',
+      0 => '1be67b196efab2ff6b34f5cc9beaa88c6e2e65c2',
       1 => 
       array (
         0 => 'sprintdeck\\appfactory',
@@ -566,7 +566,7 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
     ),
     'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Session\\DatabasePlanningPokerRepository.php' => 
     array (
-      0 => 'e9fbd5f363340868b1033bdc7a99ec36c6a47686',
+      0 => 'f2d7ed81626ba3c12698940b01ebe780a78bbe9b',
       1 => 
       array (
         0 => 'sprintdeck\\modules\\session\\databaseplanningpokerrepository',
@@ -622,7 +622,7 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
     ),
     'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Session\\PlanningPokerRepositoryInterface.php' => 
     array (
-      0 => '1caa0efcb8a6f631f8c39e38df0cb57fa0e1075f',
+      0 => 'f1465446d77542c71b953d2131a989fa5788a275',
       1 => 
       array (
         0 => 'sprintdeck\\modules\\session\\planningpokerrepositoryinterface',
@@ -680,7 +680,7 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
     ),
     'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Session\\SessionService.php' => 
     array (
-      0 => '5e41ea60e6186dc2d742ec502af33b08adc6f2a4',
+      0 => '3ff1dc3f8087208db8236453d2f7453319446a35',
       1 => 
       array (
         0 => 'sprintdeck\\modules\\session\\sessionservice',
@@ -752,7 +752,7 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
     ),
     'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Admin\\AdminDashboardController.php' => 
     array (
-      0 => '742c40593aced69404174d761eec5732f5280d24',
+      0 => 'ceba2c7e1a5c1821dcd421256be113ddf4ccf33f',
       1 => 
       array (
         0 => 'sprintdeck\\modules\\admin\\admindashboardcontroller',
@@ -762,15 +762,16 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
         0 => 'sprintdeck\\modules\\admin\\__construct',
         1 => 'sprintdeck\\modules\\admin\\dashboard',
         2 => 'sprintdeck\\modules\\admin\\sessions',
-        3 => 'sprintdeck\\modules\\admin\\cleanupsessions',
-        4 => 'sprintdeck\\modules\\admin\\contacts',
-        5 => 'sprintdeck\\modules\\admin\\updatecontactstatus',
-        6 => 'sprintdeck\\modules\\admin\\deletecontact',
-        7 => 'sprintdeck\\modules\\admin\\auditlogs',
-        8 => 'sprintdeck\\modules\\admin\\paginationparams',
-        9 => 'sprintdeck\\modules\\admin\\paginatedresponse',
-        10 => 'sprintdeck\\modules\\admin\\requirepositiveint',
-        11 => 'sprintdeck\\modules\\admin\\clientip',
+        3 => 'sprintdeck\\modules\\admin\\sessiondetail',
+        4 => 'sprintdeck\\modules\\admin\\cleanupsessions',
+        5 => 'sprintdeck\\modules\\admin\\contacts',
+        6 => 'sprintdeck\\modules\\admin\\updatecontactstatus',
+        7 => 'sprintdeck\\modules\\admin\\deletecontact',
+        8 => 'sprintdeck\\modules\\admin\\auditlogs',
+        9 => 'sprintdeck\\modules\\admin\\paginationparams',
+        10 => 'sprintdeck\\modules\\admin\\paginatedresponse',
+        11 => 'sprintdeck\\modules\\admin\\requirepositiveint',
+        12 => 'sprintdeck\\modules\\admin\\clientip',
       ),
       3 => 
       array (
@@ -778,7 +779,7 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
     ),
     'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Admin\\AdminRepositoryInterface.php' => 
     array (
-      0 => '73aceb377f345d3a58dee8b55fb14bf1f2b03a02',
+      0 => '2cb6d40a6c82afd9a1b243596129490f828939da',
       1 => 
       array (
         0 => 'sprintdeck\\modules\\admin\\adminrepositoryinterface',
@@ -787,8 +788,9 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
       array (
         0 => 'sprintdeck\\modules\\admin\\getdashboardstats',
         1 => 'sprintdeck\\modules\\admin\\paginatesessions',
-        2 => 'sprintdeck\\modules\\admin\\countexpiredsessions',
-        3 => 'sprintdeck\\modules\\admin\\cleanupexpiredsessions',
+        2 => 'sprintdeck\\modules\\admin\\getsessiondetail',
+        3 => 'sprintdeck\\modules\\admin\\countexpiredsessions',
+        4 => 'sprintdeck\\modules\\admin\\cleanupexpiredsessions',
       ),
       3 => 
       array (
@@ -796,7 +798,7 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
     ),
     'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Admin\\DatabaseAdminRepository.php' => 
     array (
-      0 => 'dc9a724dacd12619d85be844c7f7f4c4932b11ad',
+      0 => '35cf3dfe8a1a5ca83cc6f0fcf14f7ab91d614f0c',
       1 => 
       array (
         0 => 'sprintdeck\\modules\\admin\\databaseadminrepository',
@@ -806,10 +808,12 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
         0 => 'sprintdeck\\modules\\admin\\__construct',
         1 => 'sprintdeck\\modules\\admin\\getdashboardstats',
         2 => 'sprintdeck\\modules\\admin\\paginatesessions',
-        3 => 'sprintdeck\\modules\\admin\\countexpiredsessions',
-        4 => 'sprintdeck\\modules\\admin\\cleanupexpiredsessions',
-        5 => 'sprintdeck\\modules\\admin\\countbyday',
-        6 => 'sprintdeck\\modules\\admin\\scalarint',
+        3 => 'sprintdeck\\modules\\admin\\getsessiondetail',
+        4 => 'sprintdeck\\modules\\admin\\countexpiredsessions',
+        5 => 'sprintdeck\\modules\\admin\\cleanupexpiredsessions',
+        6 => 'sprintdeck\\modules\\admin\\countbyday',
+        7 => 'sprintdeck\\modules\\admin\\computeexpiresat',
+        8 => 'sprintdeck\\modules\\admin\\scalarint',
       ),
       3 => 
       array (

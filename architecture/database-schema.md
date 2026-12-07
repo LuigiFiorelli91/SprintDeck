@@ -86,6 +86,7 @@ erDiagram
         char user_token
         varchar display_name
         varchar role
+        varchar ip_address
         tinyint is_banned
         datetime last_seen_at
         datetime created_at
@@ -203,6 +204,7 @@ erDiagram
 | `user_token` | `CHAR(36)` | no | — | `uq_participants_session_token` | Riservato (Token) | UUIDv4 salvato in `localStorage` (30 gg); mai esposto ad altri utenti |
 | `display_name` | `VARCHAR(40)` | no | `''` | — | No (Nickname) | Nome scelto dall'utente nella stanza |
 | `role` | `VARCHAR(16)` | no | `'participant'` | `CHECK (role IN ('moderator','participant'))` | No | Ruolo nella sessione |
+| `ip_address` | `VARCHAR(45)` | sì | `NULL` | — | PII (Tecnico) | Indirizzo IPv4/IPv6 del client al momento della creazione/join (visibile solo a `ROLE_ADMIN`) |
 | `is_banned` | `TINYINT(1)` | no | `0` | `CHECK (is_banned IN (0,1))` | No | `1` se bannato dal Moderatore |
 | `last_seen_at` | `DATETIME(6)` | no | `CURRENT_TIMESTAMP(6)` | `idx_participants_session_seen` | No | Aggiornato ad ogni polling/azione (soglia offline 15s) |
 | `created_at` | `DATETIME(6)` | no | `CURRENT_TIMESTAMP(6)` | — | No | Creazione automatica UTC (DB) |
@@ -360,7 +362,7 @@ Non applicabile — solo dati strutturati. Nessun upload file da parte degli ute
 | Tabella | Campi PII / Sensibili | Periodo di retention | Strategia cancellazione / Diritto all'oblio |
 |---|---|---|---|
 | `contact_messages` | `sender_name`, `sender_email` | Fino a gestione/eliminazione da Dashboard Admin (consigliato max 12 mesi) | Eliminazione definitiva (`DELETE`) eseguibile in 1 click da Dashboard Admin |
-| `sessions` / `participants` / `votes` | `display_name` (nickname non identificativo), `user_token` | `60 giorni` dall'ultimo accesso (`last_activity_at`, configurabile) | Hard delete automatico/manuale via cleanup sessioni scadute (`CASCADE`) |
+| `sessions` / `participants` / `votes` | `display_name` (nickname non identificativo), `user_token`, `ip_address` (PII tecnico solo admin) | `60 giorni` dall'ultimo accesso (`last_activity_at`, configurabile) | Hard delete automatico/manuale via cleanup sessioni scadute (`CASCADE`) |
 | `audit_logs` | `ip_address` | `365 giorni` | Pulizia/anonimizzazione IP sui record oltre 365 giorni |
 | `admin_sessions` | `token_hash`, `ip_address` | `8 ore` (scadenza cookie) | Hard delete al logout o alla scadenza |
 

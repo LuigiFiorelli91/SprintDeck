@@ -26,7 +26,11 @@ final readonly class AdminDashboardController
 
     public function dashboard(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
     {
-        $stats = $this->adminRepo->getDashboardStats($this->clock->now(), $this->config->sessionExpirationDays);
+        $stats = $this->adminRepo->getDashboardStats(
+            $this->clock->now(),
+            $this->config->sessionExpirationDays,
+            $this->config->offlineTimeoutSeconds,
+        );
 
         return JsonResponder::ok($request, $response, $stats);
     }
@@ -47,9 +51,30 @@ final readonly class AdminDashboardController
             $mode,
             $status,
             $search,
+            $this->config->offlineTimeoutSeconds,
         );
 
         return $this->paginatedResponse($request, $response, $result['items'], $result['total'], $page, $pageSize);
+    }
+
+    /**
+     * @param array<string, string> $args
+     */
+    public function sessionDetail(ServerRequestInterface $request, ResponseInterface $response, array $args): ResponseInterface
+    {
+        $id = $this->requirePositiveInt($args['id'] ?? '', 'id');
+        $detail = $this->adminRepo->getSessionDetail(
+            $id,
+            $this->clock->now(),
+            $this->config->sessionExpirationDays,
+            $this->config->offlineTimeoutSeconds,
+        );
+
+        if ($detail === null) {
+            throw new AppException(404, 'RESOURCE_NOT_FOUND', 'Session not found.');
+        }
+
+        return JsonResponder::ok($request, $response, $detail);
     }
 
     public function cleanupSessions(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface

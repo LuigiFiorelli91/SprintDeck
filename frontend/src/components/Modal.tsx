@@ -5,15 +5,16 @@ interface ModalProps {
   open: boolean;
   onClose: () => void;
   title: string;
-  size?: 'sm' | 'md' | 'lg';
+  size?: 'sm' | 'md' | 'lg' | 'xl';
   dismissible?: boolean;
   children: ReactNode;
 }
 
-const SIZE_CLASSES: Record<'sm' | 'md' | 'lg', string> = {
+const SIZE_CLASSES: Record<'sm' | 'md' | 'lg' | 'xl', string> = {
   sm: 'max-w-md',
   md: 'max-w-xl',
   lg: 'max-w-3xl',
+  xl: 'max-w-5xl',
 };
 
 export function Modal({

@@ -95,6 +95,7 @@ final readonly class SessionService
             moderatorName: $moderatorName,
             initialRounds: $initialRounds,
             now: $now,
+            moderatorIp: $ipAddress,
         );
 
         $this->audit?->record('session.created', 'moderator', 'participant:' . $created['moderatorId'], $created['sessionId'], $ipAddress, [
@@ -124,7 +125,7 @@ final readonly class SessionService
         }
 
         $now = $this->clock->now();
-        $participant = $this->repo->upsertParticipant($session['id'], $userToken, $displayName, $now);
+        $participant = $this->repo->upsertParticipant($session['id'], $userToken, $displayName, $now, $ipAddress);
         $this->repo->touchSessionActivity($session['id'], $now);
 
         if ($existing === null) {

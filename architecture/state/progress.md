@@ -5,7 +5,7 @@
 ## 1. Stato Corrente
 
 - **Progetto:** `SprintDeck — Planning Poker`
-- **Versione applicazione corrente:** `1.1.2`
+- **Versione applicazione corrente:** `1.2.0`
 - **Fase attiva:** `FASE_3_MANUTENZIONE`
 - **Profilo Harness:** `STANDARD`
 - **Milestone corrente:** `M5`
@@ -44,6 +44,7 @@
 
 | Data | Ruolo / Agente | Milestone / CR | Sintesi svolta | Esito Gate / Commit |
 |---|---|---|---|---|
+| `2026-12-07` | `Implementer` | `CR-002` | Potenziamento Dashboard Admin (KPI, breakdown, filtri) + Modale Dettagli Sessione (IP, partecipanti, turni) + migrazione `000002`, build `v1.2.0` | `PASS — v1.2.0` |
 | `2026-12-07` | `Implementer` | `CHG-004` | Crediti autore Luigi Fiorelli (`luigifiorelli.it`) nel footer e pagina Contatti; rimossa licenza MIT dal footer | `PASS — v1.1.2` |
 | `2026-12-07` | `Implementer` | `CHG-003` | Aggiunta creazione database nella migrazione `000001_init_schema.up.sql` e bootstrap DB in `migrate.php` | `PASS — v1.1.1` |
 | `2026-12-07` | `Implementer` | `CR-001` | Supporto deploy in sottopercorso `/app/sprintdeck` su `luigifiorelli.it`, CSP `script-src 'self'`, build `v1.1.0` | `PASS — v1.1.0` |

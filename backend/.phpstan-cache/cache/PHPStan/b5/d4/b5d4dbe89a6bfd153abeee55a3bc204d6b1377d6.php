@@ -2,6 +2,6 @@
 
 // variadic-method-SprintDeck\AppFactory-create-C:\Users\luigi\Documents\Lavoro\Progetti\PlanningPoker\backend\src\AppFactory.php
 return \PHPStan\Cache\CacheItem::__set_state(array(
-   'variableKey' => '1796631503-v4',
+   'variableKey' => '1796651063-v4',
    'data' => false,
 ));

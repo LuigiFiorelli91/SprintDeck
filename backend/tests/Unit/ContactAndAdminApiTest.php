@@ -123,17 +123,34 @@ final class ContactAndAdminApiTest extends TestCase
         $adminRepo = new class () implements AdminRepositoryInterface {
             public int $expiredCount = 3;
 
-            public function getDashboardStats(DateTimeImmutable $now, int $expirationDays): array
-            {
+            public function getDashboardStats(
+                DateTimeImmutable $now,
+                int $expirationDays,
+                int $offlineTimeoutSeconds = 15,
+            ): array {
                 return [
                     'kpis' => [
                         'totalSessions' => 10,
                         'activeSessions' => 7,
                         'expiredSessions' => $this->expiredCount,
                         'totalParticipants' => 42,
+                        'liveOnlineParticipants' => 3,
+                        'totalRounds' => 25,
+                        'acceptedRounds' => 18,
                         'totalVotes' => 150,
+                        'avgParticipantsPerSession' => 4.2,
+                        'avgVotesPerSession' => 15.0,
+                        'sessionsLast7Days' => 4,
+                        'votesLast7Days' => 60,
                         'unreadContacts' => 1,
                     ],
+                    'modeBreakdown' => ['simplified' => 6, 'complete' => 4],
+                    'deckBreakdown' => [
+                        ['deckType' => 'fibonacci', 'count' => 7],
+                        ['deckType' => 'tshirt', 'count' => 3],
+                    ],
+                    'emailHealth' => ['sent' => 4, 'failed' => 1],
+                    'recentSessions' => [],
                     'dailyTrend' => [
                         ['date' => '2026-12-06', 'sessions' => 2, 'participants' => 8, 'votes' => 24],
                     ],
@@ -148,6 +165,7 @@ final class ContactAndAdminApiTest extends TestCase
                 ?string $mode = null,
                 ?string $status = null,
                 ?string $search = null,
+                int $offlineTimeoutSeconds = 15,
             ): array {
                 return [
                     'items' => [
@@ -156,15 +174,96 @@ final class ContactAndAdminApiTest extends TestCase
                             'sessionToken' => '550e8400-e29b-41d4-a716-446655440000',
                             'mode' => 'complete',
                             'title' => 'Sprint 24',
+                            'hasDescription' => true,
                             'deckType' => 'modified_fibonacci',
                             'participantsCount' => 4,
+                            'onlineParticipantsCount' => 2,
+                            'bannedParticipantsCount' => 0,
                             'roundsCount' => 3,
+                            'acceptedRoundsCount' => 2,
+                            'votesCount' => 12,
                             'isExpired' => false,
                             'lastActivityAt' => '2026-12-06 21:00:00.000000',
                             'createdAt' => '2026-12-06 20:00:00.000000',
+                            'expiresAt' => '2027-02-04 21:00:00',
                         ],
                     ],
                     'total' => 1,
+                ];
+            }
+
+            public function getSessionDetail(
+                int $sessionId,
+                DateTimeImmutable $now,
+                int $expirationDays,
+                int $offlineTimeoutSeconds = 15,
+            ): ?array {
+                if ($sessionId !== 1) {
+                    return null;
+                }
+
+                return [
+                    'session' => [
+                        'id' => 1,
+                        'sessionToken' => '550e8400-e29b-41d4-a716-446655440000',
+                        'mode' => 'complete',
+                        'title' => 'Sprint 24',
+                        'description' => 'Refinement backlog Q4',
+                        'deckType' => 'fibonacci',
+                        'deckConfig' => [
+                            'type' => 'fibonacci',
+                            'allowZero' => true,
+                            'maxValue' => '21',
+                            'allowQuestion' => true,
+                            'allowCoffee' => true,
+                            'cards' => ['0', '1', '2', '3', '5', '8', '13', '21', '?', 'coffee'],
+                        ],
+                        'participantsCount' => 2,
+                        'onlineParticipantsCount' => 1,
+                        'bannedParticipantsCount' => 0,
+                        'roundsCount' => 1,
+                        'acceptedRoundsCount' => 1,
+                        'votesCount' => 2,
+                        'isExpired' => false,
+                        'createdAt' => '2026-12-06 20:00:00.000000',
+                        'lastActivityAt' => '2026-12-06 21:00:00.000000',
+                        'expiresAt' => '2027-02-04 21:00:00',
+                    ],
+                    'participants' => [
+                        [
+                            'id' => 10,
+                            'displayName' => 'Luigi',
+                            'role' => 'moderator',
+                            'ipAddress' => '203.0.113.10',
+                            'votesCount' => 1,
+                            'isOnline' => true,
+                            'isBanned' => false,
+                            'lastSeenAt' => '2026-12-06 21:59:55.000000',
+                            'createdAt' => '2026-12-06 20:00:00.000000',
+                        ],
+                    ],
+                    'rounds' => [
+                        [
+                            'id' => 100,
+                            'position' => 1,
+                            'title' => 'US-101 Login',
+                            'description' => 'OAuth flow',
+                            'status' => 'accepted',
+                            'acceptedVote' => '5',
+                            'votesCount' => 2,
+                            'statistics' => null,
+                            'votes' => [
+                                [
+                                    'participantId' => 10,
+                                    'displayName' => 'Luigi',
+                                    'cardValue' => '5',
+                                    'votedAt' => '2026-12-06 20:10:00.000000',
+                                ],
+                            ],
+                            'createdAt' => '2026-12-06 20:00:00.000000',
+                            'updatedAt' => '2026-12-06 20:15:00.000000',
+                        ],
+                    ],
                 ];
             }
 
@@ -265,9 +364,11 @@ final class ContactAndAdminApiTest extends TestCase
         self::assertFalse($contactRepo->items[1]['emailSent']);
         self::assertSame('SMTP connection refused', $contactRepo->items[1]['emailError']);
 
-        // 3. Unauthenticated admin dashboard -> 401
+        // 3. Unauthenticated admin dashboard & session detail -> 401
         $unauth = $app->handle((new ServerRequestFactory())->createServerRequest('GET', '/api/v1/admin/dashboard'));
         self::assertSame(401, $unauth->getStatusCode());
+        $unauthDetail = $app->handle((new ServerRequestFactory())->createServerRequest('GET', '/api/v1/admin/sessions/1'));
+        self::assertSame(401, $unauthDetail->getStatusCode());
 
         // 4. Admin login
         $loginRes = $app->handle(
@@ -296,6 +397,35 @@ final class ContactAndAdminApiTest extends TestCase
         $dashBody = json_decode((string) $dashRes->getBody(), true, 16, JSON_THROW_ON_ERROR);
         self::assertIsArray($dashBody);
         self::assertSame(10, $dashBody['data']['kpis']['totalSessions']);
+        self::assertSame(3, $dashBody['data']['kpis']['liveOnlineParticipants']);
+        self::assertSame(6, $dashBody['data']['modeBreakdown']['simplified']);
+
+        // 5b. Admin session detail (200, 404, 400)
+        $detailRes = $app->handle(
+            (new ServerRequestFactory())
+                ->createServerRequest('GET', '/api/v1/admin/sessions/1')
+                ->withCookieParams([AdminAuthService::COOKIE_NAME => $cookie]),
+        );
+        self::assertSame(200, $detailRes->getStatusCode());
+        $detailBody = json_decode((string) $detailRes->getBody(), true, 16, JSON_THROW_ON_ERROR);
+        self::assertIsArray($detailBody);
+        self::assertSame('Refinement backlog Q4', $detailBody['data']['session']['description']);
+        self::assertSame('203.0.113.10', $detailBody['data']['participants'][0]['ipAddress']);
+        self::assertSame('5', $detailBody['data']['rounds'][0]['acceptedVote']);
+
+        $notFoundDetail = $app->handle(
+            (new ServerRequestFactory())
+                ->createServerRequest('GET', '/api/v1/admin/sessions/999')
+                ->withCookieParams([AdminAuthService::COOKIE_NAME => $cookie]),
+        );
+        self::assertSame(404, $notFoundDetail->getStatusCode());
+
+        $badIdDetail = $app->handle(
+            (new ServerRequestFactory())
+                ->createServerRequest('GET', '/api/v1/admin/sessions/abc')
+                ->withCookieParams([AdminAuthService::COOKIE_NAME => $cookie]),
+        );
+        self::assertSame(400, $badIdDetail->getStatusCode());
 
         $cleanupRes = $app->handle(
             (new ServerRequestFactory())

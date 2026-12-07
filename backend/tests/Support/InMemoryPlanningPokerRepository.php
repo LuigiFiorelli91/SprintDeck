@@ -39,6 +39,7 @@ final class InMemoryPlanningPokerRepository implements PlanningPokerRepositoryIn
         string $moderatorName,
         array $initialRounds,
         DateTimeImmutable $now,
+        ?string $moderatorIp = null,
     ): array {
         $nowStr = $now->format('Y-m-d H:i:s.u');
         $sid = $this->nextSessionId++;
@@ -132,6 +133,7 @@ final class InMemoryPlanningPokerRepository implements PlanningPokerRepositoryIn
         string $userToken,
         string $displayName,
         DateTimeImmutable $now,
+        ?string $ipAddress = null,
     ): array {
         $nowStr = $now->format('Y-m-d H:i:s.u');
         foreach ($this->participants as $id => $p) {

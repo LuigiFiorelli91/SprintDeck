@@ -97,9 +97,29 @@ export interface AdminDashboardStats {
     activeSessions: number;
     expiredSessions: number;
     totalParticipants: number;
+    liveOnlineParticipants: number;
+    totalRounds: number;
+    acceptedRounds: number;
     totalVotes: number;
+    avgParticipantsPerSession: number;
+    avgVotesPerSession: number;
+    sessionsLast7Days: number;
+    votesLast7Days: number;
     unreadContacts: number;
   };
+  modeBreakdown: {
+    simplified: number;
+    complete: number;
+  };
+  deckBreakdown: Array<{
+    deckType: string;
+    count: number;
+  }>;
+  emailHealth: {
+    sent: number;
+    failed: number;
+  };
+  recentSessions: AdminSessionItem[];
   dailyTrend: Array<{
     date: string;
     sessions: number;
@@ -113,12 +133,75 @@ export interface AdminSessionItem {
   sessionToken: string;
   mode: SessionMode;
   title: string;
+  hasDescription: boolean;
   deckType: DeckType;
   participantsCount: number;
+  onlineParticipantsCount: number;
+  bannedParticipantsCount: number;
   roundsCount: number;
+  acceptedRoundsCount: number;
+  votesCount: number;
   isExpired: boolean;
   lastActivityAt: string;
   createdAt: string;
+  expiresAt: string;
+}
+
+export interface AdminSessionParticipant {
+  id: number;
+  displayName: string;
+  role: 'moderator' | 'participant';
+  ipAddress: string | null;
+  votesCount: number;
+  isOnline: boolean;
+  isBanned: boolean;
+  lastSeenAt: string;
+  createdAt: string;
+}
+
+export interface AdminSessionRoundVote {
+  participantId: number;
+  displayName: string;
+  cardValue: string;
+  votedAt: string;
+}
+
+export interface AdminSessionRound {
+  id: number;
+  position: number;
+  title: string;
+  description: string | null;
+  status: RoundStatus;
+  acceptedVote: string | null;
+  votesCount: number;
+  statistics: RoundStatistics | null;
+  votes: AdminSessionRoundVote[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface AdminSessionDetail {
+  session: {
+    id: number;
+    sessionToken: string;
+    mode: SessionMode;
+    title: string;
+    description: string | null;
+    deckType: DeckType;
+    deckConfig: DeckConfig;
+    participantsCount: number;
+    onlineParticipantsCount: number;
+    bannedParticipantsCount: number;
+    roundsCount: number;
+    acceptedRoundsCount: number;
+    votesCount: number;
+    isExpired: boolean;
+    createdAt: string;
+    lastActivityAt: string;
+    expiresAt: string;
+  };
+  participants: AdminSessionParticipant[];
+  rounds: AdminSessionRound[];
 }
 
 export interface AdminContactItem {

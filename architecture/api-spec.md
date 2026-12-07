@@ -301,8 +301,9 @@
 | `POST` | `/api/v1/admin/login` | Login amministratore (Argon2id + cookie `HttpOnly`) | `ROLE_PUBLIC` | `FR-013` | `5/15min` per IP |
 | `POST` | `/api/v1/admin/logout` | Invalida la sessione admin corrente e cancella il cookie | `ROLE_ADMIN` | `FR-013` | `30/min` |
 | `GET` | `/api/v1/admin/me` | Verifica sessione admin attiva e restituisce token CSRF | `ROLE_ADMIN` | `FR-013` | `60/min` |
-| `GET` | `/api/v1/admin/dashboard` | Statistiche KPI aggregate e serie temporale ultimi 30 giorni | `ROLE_ADMIN` | `FR-014` | `60/min` |
-| `GET` | `/api/v1/admin/sessions` | Elenco paginato e filtrabile di tutte le sessioni | `ROLE_ADMIN` | `FR-014` | `60/min` |
+| `GET` | `/api/v1/admin/dashboard` | Statistiche KPI aggregate (incl. online live, turni, medie, 7gg, SMTP), trend 30 giorni, distribuzione modalità/mazzi e sessioni recenti | `ROLE_ADMIN` | `FR-014` | `60/min` |
+| `GET` | `/api/v1/admin/sessions` | Elenco paginato e filtrabile di tutte le sessioni (con conteggi partecipanti, online, turni, voti, creazione, scadenza) | `ROLE_ADMIN` | `FR-014` | `60/min` |
+| `GET` | `/api/v1/admin/sessions/{id}` | Dettaglio completo sessione: descrizione, mazzo, partecipanti (nome, ruolo, IP, voti, stato) e lista turni salvati con voti e statistiche | `ROLE_ADMIN` | `FR-014` | `60/min` |
 | `POST` | `/api/v1/admin/sessions/cleanup` | Elimina le sessioni scadute (`last_activity_at < cutoff`) | `ROLE_ADMIN` | `FR-014` | `10/min` |
 | `GET` | `/api/v1/admin/contacts` | Elenco paginato e filtrabile messaggi contatti | `ROLE_ADMIN` | `FR-014` | `60/min` |
 | `PATCH` | `/api/v1/admin/contacts/{id}` | Aggiorna stato messaggio (`unread` \| `read` \| `archived`) | `ROLE_ADMIN` | `FR-014` | `60/min` |

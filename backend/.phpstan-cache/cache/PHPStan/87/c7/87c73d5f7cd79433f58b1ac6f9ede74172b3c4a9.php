@@ -107,7 +107,7 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
     ),
     'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\MigrationSchemaTest.php' => 
     array (
-      0 => 'a6802bf77db3b6698b004cdfebaea1017ccf08c2',
+      0 => 'cdd0b9ed3c10860d74876fb3c2ab296f68bd3993',
       1 => 
       array (
         0 => 'sprintdeck\\tests\\unit\\migrationschematest',
@@ -115,6 +115,7 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
       2 => 
       array (
         0 => 'sprintdeck\\tests\\unit\\testinitialmigrationcontainsalltableswithintegerpkandautomatictimestamps',
+        1 => 'sprintdeck\\tests\\unit\\testparticipantipmigrationisidempotentandreversible',
       ),
       3 => 
       array (
@@ -122,7 +123,7 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
     ),
     'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Support\\InMemoryPlanningPokerRepository.php' => 
     array (
-      0 => '38e1cdf95da4d95e9fd73500378d7e6aee7e75f7',
+      0 => 'ad2e07f492f0887f4db01703c8228b92757b94a1',
       1 => 
       array (
         0 => 'sprintdeck\\tests\\support\\inmemoryplanningpokerrepository',
@@ -214,7 +215,7 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
     ),
     'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\ContactAndAdminApiTest.php' => 
     array (
-      0 => '5be411b32c1d2f6d6c963aa07ed7c0daca696546',
+      0 => 'cc65ec69b535aaa12c7924e8524ad1d9913f9387',
       1 => 
       array (
         0 => 'sprintdeck\\tests\\unit\\contactandadminapitest',
@@ -232,13 +233,14 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
         8 => 'sprintdeck\\tests\\unit\\delete',
         9 => 'sprintdeck\\tests\\unit\\getdashboardstats',
         10 => 'sprintdeck\\tests\\unit\\paginatesessions',
-        11 => 'sprintdeck\\tests\\unit\\countexpiredsessions',
-        12 => 'sprintdeck\\tests\\unit\\cleanupexpiredsessions',
-        13 => 'sprintdeck\\tests\\unit\\create',
-        14 => 'sprintdeck\\tests\\unit\\findvalidbytokenhash',
-        15 => 'sprintdeck\\tests\\unit\\deletebytokenhash',
-        16 => 'sprintdeck\\tests\\unit\\purgeexpired',
-        17 => 'sprintdeck\\tests\\unit\\sendcontactnotification',
+        11 => 'sprintdeck\\tests\\unit\\getsessiondetail',
+        12 => 'sprintdeck\\tests\\unit\\countexpiredsessions',
+        13 => 'sprintdeck\\tests\\unit\\cleanupexpiredsessions',
+        14 => 'sprintdeck\\tests\\unit\\create',
+        15 => 'sprintdeck\\tests\\unit\\findvalidbytokenhash',
+        16 => 'sprintdeck\\tests\\unit\\deletebytokenhash',
+        17 => 'sprintdeck\\tests\\unit\\purgeexpired',
+        18 => 'sprintdeck\\tests\\unit\\sendcontactnotification',
       ),
       3 => 
       array (
