@@ -1551,7 +1551,7 @@ return [
   ),
   'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Session\\SessionService.php' => 
   array (
-    'fileHash' => 'a76323f3bc0b738ffa4f0577ee44b3ba68059467',
+    'fileHash' => '5e41ea60e6186dc2d742ec502af33b08adc6f2a4',
     'dependentFiles' => 
     array (
       0 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\AppFactory.php',
@@ -1654,7 +1654,7 @@ return [
   ),
   'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\PlanningPokerApiTest.php' => 
   array (
-    'fileHash' => 'a8746b5cb281c4203172c0bdc4acad9284ff791d',
+    'fileHash' => '6aabc886661a4e05a1401691ba0a032630853cc3',
     'dependentFiles' => 
     array (
     ),

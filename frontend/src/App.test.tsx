@@ -70,6 +70,7 @@ describe('SprintDeck Frontend M4', () => {
 
     const reset = resetSessionPrefs();
     expect(reset.mode).toBe('simplified');
-    expect(loadSessionPrefs().deckType).toBe('modified_fibonacci');
+    expect(loadSessionPrefs().deckType).toBe('fibonacci');
+    expect(loadSessionPrefs().maxValue).toBe('21');
   });
 });

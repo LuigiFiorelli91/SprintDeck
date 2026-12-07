@@ -47,9 +47,11 @@ final readonly class SessionService
         $moderatorName = InputSanitizer::sanitizeSingleLine($input['moderatorName'] ?? null, 'moderatorName', 1, 40, false);
 
         $deckInput = is_array($input['deck'] ?? null) ? $input['deck'] : [];
-        $deckType = is_string($deckInput['type'] ?? null) ? trim($deckInput['type']) : 'modified_fibonacci';
+        $deckType = is_string($deckInput['type'] ?? null) ? trim($deckInput['type']) : 'fibonacci';
         $allowZero = isset($deckInput['allowZero']) ? (bool) $deckInput['allowZero'] : true;
-        $maxValue = is_string($deckInput['maxValue'] ?? null) ? $deckInput['maxValue'] : null;
+        $maxValue = is_string($deckInput['maxValue'] ?? null)
+            ? $deckInput['maxValue']
+            : ($deckType === 'fibonacci' ? '21' : null);
         $allowQuestion = isset($deckInput['allowQuestion']) ? (bool) $deckInput['allowQuestion'] : true;
         $allowCoffee = isset($deckInput['allowCoffee']) ? (bool) $deckInput['allowCoffee'] : true;
 

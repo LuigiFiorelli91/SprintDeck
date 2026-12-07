@@ -1,5 +1,14 @@
 [
   {
+    "version": "1.0.1",
+    "date": "2026-12-06",
+    "title": "Default sistema di voto: Fibonacci classico con limite 21",
+    "changes": [
+      "Impostato Fibonacci classico con limite massimo 21 come sistema di voto predefinito nel wizard di creazione sessione (e su Ripristina default) e nel backend.",
+      "Aggiornati test automatici e specifica funzionale (FR-002 / BR-004)."
+    ]
+  },
+  {
     "version": "1.0.0",
     "date": "2026-12-06",
     "title": "Rilascio MVP 1.0.0 — Packaging dist/, Installer non invasivo e Hardening Produzione",

@@ -215,6 +215,8 @@ final class PlanningPokerApiTest extends TestCase
             'title' => 'Quick Poker',
             'moderatorName' => 'Mod',
         ]);
+        self::assertSame('fibonacci', $create['body']['data']['state']['session']['deck']['type']);
+        self::assertSame('21', $create['body']['data']['state']['session']['deck']['maxValue']);
         $sessionToken = (string) $create['body']['data']['sessionToken'];
         $modToken = (string) $create['body']['data']['userToken'];
         $roundId = (int) $create['body']['data']['state']['activeRound']['id'];

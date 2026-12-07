@@ -26,9 +26,9 @@ export interface SessionCreationPrefs {
 
 export const DEFAULT_SESSION_PREFS: SessionCreationPrefs = {
   mode: 'simplified',
-  deckType: 'modified_fibonacci',
+  deckType: 'fibonacci',
   allowZero: true,
-  maxValue: '100',
+  maxValue: '21',
   allowQuestion: true,
   allowCoffee: true,
 };

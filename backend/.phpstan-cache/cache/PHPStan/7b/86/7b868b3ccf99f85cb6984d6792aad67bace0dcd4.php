@@ -680,7 +680,7 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
     ),
     'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Session\\SessionService.php' => 
     array (
-      0 => 'a76323f3bc0b738ffa4f0577ee44b3ba68059467',
+      0 => '5e41ea60e6186dc2d742ec502af33b08adc6f2a4',
       1 => 
       array (
         0 => 'sprintdeck\\modules\\session\\sessionservice',

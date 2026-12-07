@@ -174,7 +174,7 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
     ),
     'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\PlanningPokerApiTest.php' => 
     array (
-      0 => 'a8746b5cb281c4203172c0bdc4acad9284ff791d',
+      0 => '6aabc886661a4e05a1401691ba0a032630853cc3',
       1 => 
       array (
         0 => 'sprintdeck\\tests\\unit\\planningpokerapitest',

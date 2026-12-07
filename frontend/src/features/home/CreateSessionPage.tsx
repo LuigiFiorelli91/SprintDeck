@@ -61,7 +61,7 @@ export function CreateSessionPage() {
   const handleDeckChange = (next: DeckType) => {
     setDeckType(next);
     const nextScale = DECK_SCALES[next];
-    setMaxValue(nextScale[nextScale.length - 1] ?? '');
+    setMaxValue(next === 'fibonacci' ? '21' : (nextScale[nextScale.length - 1] ?? ''));
   };
 
   const handleResetDefault = () => {
