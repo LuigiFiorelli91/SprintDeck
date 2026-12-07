@@ -130,21 +130,22 @@ ensure_centrifugo_installed() {
     return 0
   fi
 
-  local tmp_dir tar_name base_url
+  local tmp_dir tar_name checksums_name base_url
   tmp_dir="$(mktemp -d)"
   tar_name="centrifugo_${CENTRIFUGO_VERSION}_linux_${arch}.tar.gz"
+  checksums_name="centrifugo_${CENTRIFUGO_VERSION}_checksums.txt"
   base_url="https://github.com/centrifugal/centrifugo/releases/download/v${CENTRIFUGO_VERSION}"
 
   echo "==> Centrifugo not found: attempting to install shared Centrifugo v${CENTRIFUGO_VERSION} (${arch})..."
   local dl_ok=0
   if [[ "${dl_cmd}" == "curl" ]]; then
     if curl -fsSL "${base_url}/${tar_name}" -o "${tmp_dir}/${tar_name}" \
-      && curl -fsSL "${base_url}/checksums.txt" -o "${tmp_dir}/checksums.txt"; then
+      && curl -fsSL "${base_url}/${checksums_name}" -o "${tmp_dir}/${checksums_name}"; then
       dl_ok=1
     fi
   else
     if wget -qO "${tmp_dir}/${tar_name}" "${base_url}/${tar_name}" \
-      && wget -qO "${tmp_dir}/checksums.txt" "${base_url}/checksums.txt"; then
+      && wget -qO "${tmp_dir}/${checksums_name}" "${base_url}/${checksums_name}"; then
       dl_ok=1
     fi
   fi
@@ -157,7 +158,7 @@ ensure_centrifugo_installed() {
   fi
 
   if command -v sha256sum >/dev/null 2>&1; then
-    if ! (cd "${tmp_dir}" && grep " ${tar_name}\$" checksums.txt | sha256sum -c - >/dev/null 2>&1); then
+    if ! (cd "${tmp_dir}" && grep " ${tar_name}\$" "${checksums_name}" | sha256sum -c - >/dev/null 2>&1); then
       CENTRIFUGO_FALLBACK_REASON="SHA256 checksum verification failed"
       echo "[WARNING] Centrifugo ${CENTRIFUGO_FALLBACK_REASON}. Continuing SprintDeck installation with HTTP polling fallback." >&2
       rm -rf "${tmp_dir}"
@@ -185,6 +186,7 @@ ensure_centrifugo_installed() {
   fi
 
   mkdir -p /etc/centrifugo
+  chown root:centrifugo /etc/centrifugo 2>/dev/null || true
   chmod 0750 /etc/centrifugo
 
   if [[ ! -f "${CENTRIFUGO_CONFIG}" ]]; then
