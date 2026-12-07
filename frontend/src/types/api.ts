@@ -32,6 +32,12 @@ export interface Participant {
   vote: string | null;
 }
 
+export interface RoundHistoryVote {
+  participantId: number;
+  displayName: string;
+  cardValue: string;
+}
+
 export interface RoundSummary {
   id: number;
   position: number;
@@ -39,9 +45,19 @@ export interface RoundSummary {
   description: string | null;
   status: RoundStatus;
   acceptedVote: string | null;
+  votesCount: number;
+  completedAt: string | null;
+  statistics: RoundStatistics | null;
+  votes: RoundHistoryVote[];
 }
 
-export interface ActiveRound extends RoundSummary {
+export interface ActiveRound {
+  id: number;
+  position: number;
+  title: string;
+  description: string | null;
+  status: RoundStatus;
+  acceptedVote: string | null;
   statistics: RoundStatistics | null;
 }
 
@@ -207,6 +223,7 @@ export interface AdminSessionDetail {
     description: string | null;
     deckType: DeckType;
     deckConfig: DeckConfig;
+    activeRoundId: number | null;
     participantsCount: number;
     onlineParticipantsCount: number;
     bannedParticipantsCount: number;

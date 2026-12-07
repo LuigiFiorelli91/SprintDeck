@@ -1,5 +1,16 @@
 [
   {
+    "version": "1.5.0",
+    "date": "2026-12-07",
+    "title": "CR-005 — Storico Turni e Voti in Modalità Semplificata (App + Dashboard Admin)",
+    "changes": [
+      "Archiviazione automatica dei turni svelati con almeno 1 voto ad ogni riavvio (reset) anche in modalità Semplificata, preservando voti individuali e snapshot delle statistiche e creando automaticamente il turno successivo (Round N+1).",
+      "Nessun turno vuoto e nessuna fuga di voti coperti: il riavvio prima dello svelamento o con 0 voti continua a resettare il turno sul posto.",
+      "Aggiunto pannello compatto collassabile Storico turni nella sidebar della stanza (chiuso di default per non distogliere l'attenzione dal gioco) con righe espandibili inline e pulsante discreto in toolbar per aprire la modale con lo storico completo.",
+      "Migliorata la modale Dettagli Sessione nella Dashboard Admin con orario di ogni turno, badge Attivo sul turno corrente e supporto completo allo storico delle sessioni Semplificate."
+    ]
+  },
+  {
     "version": "1.4.1",
     "date": "2026-12-07",
     "title": "Warning esplicito in install.sh e fallback garantito al polling se Centrifugo non e installato",

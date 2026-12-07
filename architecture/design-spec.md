@@ -149,6 +149,7 @@ Ogni componente interattivo implementa: `default`, `hover`, `focus-visible` (`ou
 | `RoundsNavigator` | `FR-008` | Visibile solo in modalità `complete`: chip ordinati dei turni con stato (`voting`/`revealed`/`accepted` + voto accettato), pulsanti Prec./Succ., "+ Nuovo turno" e selettore accettazione voto finale |
 | `PlanningPokerGuideModal` | `FR-010` | Modale apribile da header/footer in qualsiasi schermata con guida completa multilingua e box evidenziato su discussione e rivotazione |
 | `ChangelogModal` | `FR-011` | Modale aperta dal badge versione nel footer, carica `GET /api/v1/changelog` mostrando versione, data, titolo ed elenco puntato modifiche |
+| `RoomHistoryPanel` | `FR-016` | Pannello compatto collassabile nella sidebar destra (chiuso di default, ~40px) + pulsante discreto in toolbar che apre una modale read-only con lo storico dei turni archiviati (voti individuali e statistiche), progettato per non distogliere l'attenzione dal tavolo attivo |
 
 ---
 

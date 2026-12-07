@@ -27,7 +27,9 @@ use SprintDeck\Modules\Deck\DeckConfig;
  *   description: string|null,
  *   status: string,
  *   acceptedVote: string|null,
- *   statsSnapshot: array<string, mixed>|null
+ *   statsSnapshot: array<string, mixed>|null,
+ *   createdAt: string,
+ *   updatedAt: string
  * }
  * @phpstan-type ParticipantRow array{
  *   id: int,
@@ -149,6 +151,20 @@ interface PlanningPokerRepositoryInterface
     public function revealRound(int $sessionId, int $roundId, DateTimeImmutable $now): void;
 
     public function resetRound(int $sessionId, int $roundId, DateTimeImmutable $now): void;
+
+    /**
+     * Archives a revealed simplified-mode round (preserving votes and saving its stats snapshot)
+     * and atomically creates and activates the next round (`Round N+1`).
+     *
+     * @param array<string, mixed> $statsSnapshot
+     * @return RoundRow
+     */
+    public function archiveAndAdvanceRound(
+        int $sessionId,
+        int $roundId,
+        array $statsSnapshot,
+        DateTimeImmutable $now,
+    ): array;
 
     /**
      * @param array<string, mixed> $statsSnapshot

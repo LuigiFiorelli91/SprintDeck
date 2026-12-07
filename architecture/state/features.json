@@ -312,6 +312,28 @@
         "lastVerifiedAt": "2026-12-07",
         "reviewerStatus": "pending"
       }
+    },
+    {
+      "id": "FR-016",
+      "title": "Storico turni e voti in Modalita Semplificata (vista compatta in stanza + dettaglio Dashboard Admin)",
+      "priority": "POST-MVP",
+      "milestone": "CR-005",
+      "status": "verified",
+      "businessRules": ["BR-005", "BR-007", "BR-008"],
+      "acceptanceCriteria": [
+        "Dato una sessione simplified con turno revealed e almeno 1 voto Quando il Moderatore esegue reset Allora il turno viene archiviato con voti e snapshot statistiche e viene creato e attivato Round N+1.",
+        "Dato una sessione con turni archiviati Quando un utente e nella stanza o un admin apre il dettaglio sessione Allora puo consultare lo storico completo (in modo compatto e non invasivo dentro la stanza) senza mai esporre voti di turni ancora voting."
+      ],
+      "verificationEvidence": {
+        "tests": [
+          "backend/tests/Unit/PlanningPokerApiTest.php",
+          "frontend/src/features/room/RoomHistoryPanel.test.tsx"
+        ],
+        "runtimeCheck": "PHPUnit 37/37 (336 assertions), PHPStan lv.8 OK, PHP-CS-Fixer 0/63, ESLint + tsc + Prettier OK, Vitest 10/10 OK, Vite build OK",
+        "lastVerifiedCommit": "working-tree-cr-005",
+        "lastVerifiedAt": "2026-12-07",
+        "reviewerStatus": "pending"
+      }
     }
   ]
 }

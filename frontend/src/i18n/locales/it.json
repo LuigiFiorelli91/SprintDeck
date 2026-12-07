@@ -128,6 +128,11 @@
       "CONSIDER_SHORT_BREAK": "Qualcuno ha segnalato la carta pausa ☕: valutate una breve pausa se la sessione è lunga.",
       "TAKE_A_BREAK": "Il team chiede una pausa ☕ prima di proseguire.",
       "NO_VOTES": "Nessun voto espresso in questo turno."
+    },
+    "history": {
+      "title": "Storico turni",
+      "button": "Storico ({{count}})",
+      "openModal": "Apri storico completo"
     }
   },
   "guide": {
@@ -254,6 +259,7 @@
       "unnamedParticipant": "(nome non impostato)",
       "emptyParticipants": "Nessun partecipante registrato.",
       "roundsTitle": "Sessioni di voto / Turni salvati",
+      "activeRoundBadge": "Attivo",
       "acceptedCount": "accettati",
       "emptyRounds": "Nessun turno salvato.",
       "roundStatus": {

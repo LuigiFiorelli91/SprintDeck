@@ -288,9 +288,11 @@ export function SessionDetailModal({ sessionId, onClose }: SessionDetailModalPro
             <h3 className="text-sm font-semibold flex items-center gap-2">
               <Layers className="w-4 h-4 text-[var(--color-brand-primary)]" aria-hidden="true" />
               {t('admin.sessionDetail.roundsTitle')} ({data.rounds.length})
-              <span className="text-xs font-normal text-[var(--color-text-secondary)]">
-                · {data.session.acceptedRoundsCount} {t('admin.sessionDetail.acceptedCount')}
-              </span>
+              {data.session.mode === 'complete' && (
+                <span className="text-xs font-normal text-[var(--color-text-secondary)]">
+                  · {data.session.acceptedRoundsCount} {t('admin.sessionDetail.acceptedCount')}
+                </span>
+              )}
             </h3>
 
             {data.rounds.length === 0 ? (
@@ -311,10 +313,19 @@ export function SessionDetailModal({ sessionId, onClose }: SessionDetailModalPro
                             #{r.position}
                           </span>
                           <span className="font-semibold text-sm">{r.title}</span>
+                          {data.session.activeRoundId === r.id && (
+                            <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[var(--color-brand-subtle)] text-[var(--color-brand-primary)]">
+                              {t('admin.sessionDetail.activeRoundBadge')}
+                            </span>
+                          )}
                           <span
                             className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${roundStatusBadge(r.status)}`}
                           >
                             {t(`admin.sessionDetail.roundStatus.${r.status}`)}
+                          </span>
+                          <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[var(--color-text-secondary)]">
+                            <Clock className="w-3 h-3" aria-hidden="true" />
+                            {formatDateTime(r.updatedAt)}
                           </span>
                         </div>
                         {r.description && (

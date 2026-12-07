@@ -6,6 +6,7 @@ import {
   Copy,
   Download,
   Eye,
+  History,
   Plus,
   RotateCcw,
   UserX,
@@ -19,6 +20,7 @@ import { ApiError, apiGet, apiMutate, downloadRoomExport } from '../../lib/apiCl
 import { loadSavedDisplayName, saveDisplayName } from '../../lib/storage';
 import type { Participant, RoomState } from '../../types/api';
 import { PokerCard } from './PokerCard';
+import { RoomHistoryPanel } from './RoomHistoryPanel';
 import { useRoomRealtime } from './useRoomRealtime';
 
 const AVATAR_PALETTE = [
@@ -55,6 +57,7 @@ export function RoomPage() {
   const [newRoundDesc, setNewRoundDesc] = useState('');
   const [resetNonce, setResetNonce] = useState(0);
   const [realtimeActive, setRealtimeActive] = useState(false);
+  const [historyModalOpen, setHistoryModalOpen] = useState(false);
 
   const stateQuery = useQuery({
     queryKey: ['roomState', sessionToken],
@@ -313,6 +316,15 @@ export function RoomPage() {
 
   const isRevealed = activeRound?.status === 'revealed' || activeRound?.status === 'accepted';
   const votedParticipants = room.participants.filter((p) => p.hasVoted);
+  const historyRounds = room.rounds
+    .filter(
+      (r) =>
+        r.id !== activeRound?.id &&
+        r.status !== 'voting' &&
+        (r.votesCount > 0 || r.acceptedVote !== null),
+    )
+    .slice()
+    .reverse();
 
   const handleJoinSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -356,6 +368,20 @@ export function RoomPage() {
             <Copy className="w-3.5 h-3.5" aria-hidden="true" />
             {t('room.copyLink')}
           </button>
+
+          {historyRounds.length > 0 && room.me.joined && (
+            <button
+              type="button"
+              onClick={() => setHistoryModalOpen(true)}
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-[var(--radius-md)] border border-[var(--color-border-default)] bg-[var(--color-bg-surface)] hover:bg-[var(--color-bg-subtle)] cursor-pointer"
+            >
+              <History
+                className="w-3.5 h-3.5 text-[var(--color-brand-primary)]"
+                aria-hidden="true"
+              />
+              {t('room.history.button', { count: historyRounds.length })}
+            </button>
+          )}
 
           {room.session.mode === 'complete' && room.me.joined && (
             <>
@@ -639,83 +665,95 @@ export function RoomPage() {
           )}
         </div>
 
-        {/* Right Participants Sidebar */}
-        <aside className="lg:col-span-3 p-4 rounded-[var(--radius-lg)] bg-[var(--color-bg-surface)] border border-[var(--color-border-default)] space-y-3">
-          <div className="flex items-center justify-between">
-            <h2 className="font-semibold text-sm">
-              {t('room.participants')} ({room.participants.length})
-            </h2>
-            <span className="text-xs font-mono text-[var(--color-text-secondary)]">
-              {t('room.syncLabel', { seconds: room.session.pollingIntervalSeconds })}
-            </span>
+        {/* Right Participants & Compact History Sidebar */}
+        <aside className="lg:col-span-3 space-y-4">
+          <div className="p-4 rounded-[var(--radius-lg)] bg-[var(--color-bg-surface)] border border-[var(--color-border-default)] space-y-3">
+            <div className="flex items-center justify-between">
+              <h2 className="font-semibold text-sm">
+                {t('room.participants')} ({room.participants.length})
+              </h2>
+              <span className="text-xs font-mono text-[var(--color-text-secondary)]">
+                {t('room.syncLabel', { seconds: room.session.pollingIntervalSeconds })}
+              </span>
+            </div>
+
+            <ul className="space-y-2 list-none p-0 m-0">
+              {room.participants.map((p, idx) => (
+                <li
+                  key={p.id}
+                  style={{ animationDelay: `${Math.min(idx * 25, 125)}ms` }}
+                  className={`flex items-center justify-between gap-2 px-3 py-2 rounded-[var(--radius-md)] border border-[var(--color-border-default)] text-sm transition-opacity duration-200 anim-participant-enter ${
+                    p.isOnline ? '' : 'opacity-60'
+                  }`}
+                >
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="relative inline-flex items-center justify-center shrink-0">
+                      <span
+                        aria-hidden="true"
+                        className={`inline-grid place-items-center w-6 h-6 rounded-full text-[10px] font-bold tracking-tight ${getAvatarTone(p.id)}`}
+                      >
+                        {getParticipantInitials(p.displayName)}
+                      </span>
+                      <span
+                        className={`absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full border-2 border-[var(--color-bg-surface)] ${
+                          p.isOnline ? 'bg-[var(--color-status-success)]' : 'bg-slate-400'
+                        }`}
+                        title={p.isOnline ? t('room.online') : t('room.offline')}
+                      >
+                        {p.isOnline && (
+                          <span
+                            aria-hidden="true"
+                            className="absolute inset-0 rounded-full bg-[var(--color-status-success)] anim-online-pulse"
+                          />
+                        )}
+                      </span>
+                    </span>
+                    <span className="truncate font-medium">{p.displayName}</span>
+                    {p.role === 'moderator' && (
+                      <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[var(--color-brand-subtle)] text-[var(--color-brand-primary)]">
+                        {t('room.moderatorBadge')}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="flex items-center gap-2 shrink-0">
+                    {p.hasVoted ? (
+                      <span
+                        key={`voted-${activeRound?.id ?? 0}-${p.id}-${isRevealed ? 'rev' : 'cov'}`}
+                        className="inline-flex items-center gap-1 text-xs font-mono font-bold text-[var(--color-status-success)] anim-pop-in"
+                      >
+                        <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                        {isRevealed && p.vote ? (p.vote === 'coffee' ? '☕' : p.vote) : ''}
+                      </span>
+                    ) : (
+                      <span className="text-xs text-[var(--color-text-muted)]">—</span>
+                    )}
+
+                    {isModerator && p.id !== room.me.participantId && (
+                      <button
+                        type="button"
+                        onClick={() => setBanTarget(p)}
+                        aria-label={`${t('room.ban')} ${p.displayName}`}
+                        className="p-1 text-[var(--color-status-danger)] hover:bg-[var(--color-status-danger-bg)] rounded cursor-pointer transition-colors"
+                      >
+                        <UserX className="w-3.5 h-3.5" aria-hidden="true" />
+                      </button>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <ul className="space-y-2 list-none p-0 m-0">
-            {room.participants.map((p, idx) => (
-              <li
-                key={p.id}
-                style={{ animationDelay: `${Math.min(idx * 25, 125)}ms` }}
-                className={`flex items-center justify-between gap-2 px-3 py-2 rounded-[var(--radius-md)] border border-[var(--color-border-default)] text-sm transition-opacity duration-200 anim-participant-enter ${
-                  p.isOnline ? '' : 'opacity-60'
-                }`}
-              >
-                <div className="flex items-center gap-2 min-w-0">
-                  <span className="relative inline-flex items-center justify-center shrink-0">
-                    <span
-                      aria-hidden="true"
-                      className={`inline-grid place-items-center w-6 h-6 rounded-full text-[10px] font-bold tracking-tight ${getAvatarTone(p.id)}`}
-                    >
-                      {getParticipantInitials(p.displayName)}
-                    </span>
-                    <span
-                      className={`absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full border-2 border-[var(--color-bg-surface)] ${
-                        p.isOnline ? 'bg-[var(--color-status-success)]' : 'bg-slate-400'
-                      }`}
-                      title={p.isOnline ? t('room.online') : t('room.offline')}
-                    >
-                      {p.isOnline && (
-                        <span
-                          aria-hidden="true"
-                          className="absolute inset-0 rounded-full bg-[var(--color-status-success)] anim-online-pulse"
-                        />
-                      )}
-                    </span>
-                  </span>
-                  <span className="truncate font-medium">{p.displayName}</span>
-                  {p.role === 'moderator' && (
-                    <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[var(--color-brand-subtle)] text-[var(--color-brand-primary)]">
-                      {t('room.moderatorBadge')}
-                    </span>
-                  )}
-                </div>
-
-                <div className="flex items-center gap-2 shrink-0">
-                  {p.hasVoted ? (
-                    <span
-                      key={`voted-${activeRound?.id ?? 0}-${p.id}-${isRevealed ? 'rev' : 'cov'}`}
-                      className="inline-flex items-center gap-1 text-xs font-mono font-bold text-[var(--color-status-success)] anim-pop-in"
-                    >
-                      <Check className="w-3.5 h-3.5" aria-hidden="true" />
-                      {isRevealed && p.vote ? (p.vote === 'coffee' ? '☕' : p.vote) : ''}
-                    </span>
-                  ) : (
-                    <span className="text-xs text-[var(--color-text-muted)]">—</span>
-                  )}
-
-                  {isModerator && p.id !== room.me.participantId && (
-                    <button
-                      type="button"
-                      onClick={() => setBanTarget(p)}
-                      aria-label={`${t('room.ban')} ${p.displayName}`}
-                      className="p-1 text-[var(--color-status-danger)] hover:bg-[var(--color-status-danger-bg)] rounded cursor-pointer transition-colors"
-                    >
-                      <UserX className="w-3.5 h-3.5" aria-hidden="true" />
-                    </button>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ul>
+          {room.me.joined && (
+            <RoomHistoryPanel
+              rounds={historyRounds}
+              mode={room.session.mode}
+              modalOpen={historyModalOpen}
+              onOpenModal={() => setHistoryModalOpen(true)}
+              onCloseModal={() => setHistoryModalOpen(false)}
+            />
+          )}
         </aside>
       </div>
 

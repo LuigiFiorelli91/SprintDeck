@@ -160,7 +160,9 @@
 - **Precondizioni:** L'utente chiamante ha `ROLE_MODERATOR` nella sessione.
 - **Criteri di accettazione (verificabili):**
   - **Dato** un turno `voting` **Quando** il Moderatore clicca **"Gira carte"** **Allora** il turno passa a `revealed` immediatamente (anche se non tutti hanno votato).
-  - **Dato** un turno `voting`, `revealed` o `accepted` **Quando** il Moderatore clicca **"Resetta turno"** **Allora** tutti i voti del turno corrente vengono eliminati, `accepted_vote` azzerato e lo stato torna a `voting`.
+  - **Dato** un turno `voting`, `revealed` o `accepted` **Quando** il Moderatore clicca **"Resetta turno"** **Allora**:
+    - in modalità `complete`, tutti i voti del turno corrente vengono eliminati, `accepted_vote` azzerato e lo stato torna a `voting`;
+    - in modalità `simplified`, se il turno è `revealed` con almeno 1 voto, il turno viene **archiviato** preservando voti e snapshot statistiche e viene creato automaticamente il turno successivo (`Round N+1`) impostato come attivo; se invece è ancora `voting` o senza voti, viene resettato sul posto senza creare turni vuoti nello storico.
   - **Dato** un partecipante nella lista **Quando** il Moderatore clicca **"Banna"** e conferma nel dialog **Allora** `is_banned = 1`, l'eventuale voto sul turno aperto viene eliminato, il partecipante è espulso e non può rientrare con lo stesso `user_token`.
   - **Dato** un `ROLE_PARTICIPANT` che tenta di invocare gli endpoint di moderazione **Allora** il backend risponde `403 FORBIDDEN`.
 - **Regole di validazione e limiti:** Il Moderatore non può bannare sé stesso (`422 CANNOT_BAN_SELF`).
@@ -267,6 +269,19 @@
   - **Dato** un partecipante connesso in modalità real-time **Quando** la tab è visibile **Allora** il client invia un heartbeat leggero (`POST /api/v1/sessions/{sessionToken}/heartbeat`) per mantenere accurato lo stato `isOnline` (`15s`).
 - **Regole di validazione e limiti:** Nessun voto né PII transita su Centrifugo (pattern Push-to-Invalidate); i JWT client sono firmati HS256 e vincolati esclusivamente al canale della stanza corrente.
 - **Edge case noti:** Partecipante bannato o sessione scaduta che richiede `/realtime-token` → rifiuto `403 PARTICIPANT_BANNED` / `410 SESSION_EXPIRED`.
+
+#### `FR-016` — Storico turni e voti in Modalità Semplificata (App + Dashboard Admin)
+- **Priorità:** `POST-MVP` *(attivata in `CR-005`)*
+- **Attore/i:** `ROLE_MODERATOR`, `ROLE_PARTICIPANT`, `ROLE_ADMIN`
+- **User Story:** Come partecipante, moderatore o amministratore, voglio che anche in modalità Semplificata i turni svelati e votati vengano salvati automaticamente ad ogni riavvio, così da poter consultare lo storico sia dalla stanza (in modo compatto e non invasivo) sia dal dettaglio sessione nella Dashboard Admin.
+- **Precondizioni:** Sessione attiva (`simplified` o `complete`) con almeno un turno completato/svelato.
+- **Criteri di accettazione (verificabili):**
+  - **Dato** una sessione `simplified` con turno `#1` in stato `revealed` e almeno 1 voto **Quando** il Moderatore clicca **"Resetta turno"** **Allora** il backend salva `stats_snapshot_json` sul turno `#1`, mantiene intatti tutti i voti in DB e crea automaticamente `Round 2` (`voting`) impostandolo come turno attivo.
+  - **Dato** una sessione `simplified` con turno ancora `voting` o con 0 voti **Quando** il Moderatore clicca **"Resetta turno"** **Allora** il turno viene resettato in place senza creare turni vuoti né esporre voti non svelati.
+  - **Dato** una stanza con almeno 1 turno archiviato **Quando** un utente (Moderatore o Partecipante) opera nella stanza **Allora** vede un pannello compatto `Storico (N)` chiuso di default nella sidebar destra e un pulsante discreto `Storico (N)` nella toolbar per aprire la modale completa, senza distogliere l'attenzione dal tavolo di gioco.
+  - **Dato** un Amministratore su `/admin` **Quando** apre il dettaglio di una sessione `simplified` **Allora** visualizza tutti i turni archiviati con orario, statistiche e voti individuali dei partecipanti.
+- **Regole di validazione e limiti:** Massimo 200 turni per sessione; per turni in stato `voting`, il payload di stato non espone mai `votes` né `statistics`.
+- **Edge case noti:** Reset ripetuti senza voti o prima dello svelamento non generano record storici superflui.
 
 ---
 

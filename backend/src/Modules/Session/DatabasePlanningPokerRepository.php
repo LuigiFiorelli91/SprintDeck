@@ -76,7 +76,7 @@ final readonly class DatabasePlanningPokerRepository implements PlanningPokerRep
 
             $roundsToInsert = $initialRounds !== []
                 ? $initialRounds
-                : [['title' => $mode === 'complete' ? 'Round 1' : 'Current Round', 'description' => null]];
+                : [['title' => 'Round 1', 'description' => null]];
 
             $insRound = $pdo->prepare(
                 'INSERT INTO rounds (session_id, position, title, description, status)
@@ -249,7 +249,7 @@ final readonly class DatabasePlanningPokerRepository implements PlanningPokerRep
     public function listRounds(int $sessionId): array
     {
         $stmt = $this->database->pdo()->prepare(
-            'SELECT id, session_id, position, title, description, status, accepted_vote, stats_snapshot_json
+            'SELECT id, session_id, position, title, description, status, accepted_vote, stats_snapshot_json, created_at, updated_at
              FROM rounds
              WHERE session_id = :session_id
              ORDER BY position ASC',
@@ -269,7 +269,7 @@ final readonly class DatabasePlanningPokerRepository implements PlanningPokerRep
     public function findRound(int $sessionId, int $roundId): ?array
     {
         $stmt = $this->database->pdo()->prepare(
-            'SELECT id, session_id, position, title, description, status, accepted_vote, stats_snapshot_json
+            'SELECT id, session_id, position, title, description, status, accepted_vote, stats_snapshot_json, created_at, updated_at
              FROM rounds
              WHERE session_id = :session_id AND id = :id
              LIMIT 1',
@@ -451,6 +451,57 @@ final readonly class DatabasePlanningPokerRepository implements PlanningPokerRep
         });
     }
 
+    public function archiveAndAdvanceRound(
+        int $sessionId,
+        int $roundId,
+        array $statsSnapshot,
+        DateTimeImmutable $now,
+    ): array {
+        $nowStr = $now->format('Y-m-d H:i:s.u');
+        $snapshotJson = json_encode($statsSnapshot, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
+
+        return $this->database->transaction(function (PDO $pdo) use ($sessionId, $roundId, $snapshotJson, $nowStr): array {
+            $maxStmt = $pdo->prepare('SELECT COALESCE(MAX(position), 0) FROM rounds WHERE session_id = :session_id FOR UPDATE');
+            $maxStmt->execute(['session_id' => $sessionId]);
+            $nextPos = (int) $maxStmt->fetchColumn() + 1;
+
+            $pdo->prepare(
+                'UPDATE rounds SET stats_snapshot_json = :stats
+                 WHERE id = :id AND session_id = :session_id',
+            )->execute([
+                'stats' => $snapshotJson,
+                'id' => $roundId,
+                'session_id' => $sessionId,
+            ]);
+
+            $ins = $pdo->prepare(
+                'INSERT INTO rounds (session_id, position, title, description, status)
+                 VALUES (:session_id, :position, :title, NULL, :status)',
+            );
+            $ins->execute([
+                'session_id' => $sessionId,
+                'position' => $nextPos,
+                'title' => 'Round ' . $nextPos,
+                'status' => 'voting',
+            ]);
+            $newRoundId = (int) $pdo->lastInsertId();
+
+            $pdo->prepare('UPDATE sessions SET active_round_id = :round_id, last_activity_at = :now WHERE id = :id')
+                ->execute([
+                    'round_id' => $newRoundId,
+                    'now' => $nowStr,
+                    'id' => $sessionId,
+                ]);
+
+            $round = $this->findRound($sessionId, $newRoundId);
+            if ($round === null) {
+                throw new AppException(500, 'INTERNAL_ERROR', 'Failed to load archived next round.');
+            }
+
+            return $round;
+        });
+    }
+
     public function acceptRound(
         int $sessionId,
         int $roundId,
@@ -531,7 +582,7 @@ final readonly class DatabasePlanningPokerRepository implements PlanningPokerRep
 
     /**
      * @param array<mixed, mixed> $row
-     * @return array{id: int, sessionId: int, position: int, title: string, description: string|null, status: string, acceptedVote: string|null, statsSnapshot: array<string, mixed>|null}
+     * @return array{id: int, sessionId: int, position: int, title: string, description: string|null, status: string, acceptedVote: string|null, statsSnapshot: array<string, mixed>|null, createdAt: string, updatedAt: string}
      */
     private function mapRound(array $row): array
     {
@@ -550,6 +601,8 @@ final readonly class DatabasePlanningPokerRepository implements PlanningPokerRep
             'status' => (string) $row['status'],
             'acceptedVote' => $row['accepted_vote'] !== null ? (string) $row['accepted_vote'] : null,
             'statsSnapshot' => $stats,
+            'createdAt' => (string) $row['created_at'],
+            'updatedAt' => (string) $row['updated_at'],
         ];
     }
 }

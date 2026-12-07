@@ -100,6 +100,30 @@ final readonly class RoundService
             throw new AppException(404, 'RESOURCE_NOT_FOUND', 'Round not found.');
         }
 
+        if ($session['mode'] === 'simplified' && $round['status'] === 'revealed') {
+            $votes = $this->repo->listVotesForRound($roundId);
+            if ($votes !== []) {
+                $existingRounds = $this->repo->listRounds($session['id']);
+                if (count($existingRounds) < self::MAX_ROUNDS_PER_SESSION) {
+                    $stats = RoundStatisticsCalculator::calculate($session['deck'], array_values($votes));
+                    $nextRound = $this->repo->archiveAndAdvanceRound(
+                        $session['id'],
+                        $roundId,
+                        $stats,
+                        $this->clock->now(),
+                    );
+                    $this->audit?->record('round.reset', 'moderator', 'participant:' . $moderator['id'], $session['id'], $ipAddress, [
+                        'roundId' => $roundId,
+                        'archived' => true,
+                        'nextRoundId' => $nextRound['id'],
+                    ]);
+                    $this->realtime->publishRoomChanged($session['sessionToken'], 'round_reset');
+
+                    return $this->sessionService->getState($sessionToken, $userToken);
+                }
+            }
+        }
+
         $this->repo->resetRound($session['id'], $roundId, $this->clock->now());
         $this->audit?->record('round.reset', 'moderator', 'participant:' . $moderator['id'], $session['id'], $ipAddress, ['roundId' => $roundId]);
         $this->realtime->publishRoomChanged($session['sessionToken'], 'round_reset');

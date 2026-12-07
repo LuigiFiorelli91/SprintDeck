@@ -546,7 +546,7 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
     ),
     'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Round\\RoundService.php' => 
     array (
-      0 => '4b6b9b112f3ab14ea552360870a79ca49dd476ff',
+      0 => '2e31a12c3986c0952064fef83d0e04f02bf9a4ca',
       1 => 
       array (
         0 => 'sprintdeck\\modules\\round\\roundservice',
@@ -567,7 +567,7 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
     ),
     'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Session\\DatabasePlanningPokerRepository.php' => 
     array (
-      0 => 'f2d7ed81626ba3c12698940b01ebe780a78bbe9b',
+      0 => 'e87d6187562fe6103cf3c3f0b35f8113146c82aa',
       1 => 
       array (
         0 => 'sprintdeck\\modules\\session\\databaseplanningpokerrepository',
@@ -594,10 +594,11 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
         17 => 'sprintdeck\\modules\\session\\checkautorevealonpolling',
         18 => 'sprintdeck\\modules\\session\\revealround',
         19 => 'sprintdeck\\modules\\session\\resetround',
-        20 => 'sprintdeck\\modules\\session\\acceptround',
-        21 => 'sprintdeck\\modules\\session\\evaluateautorevealintx',
-        22 => 'sprintdeck\\modules\\session\\mapparticipant',
-        23 => 'sprintdeck\\modules\\session\\mapround',
+        20 => 'sprintdeck\\modules\\session\\archiveandadvanceround',
+        21 => 'sprintdeck\\modules\\session\\acceptround',
+        22 => 'sprintdeck\\modules\\session\\evaluateautorevealintx',
+        23 => 'sprintdeck\\modules\\session\\mapparticipant',
+        24 => 'sprintdeck\\modules\\session\\mapround',
       ),
       3 => 
       array (
@@ -623,7 +624,7 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
     ),
     'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Session\\PlanningPokerRepositoryInterface.php' => 
     array (
-      0 => 'f1465446d77542c71b953d2131a989fa5788a275',
+      0 => '678551b7d199238133b747729d5a0b7164be007e',
       1 => 
       array (
         0 => 'sprintdeck\\modules\\session\\planningpokerrepositoryinterface',
@@ -649,7 +650,8 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
         16 => 'sprintdeck\\modules\\session\\checkautorevealonpolling',
         17 => 'sprintdeck\\modules\\session\\revealround',
         18 => 'sprintdeck\\modules\\session\\resetround',
-        19 => 'sprintdeck\\modules\\session\\acceptround',
+        19 => 'sprintdeck\\modules\\session\\archiveandadvanceround',
+        20 => 'sprintdeck\\modules\\session\\acceptround',
       ),
       3 => 
       array (
@@ -683,7 +685,7 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
     ),
     'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Session\\SessionService.php' => 
     array (
-      0 => 'a27d22e58f3f3aff603937ed355cbd976241bf50',
+      0 => '8f223454d018f7ef6cbf84b738db310ef4b6bd32',
       1 => 
       array (
         0 => 'sprintdeck\\modules\\session\\sessionservice',
@@ -803,7 +805,7 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
     ),
     'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Admin\\DatabaseAdminRepository.php' => 
     array (
-      0 => '35cf3dfe8a1a5ca83cc6f0fcf14f7ab91d614f0c',
+      0 => '1185f39c4cd53749451fb86216442a87afb1931e',
       1 => 
       array (
         0 => 'sprintdeck\\modules\\admin\\databaseadminrepository',

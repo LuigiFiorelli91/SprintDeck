@@ -128,6 +128,11 @@
       "CONSIDER_SHORT_BREAK": "Quelqu'un a joué ☕ : envisagez une courte pause.",
       "TAKE_A_BREAK": "L'équipe demande une pause ☕.",
       "NO_VOTES": "Aucun vote exprimé pour ce tour."
+    },
+    "history": {
+      "title": "Historique des tours",
+      "button": "Historique ({{count}})",
+      "openModal": "Ouvrir l'historique complet"
     }
   },
   "guide": {
@@ -254,6 +259,7 @@
       "unnamedParticipant": "(sans nom)",
       "emptyParticipants": "Aucun participant enregistré.",
       "roundsTitle": "Tours de vote enregistrés",
+      "activeRoundBadge": "Actif",
       "acceptedCount": "acceptés",
       "emptyRounds": "Aucun tour enregistré.",
       "roundStatus": {

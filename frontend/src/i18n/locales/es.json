@@ -128,6 +128,11 @@
       "CONSIDER_SHORT_BREAK": "Alguien jugó la carta ☕: valorad una breve pausa.",
       "TAKE_A_BREAK": "El equipo solicita una pausa ☕.",
       "NO_VOTES": "No se registraron votos en esta ronda."
+    },
+    "history": {
+      "title": "Historial de rondas",
+      "button": "Historial ({{count}})",
+      "openModal": "Ver historial completo"
     }
   },
   "guide": {
@@ -254,6 +259,7 @@
       "unnamedParticipant": "(sin nombre)",
       "emptyParticipants": "No hay participantes registrados.",
       "roundsTitle": "Rondas de votación guardadas",
+      "activeRoundBadge": "Activa",
       "acceptedCount": "aceptadas",
       "emptyRounds": "No hay rondas guardadas.",
       "roundStatus": {

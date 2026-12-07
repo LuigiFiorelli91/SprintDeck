@@ -123,7 +123,7 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
     ),
     'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Support\\InMemoryPlanningPokerRepository.php' => 
     array (
-      0 => 'ad2e07f492f0887f4db01703c8228b92757b94a1',
+      0 => '775c840995d58195cd6081596129ab4888e8b4c9',
       1 => 
       array (
         0 => 'sprintdeck\\tests\\support\\inmemoryplanningpokerrepository',
@@ -149,8 +149,9 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
         16 => 'sprintdeck\\tests\\support\\checkautorevealonpolling',
         17 => 'sprintdeck\\tests\\support\\revealround',
         18 => 'sprintdeck\\tests\\support\\resetround',
-        19 => 'sprintdeck\\tests\\support\\acceptround',
-        20 => 'sprintdeck\\tests\\support\\evaluateautoreveal',
+        19 => 'sprintdeck\\tests\\support\\archiveandadvanceround',
+        20 => 'sprintdeck\\tests\\support\\acceptround',
+        21 => 'sprintdeck\\tests\\support\\evaluateautoreveal',
       ),
       3 => 
       array (
@@ -176,7 +177,7 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
     ),
     'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\PlanningPokerApiTest.php' => 
     array (
-      0 => '6aabc886661a4e05a1401691ba0a032630853cc3',
+      0 => 'b7cea51227f7e12a3228cbcb2d5af62ff60b4860',
       1 => 
       array (
         0 => 'sprintdeck\\tests\\unit\\planningpokerapitest',
@@ -190,6 +191,7 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
         4 => 'sprintdeck\\tests\\unit\\testfullcompletemodelifecyclevotingautorevealacceptreopenandexport',
         5 => 'sprintdeck\\tests\\unit\\testofflineparticipantdoesnotblockautorevealandbanremovesvote',
         6 => 'sprintdeck\\tests\\unit\\testcrosssessionidorisblockedwith404',
+        7 => 'sprintdeck\\tests\\unit\\testsimplifiedmoderesetarchivesrevealedroundandpreserveshistory',
       ),
       3 => 
       array (

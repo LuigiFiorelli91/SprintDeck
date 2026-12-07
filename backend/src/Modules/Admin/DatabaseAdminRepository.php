@@ -392,6 +392,7 @@ final readonly class DatabaseAdminRepository implements AdminRepositoryInterface
                 'description' => $sRow['description'] !== null ? (string) $sRow['description'] : null,
                 'deckType' => (string) $sRow['deck_type'],
                 'deckConfig' => $deck->toArray(),
+                'activeRoundId' => $sRow['active_round_id'] !== null ? (int) $sRow['active_round_id'] : null,
                 'participantsCount' => count($participants),
                 'onlineParticipantsCount' => $onlineCount,
                 'bannedParticipantsCount' => $bannedCount,

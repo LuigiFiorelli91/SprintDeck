@@ -170,7 +170,7 @@ erDiagram
 - **Chiavi esterne e ON DELETE:** `active_round_id` referenzia logicamente `rounds(id)` (gestito applicativamente in transazione per evitare dipendenza circolare in creazione/cancellazione).
 
 ### 4.2 `rounds`
-- **Descrizione:** Singolo turno / user story di una sessione. In modalità `simplified` esiste 1 solo turno riciclabile; in `complete` da 1 a 200 turni ordinati.
+- **Descrizione:** Singolo turno / user story di una sessione. Sia in modalità `simplified` (dove ogni riavvio di un turno `revealed` con voti archivia il turno e avanza al successivo) sia in `complete` contiene da 1 a 200 turni ordinati per `position`.
 - **Ambito / Modulo (`functional-spec.md`):** Votazione, svelamento, modalità Completa (`FR-005`, `FR-006`, `FR-008`, `FR-009`).
 - **Multi-tenant:** `No (scoped via session_id)`
 - **Strategia cancellazione:** `Hard delete` via `ON DELETE CASCADE` da `sessions`.

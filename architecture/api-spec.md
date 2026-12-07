@@ -269,15 +269,22 @@
         "id": 101,
         "position": 1,
         "title": "US-101 Login OAuth",
+        "description": "Integrazione provider esterno",
         "status": "revealed",
-        "acceptedVote": null
+        "acceptedVote": null,
+        "votesCount": 4,
+        "completedAt": "2026-12-06T21:30:00Z",
+        "statistics": { "...": "RoundStatistics (null se voting)" },
+        "votes": [
+          { "participantId": 12, "displayName": "Luigi", "cardValue": "5" }
+        ]
       }
     ]
   },
   "meta": { "requestId": "uuid" }
 }
 ```
-  - *Nota sicurezza:* quando `activeRound.status === 'voting'`, il campo `vote` di tutti gli altri partecipanti è sempre `null` (mai inviato al client prima dello svelamento); solo `me.myVote` espone il proprio voto.
+  - *Nota sicurezza:* quando un turno ha `status === 'voting'`, il campo `vote` di tutti gli altri partecipanti in `participants[]` è sempre `null`, e nella relativa voce di `rounds[]` i campi `votes` (`[]`), `statistics` (`null`) e `completedAt` (`null`) non espongono mai i voti coperti; solo `me.myVote` espone il proprio voto.
 
 ---
 
@@ -288,7 +295,7 @@
 |---|---|---|---|---|---|
 | `PUT` | `/api/v1/sessions/{sessionToken}/rounds/{roundId}/vote` | Invia o aggiorna il proprio voto (innesca auto-reveal se tutti gli online hanno votato) | `ROLE_MODERATOR`, `ROLE_PARTICIPANT` | `FR-005`, `FR-006` | `60/min` |
 | `POST` | `/api/v1/sessions/{sessionToken}/rounds/{roundId}/reveal` | Gira manualmente le carte del turno attivo | `ROLE_MODERATOR` | `FR-005`, `FR-007` | `30/min` |
-| `POST` | `/api/v1/sessions/{sessionToken}/rounds/{roundId}/reset` | Resetta i voti e riporta il turno in stato `voting` (anche riapertura da `accepted`) | `ROLE_MODERATOR` | `FR-007`, `FR-008` | `30/min` |
+| `POST` | `/api/v1/sessions/{sessionToken}/rounds/{roundId}/reset` | In `complete` resetta i voti e riporta il turno in `voting`; in `simplified` archivia il turno se `revealed` con voti (salvando snapshot statistiche) e crea/attiva il turno successivo `Round N+1` (altrimenti reset in place) | `ROLE_MODERATOR` | `FR-007`, `FR-008`, `FR-016` | `30/min` |
 | `POST` | `/api/v1/sessions/{sessionToken}/rounds` | Aggiunge un nuovo turno in coda (solo `mode = complete`) | `ROLE_MODERATOR` | `FR-008` | `30/min` |
 | `POST` | `/api/v1/sessions/{sessionToken}/rounds/{roundId}/activate` | Seleziona/naviga al turno indicato (avanti/indietro, solo `mode = complete`) | `ROLE_MODERATOR` | `FR-008` | `60/min` |
 | `POST` | `/api/v1/sessions/{sessionToken}/rounds/{roundId}/accept` | Accetta il voto finale del turno (qualsiasi carta del mazzo, solo `mode = complete`) | `ROLE_MODERATOR` | `FR-008` | `30/min` |

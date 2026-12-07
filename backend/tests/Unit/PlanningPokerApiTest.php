@@ -264,4 +264,70 @@ final class PlanningPokerApiTest extends TestCase
         $idor = $this->call('POST', "/api/v1/sessions/{$tokenA}/rounds/{$roundBId}/reveal", null, ['X-User-Token' => $modA]);
         self::assertSame(404, $idor['status']);
     }
+
+    public function testSimplifiedModeResetArchivesRevealedRoundAndPreservesHistory(): void
+    {
+        $create = $this->call('POST', '/api/v1/sessions', [
+            'mode' => 'simplified',
+            'title' => 'Quick Refinement',
+            'moderatorName' => 'Luigi',
+            'deck' => ['type' => 'fibonacci', 'allowZero' => true, 'maxValue' => '21', 'allowQuestion' => true, 'allowCoffee' => true],
+        ]);
+        self::assertSame(201, $create['status']);
+        $sessionToken = (string) $create['body']['data']['sessionToken'];
+        $modToken = (string) $create['body']['data']['userToken'];
+        $round1Id = (int) $create['body']['data']['state']['activeRound']['id'];
+        self::assertSame('Round 1', $create['body']['data']['state']['activeRound']['title']);
+
+        $pToken = '44444444-4444-4444-8444-444444444444';
+        $join = $this->call('POST', "/api/v1/sessions/{$sessionToken}/join", ['displayName' => 'Alice'], ['X-User-Token' => $pToken]);
+        self::assertSame(200, $join['status']);
+
+        // Moderator votes 5; while still voting, rounds[] must NOT leak votes or statistics
+        $voteMod = $this->call('PUT', "/api/v1/sessions/{$sessionToken}/rounds/{$round1Id}/vote", ['cardValue' => '5'], ['X-User-Token' => $modToken]);
+        self::assertSame(200, $voteMod['status']);
+        self::assertSame('voting', $voteMod['body']['data']['activeRound']['status']);
+        self::assertSame([], $voteMod['body']['data']['rounds'][0]['votes']);
+        self::assertNull($voteMod['body']['data']['rounds'][0]['statistics']);
+        self::assertNull($voteMod['body']['data']['rounds'][0]['completedAt']);
+
+        // Participant votes 8 -> triggers auto-reveal
+        $voteP = $this->call('PUT', "/api/v1/sessions/{$sessionToken}/rounds/{$round1Id}/vote", ['cardValue' => '8'], ['X-User-Token' => $pToken]);
+        self::assertSame('revealed', $voteP['body']['data']['activeRound']['status']);
+
+        // Resetting a revealed round with votes archives Round 1 and advances to Round 2
+        $reset1 = $this->call('POST', "/api/v1/sessions/{$sessionToken}/rounds/{$round1Id}/reset", null, ['X-User-Token' => $modToken]);
+        self::assertSame(200, $reset1['status']);
+        $stateAfterReset = $reset1['body']['data'];
+        $round2Id = (int) $stateAfterReset['activeRound']['id'];
+
+        self::assertNotSame($round1Id, $round2Id);
+        self::assertSame(2, $stateAfterReset['activeRound']['position']);
+        self::assertSame('Round 2', $stateAfterReset['activeRound']['title']);
+        self::assertSame('voting', $stateAfterReset['activeRound']['status']);
+        self::assertCount(2, $stateAfterReset['rounds']);
+
+        $archived = $stateAfterReset['rounds'][0];
+        self::assertSame($round1Id, $archived['id']);
+        self::assertSame('revealed', $archived['status']);
+        self::assertSame(2, $archived['votesCount']);
+        self::assertSame(6.5, $archived['statistics']['average']);
+        self::assertNotNull($archived['completedAt']);
+        self::assertCount(2, $archived['votes']);
+
+        // Resetting Round 2 while voting (0 votes) must NOT create a Round 3
+        $resetEmpty = $this->call('POST', "/api/v1/sessions/{$sessionToken}/rounds/{$round2Id}/reset", null, ['X-User-Token' => $modToken]);
+        self::assertSame(200, $resetEmpty['status']);
+        self::assertSame($round2Id, $resetEmpty['body']['data']['activeRound']['id']);
+        self::assertCount(2, $resetEmpty['body']['data']['rounds']);
+
+        // Partial vote before reveal + reset -> resets in place, no Round 3 and no leaked vote
+        $this->call('PUT', "/api/v1/sessions/{$sessionToken}/rounds/{$round2Id}/vote", ['cardValue' => '3'], ['X-User-Token' => $modToken]);
+        $resetBeforeReveal = $this->call('POST', "/api/v1/sessions/{$sessionToken}/rounds/{$round2Id}/reset", null, ['X-User-Token' => $modToken]);
+        self::assertSame(200, $resetBeforeReveal['status']);
+        self::assertSame($round2Id, $resetBeforeReveal['body']['data']['activeRound']['id']);
+        self::assertCount(2, $resetBeforeReveal['body']['data']['rounds']);
+        self::assertSame(0, $resetBeforeReveal['body']['data']['rounds'][1]['votesCount']);
+        self::assertSame([], $resetBeforeReveal['body']['data']['rounds'][1]['votes']);
+    }
 }

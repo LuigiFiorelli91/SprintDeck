@@ -128,6 +128,11 @@
       "CONSIDER_SHORT_BREAK": "Someone played the coffee card ☕: consider a short break.",
       "TAKE_A_BREAK": "The team requested a short break ☕ before continuing.",
       "NO_VOTES": "No votes were cast in this round."
+    },
+    "history": {
+      "title": "Round history",
+      "button": "History ({{count}})",
+      "openModal": "Open full history"
     }
   },
   "guide": {
@@ -254,6 +259,7 @@
       "unnamedParticipant": "(unnamed)",
       "emptyParticipants": "No participants recorded.",
       "roundsTitle": "Saved Voting Rounds",
+      "activeRoundBadge": "Active",
       "acceptedCount": "accepted",
       "emptyRounds": "No saved rounds.",
       "roundStatus": {

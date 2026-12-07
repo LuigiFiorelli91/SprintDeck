@@ -190,16 +190,21 @@ final readonly class SessionService
         }
 
         $participants = $this->repo->listParticipants($session['id']);
-        $votesMap = $activeRound !== null ? $this->repo->listVotesForRound($activeRound['id']) : [];
+        $joined = $me !== null && $me['displayName'] !== '';
+        $votesByRound = $joined ? $this->repo->listVotesForSession($session['id']) : [];
+        $votesMap = $activeRound !== null
+            ? ($joined ? ($votesByRound[$activeRound['id']] ?? []) : $this->repo->listVotesForRound($activeRound['id']))
+            : [];
         $isRevealedOrAccepted = $activeRound !== null && $activeRound['status'] !== 'voting';
         $cutoff = $now->sub(new DateInterval('PT' . $this->config->offlineTimeoutSeconds . 'S'));
 
-        $joined = $me !== null && $me['displayName'] !== '';
+        $participantNames = [];
         $participantsOut = [];
         foreach ($participants as $p) {
             if ($p['displayName'] === '') {
                 continue;
             }
+            $participantNames[$p['id']] = $p['displayName'];
             $lastSeen = $this->parseUtc($p['lastSeenAt']);
             $isOnline = $p['id'] === ($me['id'] ?? -1) || $lastSeen >= $cutoff;
             $hasVoted = isset($votesMap[$p['id']]);
@@ -231,14 +236,44 @@ final readonly class SessionService
             ];
         }
 
-        $roundsSummary = array_map(static fn (array $r): array => [
-            'id' => $r['id'],
-            'position' => $r['position'],
-            'title' => $r['title'],
-            'description' => $r['description'],
-            'status' => $r['status'],
-            'acceptedVote' => $r['acceptedVote'],
-        ], $rounds);
+        $roundsSummary = [];
+        if ($joined) {
+            foreach ($rounds as $r) {
+                $rClosed = $r['status'] !== 'voting';
+                $rVotesRaw = $votesByRound[$r['id']] ?? [];
+                $rStats = null;
+                $rVotesOut = [];
+                $rCompletedAt = null;
+
+                if ($rClosed) {
+                    $rStats = $r['statsSnapshot']
+                        ?? ($rVotesRaw !== []
+                            ? RoundStatisticsCalculator::calculate($session['deck'], array_values($rVotesRaw))
+                            : null);
+                    foreach ($rVotesRaw as $pid => $cardVal) {
+                        $rVotesOut[] = [
+                            'participantId' => $pid,
+                            'displayName' => $participantNames[$pid] ?? ('#' . $pid),
+                            'cardValue' => $cardVal,
+                        ];
+                    }
+                    $rCompletedAt = $this->parseUtc($r['updatedAt'])->format('Y-m-d\TH:i:s\Z');
+                }
+
+                $roundsSummary[] = [
+                    'id' => $r['id'],
+                    'position' => $r['position'],
+                    'title' => $r['title'],
+                    'description' => $r['description'],
+                    'status' => $r['status'],
+                    'acceptedVote' => $r['acceptedVote'],
+                    'votesCount' => count($rVotesRaw),
+                    'completedAt' => $rCompletedAt,
+                    'statistics' => $rStats,
+                    'votes' => $rVotesOut,
+                ];
+            }
+        }
 
         return [
             'session' => [

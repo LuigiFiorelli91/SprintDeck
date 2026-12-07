@@ -137,7 +137,7 @@ PlanningPoker/
 
 ### Milestone 4 — Frontend Design System, Asset `.webp`, Home, Stanza Live, Guida, i18n, Contatti & Admin UI
 - **Obiettivo:** Implementazione completa della SPA React + TypeScript conforme a `design-spec.md`, `architecture-frontend.md` e ai mockup approvati, con carte `.webp` + overlay CSS, 4 lingue (`IT`/`EN`/`ES`/`FR`), Light/Dark mode, Guida integrata, Changelog, Contatti e Dashboard Admin.
-- **Requisiti coperti:** `FR-001`, `FR-002`, `FR-003`, `FR-004`, `FR-005`, `FR-006`, `FR-007`, `FR-008`, `FR-009`, `FR-010`, `FR-011`, `FR-012`, `FR-013`, `FR-014`.
+- **Requisiti coperti:** `FR-001`, `FR-002`, `FR-003`, `FR-004`, `FR-005`, `FR-006`, `FR-007`, `FR-008`, `FR-009`, `FR-010`, `FR-011`, `FR-012`, `FR-013`, `FR-014`, `FR-016` *(aggiunto in `CR-005`)*.
 - **Task:**
   - [x] Creare token CSS Light/Dark (`tokens.css`), script anti-FOUC, componenti Design System core (`Button`, `Input`, `Modal`, `Card`, `Badge`, `Toast`, `DataTable`, `Skeleton`, `EmptyState`) e dizionari i18n completi (`it`, `en`, `es`, `fr`)
   - [x] Generare/ottimizzare gli asset `.webp` delle carte (`card-back.webp`, `card-face-numeric.webp`, `card-face-special.webp`, `card-face-tshirt.webp`) e i logo SVG

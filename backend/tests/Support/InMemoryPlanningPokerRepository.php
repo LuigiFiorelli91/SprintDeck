@@ -20,7 +20,7 @@ final class InMemoryPlanningPokerRepository implements PlanningPokerRepositoryIn
     /** @var array<int, array{id: int, sessionToken: string, mode: string, title: string, description: string|null, deck: DeckConfig, activeRoundId: int|null, lastActivityAt: string, createdAt: string}> */
     private array $sessions = [];
 
-    /** @var array<int, array{id: int, sessionId: int, position: int, title: string, description: string|null, status: string, acceptedVote: string|null, statsSnapshot: array<string, mixed>|null}> */
+    /** @var array<int, array{id: int, sessionId: int, position: int, title: string, description: string|null, status: string, acceptedVote: string|null, statsSnapshot: array<string, mixed>|null, createdAt: string, updatedAt: string}> */
     private array $rounds = [];
 
     /** @var array<int, array{id: int, sessionId: int, userToken: string, displayName: string, role: string, isBanned: bool, lastSeenAt: string}> */
@@ -57,7 +57,7 @@ final class InMemoryPlanningPokerRepository implements PlanningPokerRepositoryIn
 
         $toInsert = $initialRounds !== []
             ? $initialRounds
-            : [['title' => $mode === 'complete' ? 'Round 1' : 'Current Round', 'description' => null]];
+            : [['title' => 'Round 1', 'description' => null]];
 
         $activeRoundId = 0;
         foreach ($toInsert as $idx => $r) {
@@ -71,6 +71,8 @@ final class InMemoryPlanningPokerRepository implements PlanningPokerRepositoryIn
                 'status' => 'voting',
                 'acceptedVote' => null,
                 'statsSnapshot' => null,
+                'createdAt' => $nowStr,
+                'updatedAt' => $nowStr,
             ];
             if ($idx === 0) {
                 $activeRoundId = $rid;
@@ -213,6 +215,7 @@ final class InMemoryPlanningPokerRepository implements PlanningPokerRepositoryIn
         $existing = $this->listRounds($sessionId);
         $nextPos = $existing === [] ? 1 : ($existing[count($existing) - 1]['position'] + 1);
         $rid = $this->nextRoundId++;
+        $nowStr = (new DateTimeImmutable('now', new DateTimeZone('UTC')))->format('Y-m-d H:i:s.u');
         $this->rounds[$rid] = [
             'id' => $rid,
             'sessionId' => $sessionId,
@@ -222,6 +225,8 @@ final class InMemoryPlanningPokerRepository implements PlanningPokerRepositoryIn
             'status' => 'voting',
             'acceptedVote' => null,
             'statsSnapshot' => null,
+            'createdAt' => $nowStr,
+            'updatedAt' => $nowStr,
         ];
 
         return $this->rounds[$rid];
@@ -295,6 +300,7 @@ final class InMemoryPlanningPokerRepository implements PlanningPokerRepositoryIn
     {
         if (isset($this->rounds[$roundId]) && $this->rounds[$roundId]['sessionId'] === $sessionId) {
             $this->rounds[$roundId]['status'] = 'revealed';
+            $this->rounds[$roundId]['updatedAt'] = $now->format('Y-m-d H:i:s.u');
             $this->touchSessionActivity($sessionId, $now);
         }
     }
@@ -306,8 +312,45 @@ final class InMemoryPlanningPokerRepository implements PlanningPokerRepositoryIn
             $this->rounds[$roundId]['status'] = 'voting';
             $this->rounds[$roundId]['acceptedVote'] = null;
             $this->rounds[$roundId]['statsSnapshot'] = null;
+            $this->rounds[$roundId]['updatedAt'] = $now->format('Y-m-d H:i:s.u');
             $this->touchSessionActivity($sessionId, $now);
         }
+    }
+
+    public function archiveAndAdvanceRound(
+        int $sessionId,
+        int $roundId,
+        array $statsSnapshot,
+        DateTimeImmutable $now,
+    ): array {
+        $nowStr = $now->format('Y-m-d H:i:s.u');
+        if (isset($this->rounds[$roundId]) && $this->rounds[$roundId]['sessionId'] === $sessionId) {
+            $this->rounds[$roundId]['statsSnapshot'] = $statsSnapshot;
+            $this->rounds[$roundId]['updatedAt'] = $nowStr;
+        }
+
+        $existing = $this->listRounds($sessionId);
+        $nextPos = $existing === [] ? 1 : ($existing[count($existing) - 1]['position'] + 1);
+        $rid = $this->nextRoundId++;
+        $this->rounds[$rid] = [
+            'id' => $rid,
+            'sessionId' => $sessionId,
+            'position' => $nextPos,
+            'title' => 'Round ' . $nextPos,
+            'description' => null,
+            'status' => 'voting',
+            'acceptedVote' => null,
+            'statsSnapshot' => null,
+            'createdAt' => $nowStr,
+            'updatedAt' => $nowStr,
+        ];
+
+        if (isset($this->sessions[$sessionId])) {
+            $this->sessions[$sessionId]['activeRoundId'] = $rid;
+            $this->sessions[$sessionId]['lastActivityAt'] = $nowStr;
+        }
+
+        return $this->rounds[$rid];
     }
 
     public function acceptRound(
@@ -321,6 +364,7 @@ final class InMemoryPlanningPokerRepository implements PlanningPokerRepositoryIn
             $this->rounds[$roundId]['status'] = 'accepted';
             $this->rounds[$roundId]['acceptedVote'] = $acceptedVote;
             $this->rounds[$roundId]['statsSnapshot'] = $statsSnapshot;
+            $this->rounds[$roundId]['updatedAt'] = $now->format('Y-m-d H:i:s.u');
             $this->touchSessionActivity($sessionId, $now);
         }
     }
