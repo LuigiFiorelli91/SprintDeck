@@ -60,7 +60,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         {toasts.map((toast) => (
           <div
             key={toast.id}
-            className={`px-4 py-3 rounded-[var(--radius-md)] shadow-lg border text-sm font-medium flex items-center justify-between gap-3 ${
+            className={`px-4 py-3 rounded-[var(--radius-md)] shadow-lg border text-sm font-medium flex items-center justify-between gap-3 anim-toast-in ${
               toast.kind === 'error'
                 ? 'bg-[var(--color-status-danger-bg)] text-[var(--color-status-danger)] border-[var(--color-status-danger)]'
                 : toast.kind === 'success'

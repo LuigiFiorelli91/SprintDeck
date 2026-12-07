@@ -1,7 +1,7 @@
 # DESIGN SPEC — Specifica di Design, UI/UX e Design System
 
 - **Stato:** `APPROVATO`
-- **Ultimo aggiornamento:** `2026-12-06`
+- **Ultimo aggiornamento:** `2026-12-07`
 - **Dipendenze:** `request.md`, `functional-spec.md`, `mockup/mockup.md`
 
 ---
@@ -164,9 +164,16 @@ Ogni componente interattivo implementa: `default`, `hover`, `focus-visible` (`ou
 - Skeleton coerenti al caricamento iniziale; banner non invasivo di riconnessione se il polling fallisce temporaneamente; pagine 404, 410 (sessione scaduta) e 403 (bannato) pulite con CTA chiara di ritorno alla Home.
 
 ### 5.4 Motion e Transizioni
-- `duration-fast: 120ms`, `duration-normal: 220ms`, `duration-slow: 350ms` (flip carta).
-- Curva `cubic-bezier(0.16, 1, 0.3, 1)`.
-- Regola obbligatoria `@media (prefers-reduced-motion: reduce)` che disattiva flip 3D e animazioni shimmer.
+- **Principio guida:** animazioni leggere 100% CSS GPU-composited (`transform`, `opacity`), zero librerie JS di animazione, zero ritardi bloccanti sui click.
+- **Token durata:** `--duration-fast: 140ms`, `--duration-normal: 220ms`, `--duration-flip: 320ms` (flip 3D carta).
+- **Curve:** `--ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1)` (ingressi e transizioni), `--ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1)` (micro-pop selezione e badge).
+- **Pattern animati:**
+  - Ingresso nuovi partecipanti nella sidebar (`participant-enter`, solo nuovi ID, senza ri-animare al polling) + dot online con pulse discreto + pop sulla spunta voto (`✓`).
+  - Votazione: hover lift e micro-pop sulla carta selezionata nella mano; `card-deal-in` quando la carta coperta entra sul tavolo.
+  - Reveal: flip 3D reale (`perspective: 800px`, `rotateY(180deg)`, `backface-visibility: hidden`) con micro-stagger (`30ms`/carta, cappato a max `180ms`), seguito da ingresso morbido di statistiche/consiglio e leggero pulse celebrativo su consenso unanime o voto accettato.
+  - Nuovo gioco / cambio turno / reset tavolo: transizioni `page-enter` e `round-enter` (`200ms`).
+  - Modali (backdrop fade + panel zoom/slide-up), toast (slide-in da destra), anteprima carte in Home e preview mazzo nel wizard.
+- **Accessibilità obbligatoria:** `@media (prefers-reduced-motion: reduce)` azzera istantaneamente durate e iterazioni di animazioni e transizioni (`0.01ms`).
 
 ---
 

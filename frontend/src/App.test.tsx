@@ -53,6 +53,23 @@ describe('SprintDeck Frontend M4', () => {
     );
   });
 
+  it('supports 3D flippable PokerCard transition from faceDown to revealed with stagger delay (CR-003)', () => {
+    const { container, rerender } = render(
+      <PokerCard value={null} deckType="fibonacci" faceDown flippable flipDelayMs={60} />,
+    );
+    const inner = container.querySelector('.poker-card-inner');
+    expect(inner).not.toBeNull();
+    expect(inner).toHaveClass('is-facedown');
+    expect(container.querySelector('img')).toHaveAttribute('src', '/assets/cards/card-back.webp');
+
+    rerender(
+      <PokerCard value="13" deckType="fibonacci" faceDown={false} flippable flipDelayMs={60} />,
+    );
+    expect(inner).not.toHaveClass('is-facedown');
+    expect(inner).toHaveStyle({ transitionDelay: '60ms' });
+    expect(screen.getAllByText('13').length).toBeGreaterThan(0);
+  });
+
   it('persists user_token (30d) and session preferences (120d) with reset default (FR-002, FR-003)', () => {
     const t1 = getOrCreateUserToken();
     const t2 = getOrCreateUserToken();

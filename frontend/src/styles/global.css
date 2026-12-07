@@ -22,6 +22,232 @@ body {
   outline-offset: 2px;
 }
 
+/* ==========================================================================
+   Lightweight GPU-composited animations (transform & opacity only)
+   ========================================================================== */
+
+@keyframes sd-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sd-fade-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sd-pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes sd-participant-enter {
+  0% {
+    opacity: 0;
+    transform: translateX(14px) scale(0.96);
+  }
+  70% {
+    opacity: 1;
+    transform: translateX(-2px) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes sd-card-deal-in {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.86) rotate(-3deg);
+  }
+  75% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.02) rotate(0.5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes sd-card-select-pop {
+  0% {
+    transform: translateY(0) scale(0.96);
+  }
+  60% {
+    transform: translateY(-10px) scale(1.04);
+  }
+  100% {
+    transform: translateY(-8px) scale(1);
+  }
+}
+
+@keyframes sd-round-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sd-modal-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sd-modal-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sd-toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(20px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes sd-online-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+
+@keyframes sd-consensus-glow {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-status-success) 45%, transparent);
+  }
+  60% {
+    box-shadow: 0 0 0 8px color-mix(in srgb, var(--color-status-success) 0%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+.anim-page-enter {
+  animation: sd-page-enter var(--duration-normal) var(--ease-out-expo) both;
+}
+
+.anim-fade-slide-up {
+  animation: sd-fade-slide-up var(--duration-normal) var(--ease-out-expo) both;
+}
+
+.anim-pop-in {
+  animation: sd-pop-in 200ms var(--ease-spring) both;
+}
+
+.anim-participant-enter {
+  animation: sd-participant-enter var(--duration-normal) var(--ease-out-expo) both;
+}
+
+.anim-card-deal-in {
+  animation: sd-card-deal-in var(--duration-normal) var(--ease-out-expo) both;
+}
+
+.anim-card-select-pop {
+  animation: sd-card-select-pop 200ms var(--ease-spring) both;
+}
+
+.anim-round-enter {
+  animation: sd-round-enter 200ms var(--ease-out-expo) both;
+}
+
+.anim-modal-backdrop {
+  animation: sd-modal-backdrop-in var(--duration-fast) ease-out both;
+}
+
+.anim-modal-panel {
+  animation: sd-modal-panel-in 200ms var(--ease-out-expo) both;
+}
+
+.anim-toast-in {
+  animation: sd-toast-in 200ms var(--ease-out-expo) both;
+}
+
+.anim-online-pulse {
+  animation: sd-online-pulse 2.6s ease-out infinite;
+}
+
+.anim-consensus-glow {
+  animation: sd-consensus-glow 650ms ease-out 1;
+}
+
+/* 3D PokerCard flip */
+.poker-card-scene {
+  perspective: 800px;
+}
+
+.poker-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform var(--duration-flip) var(--ease-out-expo);
+  will-change: transform;
+}
+
+.poker-card-inner.is-facedown {
+  transform: rotateY(180deg);
+}
+
+.poker-card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.poker-card-face-back {
+  transform: rotateY(180deg);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

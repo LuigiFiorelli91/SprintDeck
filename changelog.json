@@ -1,5 +1,16 @@
 [
   {
+    "version": "1.3.0",
+    "date": "2026-12-07",
+    "title": "CR-003 — Animazioni UI leggere (Partecipanti, Votazioni, Reveal 3D e Transizioni)",
+    "changes": [
+      "Aggiunto motore di animazioni 100% CSS GPU-composited (transform/opacity, 140ms-320ms, zero librerie esterne) con pieno rispetto di prefers-reduced-motion.",
+      "Implementato flip 3D reale su PokerCard con micro-stagger al reveal delle carte (cappato a 180ms) e feedback tattile hover/selezione nella mano.",
+      "Animati ingresso partecipanti nella sidebar (con avatar iniziali e dot online pulsante), spunta voto, carte che atterrano sul tavolo, pannello statistiche/consenso e transizioni di cambio/reset turno.",
+      "Aggiunte micro-animazioni su apertura modali, toast notifiche, anteprima carte in Home e anteprima mazzo/turni nel wizard di creazione sessione."
+    ]
+  },
+  {
     "version": "1.2.0",
     "date": "2026-12-07",
     "title": "CR-002 — Potenziamento Dashboard Admin e Modale Dettagli Sessione",

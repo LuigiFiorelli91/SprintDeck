@@ -20,6 +20,26 @@ import { loadSavedDisplayName, saveDisplayName } from '../../lib/storage';
 import type { Participant, RoomState } from '../../types/api';
 import { PokerCard } from './PokerCard';
 
+const AVATAR_PALETTE = [
+  'bg-indigo-600 text-white',
+  'bg-teal-600 text-white',
+  'bg-sky-600 text-white',
+  'bg-amber-600 text-white',
+  'bg-emerald-600 text-white',
+  'bg-rose-600 text-white',
+] as const;
+
+function getParticipantInitials(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return '?';
+  if (parts.length === 1) return parts[0]!.slice(0, 2).toUpperCase();
+  return `${parts[0]![0] ?? ''}${parts[parts.length - 1]![0] ?? ''}`.toUpperCase();
+}
+
+function getAvatarTone(id: number): string {
+  return AVATAR_PALETTE[Math.abs(id) % AVATAR_PALETTE.length] ?? AVATAR_PALETTE[0];
+}
+
 export function RoomPage() {
   const { sessionToken = '' } = useParams();
   const { t } = useTranslation();
@@ -32,6 +52,7 @@ export function RoomPage() {
   const [addRoundOpen, setAddRoundOpen] = useState(false);
   const [newRoundTitle, setNewRoundTitle] = useState('');
   const [newRoundDesc, setNewRoundDesc] = useState('');
+  const [resetNonce, setResetNonce] = useState(0);
 
   const stateQuery = useQuery({
     queryKey: ['roomState', sessionToken],
@@ -131,7 +152,10 @@ export function RoomPage() {
         undefined,
         { includeRoomToken: true, sessionToken },
       ),
-    onSuccess: syncState,
+    onSuccess: (next) => {
+      setResetNonce((n) => n + 1);
+      syncState(next);
+    },
   });
 
   const acceptMutation = useMutation({
@@ -279,7 +303,7 @@ export function RoomPage() {
   };
 
   return (
-    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-6">
+    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-6 anim-page-enter">
       {stateQuery.isError && (
         <div className="mb-4 p-3 rounded-[var(--radius-md)] bg-[var(--color-status-warning-bg)] text-[var(--color-status-warning)] text-sm flex items-center gap-2">
           <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -354,13 +378,13 @@ export function RoomPage() {
                       type="button"
                       disabled={!isModerator}
                       onClick={() => isModerator && activateRoundMutation.mutate(r.id)}
-                      className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${
+                      className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-all duration-150 anim-pop-in ${
                         isActive
-                          ? 'bg-[var(--color-brand-subtle)] border-[var(--color-brand-primary)] text-[var(--color-brand-primary)] font-semibold'
+                          ? 'bg-[var(--color-brand-subtle)] border-[var(--color-brand-primary)] text-[var(--color-brand-primary)] font-semibold shadow-sm'
                           : isAcc
                             ? 'bg-[var(--color-status-success-bg)] border-[var(--color-status-success)] text-[var(--color-status-success)]'
                             : 'bg-[var(--color-bg-subtle)] border-[var(--color-border-default)] text-[var(--color-text-secondary)]'
-                      } ${isModerator ? 'cursor-pointer' : 'cursor-default'}`}
+                      } ${isModerator ? 'cursor-pointer active:scale-95' : 'cursor-default'}`}
                     >
                       #{r.position} {r.title}
                       {r.acceptedVote ? ` · ${r.acceptedVote}` : ''}
@@ -402,8 +426,9 @@ export function RoomPage() {
 
           {/* Poker Table Area */}
           <section
+            key={`${activeRound?.id ?? 'none'}-${resetNonce}`}
             aria-live="polite"
-            className="p-6 rounded-[var(--radius-xl)] bg-[var(--color-bg-subtle)] border border-dashed border-[var(--color-border-strong)] min-h-[260px] flex flex-col items-center justify-center gap-5"
+            className="p-6 rounded-[var(--radius-xl)] bg-[var(--color-bg-subtle)] border border-dashed border-[var(--color-border-strong)] min-h-[260px] flex flex-col items-center justify-center gap-5 anim-round-enter"
           >
             {activeRound && (
               <div className="text-center max-w-xl">
@@ -420,15 +445,22 @@ export function RoomPage() {
             )}
 
             {votedParticipants.length === 0 ? (
-              <p className="text-sm text-[var(--color-text-secondary)]">{t('room.waitingVotes')}</p>
+              <p className="text-sm text-[var(--color-text-secondary)] anim-fade-slide-up">
+                {t('room.waitingVotes')}
+              </p>
             ) : (
               <div className="flex flex-wrap justify-center gap-4">
-                {votedParticipants.map((p) => (
-                  <div key={p.id} className="flex flex-col items-center gap-1.5">
+                {votedParticipants.map((p, idx) => (
+                  <div
+                    key={`${activeRound?.id ?? 0}-${p.id}`}
+                    className="flex flex-col items-center gap-1.5 anim-card-deal-in"
+                  >
                     <PokerCard
                       value={isRevealed ? p.vote : null}
                       deckType={room.session.deck.type}
                       faceDown={!isRevealed}
+                      flippable
+                      flipDelayMs={Math.min(idx * 30, 180)}
                       size="md"
                     />
                     <span className="text-xs font-medium text-[var(--color-text-primary)]">
@@ -451,7 +483,7 @@ export function RoomPage() {
                     type="button"
                     onClick={() => revealMutation.mutate()}
                     disabled={revealMutation.isPending}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-md)] bg-[var(--color-brand-primary)] hover:bg-[var(--color-brand-primary-hover)] text-white text-sm font-semibold cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-md)] bg-[var(--color-brand-primary)] hover:bg-[var(--color-brand-primary-hover)] text-white text-sm font-semibold cursor-pointer transition-all duration-150 active:scale-[0.98]"
                   >
                     <Eye className="w-4 h-4" aria-hidden="true" />
                     {t('room.revealCards')}
@@ -462,14 +494,14 @@ export function RoomPage() {
                   type="button"
                   onClick={() => resetMutation.mutate()}
                   disabled={resetMutation.isPending}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-bg-surface)] hover:bg-[var(--color-bg-subtle)] text-sm font-medium cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-bg-surface)] hover:bg-[var(--color-bg-subtle)] text-sm font-medium cursor-pointer transition-all duration-150 active:scale-[0.98]"
                 >
                   <RotateCcw className="w-4 h-4" aria-hidden="true" />
                   {activeRound.status === 'accepted' ? t('room.reopenRound') : t('room.resetRound')}
                 </button>
 
                 {room.session.mode === 'complete' && activeRound.status === 'revealed' && (
-                  <div className="inline-flex items-center gap-2">
+                  <div className="inline-flex items-center gap-2 anim-fade-slide-up">
                     <select
                       aria-label={t('room.acceptVote')}
                       value={selectedAcceptVote}
@@ -486,7 +518,7 @@ export function RoomPage() {
                       type="button"
                       onClick={() => acceptMutation.mutate(selectedAcceptVote)}
                       disabled={acceptMutation.isPending || !selectedAcceptVote}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-md)] bg-[var(--color-status-success)] text-white text-sm font-semibold cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-md)] bg-[var(--color-status-success)] text-white text-sm font-semibold cursor-pointer transition-all duration-150 active:scale-[0.98]"
                     >
                       <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
                       {t('room.acceptVote')}
@@ -499,7 +531,16 @@ export function RoomPage() {
 
           {/* Statistics & Discreet Advice */}
           {isRevealed && activeRound?.statistics && (
-            <section className="p-5 rounded-[var(--radius-lg)] bg-[var(--color-bg-surface)] border border-[var(--color-border-default)] space-y-4">
+            <section
+              key={`stats-${activeRound.id}-${activeRound.status}`}
+              style={{ animationDelay: '90ms' }}
+              className={`p-5 rounded-[var(--radius-lg)] bg-[var(--color-bg-surface)] border border-[var(--color-border-default)] space-y-4 anim-fade-slide-up ${
+                activeRound.statistics.adviceCode === 'UNANIMOUS_CONSENSUS' ||
+                activeRound.status === 'accepted'
+                  ? 'anim-consensus-glow border-[var(--color-status-success)]/50'
+                  : ''
+              }`}
+            >
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 {activeRound.statistics.average !== null && (
                   <div className="p-3 rounded-[var(--radius-md)] bg-[var(--color-bg-subtle)] text-center">
@@ -534,7 +575,7 @@ export function RoomPage() {
                   </div>
                 </div>
                 {activeRound.acceptedVote && (
-                  <div className="p-3 rounded-[var(--radius-md)] bg-[var(--color-status-success-bg)] text-center">
+                  <div className="p-3 rounded-[var(--radius-md)] bg-[var(--color-status-success-bg)] text-center anim-pop-in">
                     <div className="text-xs text-[var(--color-status-success)] font-medium">
                       {t('room.stats.accepted')}
                     </div>
@@ -547,7 +588,7 @@ export function RoomPage() {
 
               {activeRound.statistics.adviceCode !== 'UNANIMOUS_CONSENSUS' &&
                 activeRound.statistics.adviceCode !== 'CLOSE_CONSENSUS' && (
-                  <div className="p-3.5 rounded-[var(--radius-md)] bg-[var(--color-status-warning-bg)] border border-[var(--color-status-warning)]/40 text-sm">
+                  <div className="p-3.5 rounded-[var(--radius-md)] bg-[var(--color-status-warning-bg)] border border-[var(--color-status-warning)]/40 text-sm anim-fade-slide-up">
                     <strong className="text-[var(--color-status-warning)]">
                       {t('room.advice.label')}:{' '}
                     </strong>
@@ -592,20 +633,36 @@ export function RoomPage() {
           </div>
 
           <ul className="space-y-2 list-none p-0 m-0">
-            {room.participants.map((p) => (
+            {room.participants.map((p, idx) => (
               <li
                 key={p.id}
-                className={`flex items-center justify-between gap-2 px-3 py-2 rounded-[var(--radius-md)] border border-[var(--color-border-default)] text-sm ${
+                style={{ animationDelay: `${Math.min(idx * 25, 125)}ms` }}
+                className={`flex items-center justify-between gap-2 px-3 py-2 rounded-[var(--radius-md)] border border-[var(--color-border-default)] text-sm transition-opacity duration-200 anim-participant-enter ${
                   p.isOnline ? '' : 'opacity-60'
                 }`}
               >
                 <div className="flex items-center gap-2 min-w-0">
-                  <span
-                    className={`w-2.5 h-2.5 rounded-full shrink-0 ${
-                      p.isOnline ? 'bg-[var(--color-status-success)]' : 'bg-slate-400'
-                    }`}
-                    title={p.isOnline ? t('room.online') : t('room.offline')}
-                  />
+                  <span className="relative inline-flex items-center justify-center shrink-0">
+                    <span
+                      aria-hidden="true"
+                      className={`inline-grid place-items-center w-6 h-6 rounded-full text-[10px] font-bold tracking-tight ${getAvatarTone(p.id)}`}
+                    >
+                      {getParticipantInitials(p.displayName)}
+                    </span>
+                    <span
+                      className={`absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full border-2 border-[var(--color-bg-surface)] ${
+                        p.isOnline ? 'bg-[var(--color-status-success)]' : 'bg-slate-400'
+                      }`}
+                      title={p.isOnline ? t('room.online') : t('room.offline')}
+                    >
+                      {p.isOnline && (
+                        <span
+                          aria-hidden="true"
+                          className="absolute inset-0 rounded-full bg-[var(--color-status-success)] anim-online-pulse"
+                        />
+                      )}
+                    </span>
+                  </span>
                   <span className="truncate font-medium">{p.displayName}</span>
                   {p.role === 'moderator' && (
                     <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[var(--color-brand-subtle)] text-[var(--color-brand-primary)]">
@@ -616,7 +673,10 @@ export function RoomPage() {
 
                 <div className="flex items-center gap-2 shrink-0">
                   {p.hasVoted ? (
-                    <span className="inline-flex items-center gap-1 text-xs font-mono font-bold text-[var(--color-status-success)]">
+                    <span
+                      key={`voted-${activeRound?.id ?? 0}-${p.id}-${isRevealed ? 'rev' : 'cov'}`}
+                      className="inline-flex items-center gap-1 text-xs font-mono font-bold text-[var(--color-status-success)] anim-pop-in"
+                    >
                       <Check className="w-3.5 h-3.5" aria-hidden="true" />
                       {isRevealed && p.vote ? (p.vote === 'coffee' ? '☕' : p.vote) : ''}
                     </span>
@@ -629,7 +689,7 @@ export function RoomPage() {
                       type="button"
                       onClick={() => setBanTarget(p)}
                       aria-label={`${t('room.ban')} ${p.displayName}`}
-                      className="p-1 text-[var(--color-status-danger)] hover:bg-[var(--color-status-danger-bg)] rounded cursor-pointer"
+                      className="p-1 text-[var(--color-status-danger)] hover:bg-[var(--color-status-danger-bg)] rounded cursor-pointer transition-colors"
                     >
                       <UserX className="w-3.5 h-3.5" aria-hidden="true" />
                     </button>

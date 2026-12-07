@@ -19,6 +19,7 @@
 
 | ID | Data | Track | Versione | Titolo / Sintesi | Piano persistito | File `architecture/` aggiornati | Stato / Commit |
 |---|---|---|---|---|---|---|---|
+| `CR-003` | `2026-12-07` | `COMPLEX` | `1.3.0` | Animazioni UI leggere 100% CSS (ingresso partecipanti con avatar/dot online, carte al tavolo, flip 3D al reveal con micro-stagger, transizioni nuovo gioco/turno/reset, modali, toast, Home e wizard) | [`CR-003-ui-animations.md`](./CR-003-ui-animations.md) | `design-spec.md` | `DONE (v1.3.0)` |
 | `CR-002` | `2026-12-07` | `COMPLEX` | `1.2.0` | Potenziamento Dashboard Admin (KPI estesi, breakdown modalità/mazzi, sessioni recenti, filtri tabella) + Modale Dettagli Sessione (descrizione, partecipanti con IP/voti, turni salvati) + migrazione `000002` | [`CR-002-admin-dashboard-enhancements.md`](./CR-002-admin-dashboard-enhancements.md) | `functional-spec.md`, `database-schema.md`, `api-spec.md`, `security.md`, `architecture-frontend.md` | `DONE (v1.2.0)` |
 | `CHG-004` | `2026-12-07` | `SMALL` | `1.1.2` | Crediti autore Luigi Fiorelli con link `luigifiorelli.it` nel footer e pagina Contatti; rimosso riferimento MIT dal footer | `—` | `—` | `DONE (v1.1.2)` |
 | `CHG-003` | `2026-12-07` | `SMALL` | `1.1.1` | Aggiunta creazione database (`CREATE DATABASE IF NOT EXISTS` + `USE`) in `000001_init_schema.up.sql` e `migrate.php` | `—` | `—` | `DONE (v1.1.1)` |

@@ -2,9 +2,9 @@
 
 - **ID:** `CR-003`
 - **Track:** `COMPLEX` *(motivo: modifica trasversale su > 4 file frontend + estensione specifica `design-spec.md` Sezione 5.4)*
-- **Stato:** `PROPOSTA`
+- **Stato:** `COMPLETATA`
 - **Data creazione:** `2026-12-07`
-- **Data completamento:** `—`
+- **Data completamento:** `2026-12-07`
 - **Tipo bump versione previsto:** `MINOR` (`1.2.0` → `1.3.0`)
 
 ---
@@ -65,10 +65,10 @@
 
 ## 3. Piano di Implementazione e Verifica
 
-- [ ] **Step 1 — Aggiornamento specifica SSOT:** aggiornare `architecture/design-spec.md` (Sezione 5.4 Motion e Transizioni).
-- [ ] **Step 2 — Motore CSS Motion (`tokens.css`, `global.css`):** aggiungere token motion, keyframes GPU-composited e classi utility rispettose di `prefers-reduced-motion`.
-- [ ] **Step 3 — `PokerCard.tsx` con Flip 3D reale:** implementare struttura 3D a doppia faccia (fronte + dorso) con `rotateY(180deg)`, hover lift, active press, micro-stagger opzionale (`flipDelayMs`) e animazione selezione.
-- [ ] **Step 4 — Animazioni Stanza Live (`RoomPage.tsx`):** animare ingresso nuovi partecipanti (tracking ID), avatar iniziali + dot online, spunta voto, carte sul tavolo (`card-deal-in`), reveal 3D con micro-stagger, statistiche/consiglio, consenso/voto accettato e transizioni nuovo turno/reset.
-- [ ] **Step 5 — Animazioni App-Wide (`Modal.tsx`, `AppContext.tsx`, `HomePage.tsx`, `CreateSessionPage.tsx`):** animare apertura modali, toast, hero/anteprima carte in Home e anteprima mazzo/turni nel wizard di creazione.
-- [ ] **Step 6 — Test & Verifica Meccanica:** aggiornare/aggiungere test Vitest (`App.test.tsx`), eseguire `npm run lint`, `npm run format:check`, `npm run typecheck`, `npm run test:unit`, `npm run build` e `python harness/scripts/validate_harness.py --mode all --require-approved`.
-- [ ] **Step 7 — Chiusura & Versioning:** bump versione a `1.3.0` (`VERSION`, `changelog.json`, `frontend/package.json`), aggiornare `architecture/state/progress.md`, marcare questo piano `COMPLETATA` e registrare la voce in `architecture/changes/HISTORY.md`.
+- [x] **Step 1 — Aggiornamento specifica SSOT:** aggiornare `architecture/design-spec.md` (Sezione 5.4 Motion e Transizioni).
+- [x] **Step 2 — Motore CSS Motion (`tokens.css`, `global.css`):** aggiungere token motion, keyframes GPU-composited e classi utility rispettose di `prefers-reduced-motion`.
+- [x] **Step 3 — `PokerCard.tsx` con Flip 3D reale:** implementare struttura 3D a doppia faccia (fronte + dorso) con `rotateY(180deg)`, hover lift, active press, micro-stagger opzionale (`flipDelayMs`) e animazione selezione.
+- [x] **Step 4 — Animazioni Stanza Live (`RoomPage.tsx`):** animare ingresso nuovi partecipanti (tracking ID), avatar iniziali + dot online, spunta voto, carte sul tavolo (`card-deal-in`), reveal 3D con micro-stagger, statistiche/consiglio, consenso/voto accettato e transizioni nuovo turno/reset.
+- [x] **Step 5 — Animazioni App-Wide (`Modal.tsx`, `AppContext.tsx`, `HomePage.tsx`, `CreateSessionPage.tsx`):** animare apertura modali, toast, hero/anteprima carte in Home e anteprima mazzo/turni nel wizard di creazione.
+- [x] **Step 6 — Test & Verifica Meccanica:** aggiornare/aggiungere test Vitest (`App.test.tsx`), eseguire `npm run lint`, `npm run format:check`, `npm run typecheck`, `npm run test:unit`, `npm run build` e `python harness/scripts/validate_harness.py --mode all --require-approved`.
+- [x] **Step 7 — Chiusura & Versioning:** bump versione a `1.3.0` (`VERSION`, `changelog.json`), aggiornare `architecture/state/progress.md`, marcare questo piano `COMPLETATA` e registrare la voce in `architecture/changes/HISTORY.md`.
