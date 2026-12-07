@@ -16,6 +16,7 @@ TARGET_DIR="/var/www/luigifiorelli.it/app/sprintdeck"
 BASE_PATH="/app/sprintdeck"
 PUBLIC_BASE_URL="https://luigifiorelli.it/app/sprintdeck"
 CORS_ORIGIN="https://luigifiorelli.it"
+CORS_WWW_ORIGIN="https://www.luigifiorelli.it"
 WEB_USER="${WEB_USER:-www-data}"
 CENTRIFUGO_VERSION="${CENTRIFUGO_VERSION:-6.2.1}"
 CENTRIFUGO_CONFIG="/etc/centrifugo/config.json"
@@ -78,13 +79,106 @@ is_centrifugo_present() {
   return 1
 }
 
+ensure_centrifugo_config_and_service() {
+  if [[ "${SKIP_CENTRIFUGO}" -eq 1 || ${EUID} -ne 0 ]]; then
+    return 0
+  fi
+
+  if ! id centrifugo >/dev/null 2>&1; then
+    useradd --system --no-create-home --shell /usr/sbin/nologin centrifugo || true
+  fi
+
+  if [[ -d /etc/centrifugo ]]; then
+    chown root:centrifugo /etc/centrifugo 2>/dev/null || true
+    chmod 0750 /etc/centrifugo || true
+  fi
+
+  local cfg_action="UNCHANGED"
+  if [[ -f "${CENTRIFUGO_CONFIG}" ]]; then
+    cfg_action="$(php -r '
+      $cfgPath = $argv[1];
+      $originsToEnsure = [$argv[2], $argv[3]];
+      $raw = file_get_contents($cfgPath);
+      $data = json_decode((string) $raw, true);
+      if (!is_array($data)) {
+        echo "INVALID";
+        exit(0);
+      }
+
+      $originsChanged = false;
+      $nsChanged = false;
+
+      if (!isset($data["client"]) || !is_array($data["client"])) {
+        $data["client"] = [];
+      }
+      if (!isset($data["client"]["allowed_origins"]) || !is_array($data["client"]["allowed_origins"])) {
+        $data["client"]["allowed_origins"] = [];
+      }
+      foreach ($originsToEnsure as $origin) {
+        if ($origin !== "" && !in_array($origin, $data["client"]["allowed_origins"], true)) {
+          $data["client"]["allowed_origins"][] = $origin;
+          $originsChanged = true;
+        }
+      }
+
+      if (!isset($data["channel"]) || !is_array($data["channel"])) {
+        $data["channel"] = [];
+      }
+      if (!isset($data["channel"]["namespaces"]) || !is_array($data["channel"]["namespaces"])) {
+        $data["channel"]["namespaces"] = [];
+      }
+      $hasSprintdeck = false;
+      foreach ($data["channel"]["namespaces"] as $ns) {
+        if (is_array($ns) && ($ns["name"] ?? null) === "sprintdeck") {
+          $hasSprintdeck = true;
+          break;
+        }
+      }
+      if (!$hasSprintdeck) {
+        $data["channel"]["namespaces"][] = [
+          "name" => "sprintdeck",
+          "allow_subscribe_for_client" => false,
+        ];
+        $nsChanged = true;
+      }
+
+      if ($originsChanged || $nsChanged) {
+        file_put_contents($cfgPath, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . "\n");
+      }
+
+      if ($originsChanged) {
+        echo "RESTART";
+      } elseif ($nsChanged) {
+        echo "RELOAD";
+      } else {
+        echo "UNCHANGED";
+      }
+    ' "${CENTRIFUGO_CONFIG}" "${CORS_ORIGIN}" "${CORS_WWW_ORIGIN}" 2>/dev/null || echo "UNCHANGED")"
+
+    chown root:centrifugo "${CENTRIFUGO_CONFIG}" 2>/dev/null || true
+    chmod 0640 "${CENTRIFUGO_CONFIG}" || true
+  fi
+
+  if command -v systemctl >/dev/null 2>&1 && systemctl list-unit-files 2>/dev/null | grep -q '^centrifugo\.service'; then
+    if ! systemctl is-enabled --quiet centrifugo 2>/dev/null || ! systemctl is-active --quiet centrifugo 2>/dev/null; then
+      systemctl enable --now centrifugo || true
+      echo "==> Centrifugo service enabled and started."
+    elif [[ "${cfg_action}" == "RESTART" ]]; then
+      systemctl restart centrifugo || true
+      echo "==> Centrifugo config updated (allowed_origins/namespace) and service restarted."
+    elif [[ "${cfg_action}" == "RELOAD" ]]; then
+      systemctl reload centrifugo || true
+      echo "==> Centrifugo config updated (namespace sprintdeck) and service reloaded."
+    else
+      echo "==> Centrifugo already installed, configured, and active (no changes needed)."
+    fi
+  fi
+}
+
 ensure_centrifugo_installed() {
   if is_centrifugo_present; then
-    echo "==> Existing Centrifugo installation detected: leaving binary, service, and ${CENTRIFUGO_CONFIG} untouched."
-    if [[ -f "${CENTRIFUGO_CONFIG}" ]] && ! grep -q '"sprintdeck"' "${CENTRIFUGO_CONFIG}" 2>/dev/null; then
-      echo "    Note: verify that namespace \"sprintdeck\" is configured in ${CENTRIFUGO_CONFIG}"
-      echo "    (see infra/system-setup/centrifugo-config.json.example) and reload centrifugo if needed."
-    fi
+    echo "==> Existing Centrifugo installation detected: verifying namespace, origins, permissions, and service..."
+    ensure_centrifugo_config_and_service
     return 0
   fi
 
@@ -193,12 +287,13 @@ ensure_centrifugo_installed() {
     php -r '
       $cfgPath = $argv[1];
       $corsOrigin = $argv[2];
+      $corsWwwOrigin = $argv[3];
       $config = [
         "client" => [
           "token" => [
             "hmac_secret_key" => bin2hex(random_bytes(32)),
           ],
-          "allowed_origins" => [$corsOrigin],
+          "allowed_origins" => [$corsOrigin, $corsWwwOrigin],
         ],
         "http_api" => [
           "key" => bin2hex(random_bytes(32)),
@@ -220,7 +315,7 @@ ensure_centrifugo_installed() {
         ],
       ];
       file_put_contents($cfgPath, json_encode($config, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . "\n");
-    ' "${CENTRIFUGO_CONFIG}" "${CORS_ORIGIN}"
+    ' "${CENTRIFUGO_CONFIG}" "${CORS_ORIGIN}" "${CORS_WWW_ORIGIN}"
     chown root:centrifugo "${CENTRIFUGO_CONFIG}" 2>/dev/null || true
     chmod 0640 "${CENTRIFUGO_CONFIG}"
   fi
@@ -310,14 +405,15 @@ elif [[ ! -f "${CONFIG_FILE}" ]]; then
     $basePath = $argv[2];
     $baseUrl = $argv[3];
     $corsOrigin = $argv[4];
-    $centrifugoCfgPath = $argv[5];
+    $corsWwwOrigin = $argv[5];
+    $centrifugoCfgPath = $argv[6];
     $pass = bin2hex(random_bytes(16));
     $hash = password_hash($pass, PASSWORD_ARGON2ID, ["memory_cost" => 65536, "time_cost" => 4, "threads" => 1]);
     $data = json_decode(file_get_contents($cfgPath), true, 16, JSON_THROW_ON_ERROR);
     $data["app"]["env"] = "production";
     $data["app"]["base_path"] = $basePath;
     $data["app"]["base_url"] = $baseUrl;
-    $data["security"]["cors_allowed_origins"] = [$corsOrigin];
+    $data["security"]["cors_allowed_origins"] = [$corsOrigin, $corsWwwOrigin];
     $data["security"]["cookie_secure"] = true;
     $data["admin"]["password_hash"] = $hash;
     if (is_file($centrifugoCfgPath) && is_readable($centrifugoCfgPath)) {
@@ -338,7 +434,7 @@ elif [[ ! -f "${CONFIG_FILE}" ]]; then
     }
     file_put_contents($cfgPath, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . "\n");
     echo $pass;
-  ' "${CONFIG_FILE}" "${BASE_PATH}" "${PUBLIC_BASE_URL}" "${CORS_ORIGIN}" "${CENTRIFUGO_CONFIG}")"
+  ' "${CONFIG_FILE}" "${BASE_PATH}" "${PUBLIC_BASE_URL}" "${CORS_ORIGIN}" "${CORS_WWW_ORIGIN}" "${CENTRIFUGO_CONFIG}")"
 
   echo "========================================================================"
   echo " FIRST-TIME INSTALLATION: backend/config/config.json created from template"
@@ -348,6 +444,75 @@ elif [[ ! -f "${CONFIG_FILE}" ]]; then
   echo " Next: edit ${CONFIG_FILE} with your MariaDB and SMTP settings,"
   echo " then run: php ${TARGET_DIR}/backend/bin/migrate.php up"
   echo "========================================================================"
+fi
+
+# Idempotently enable Centrifugo realtime in existing SprintDeck config.json if not yet configured
+if [[ "${SKIP_CENTRIFUGO}" -eq 0 && -f "${CONFIG_FILE}" && -f "${CENTRIFUGO_CONFIG}" && -r "${CENTRIFUGO_CONFIG}" ]]; then
+  RT_STATUS="$(php -r '
+    $cfgPath = $argv[1];
+    $cPath = $argv[2];
+    $corsOrigin = $argv[3];
+    $corsWwwOrigin = $argv[4];
+
+    $s = json_decode((string) file_get_contents($cfgPath), true);
+    $c = json_decode((string) file_get_contents($cPath), true);
+    if (!is_array($s) || !is_array($c)) {
+      echo "SKIP";
+      exit(0);
+    }
+
+    $changed = false;
+    $rt = $s["realtime"] ?? null;
+    $alreadyEnabled = is_array($rt)
+      && (($rt["driver"] ?? "") === "centrifugo")
+      && is_string($rt["api_key"] ?? null) && $rt["api_key"] !== ""
+      && is_string($rt["token_hmac_secret"] ?? null) && $rt["token_hmac_secret"] !== "";
+
+    if (!$alreadyEnabled) {
+      $apiKey = $c["http_api"]["key"] ?? "";
+      $hmacSecret = $c["client"]["token"]["hmac_secret_key"] ?? "";
+      if (is_string($apiKey) && $apiKey !== "" && is_string($hmacSecret) && $hmacSecret !== "") {
+        $s["realtime"] = [
+          "driver" => "centrifugo",
+          "api_url" => "http://127.0.0.1:8000/api",
+          "api_key" => $apiKey,
+          "token_hmac_secret" => $hmacSecret,
+          "public_ws_url" => "/realtime/connection/websocket",
+          "channel_namespace" => "sprintdeck",
+          "timeout_seconds" => 1.5,
+        ];
+        $changed = true;
+      }
+    }
+
+    if (isset($s["security"]["cors_allowed_origins"]) && is_array($s["security"]["cors_allowed_origins"])) {
+      if (in_array($corsOrigin, $s["security"]["cors_allowed_origins"], true)
+        && !in_array($corsWwwOrigin, $s["security"]["cors_allowed_origins"], true)) {
+        $s["security"]["cors_allowed_origins"][] = $corsWwwOrigin;
+        $changed = true;
+      }
+    }
+
+    if ($changed) {
+      @copy($cfgPath, $cfgPath . ".bak." . gmdate("YmdHis"));
+      file_put_contents($cfgPath, json_encode($s, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . "\n");
+      echo $alreadyEnabled ? "CORS_UPDATED" : "ENABLED";
+    } else {
+      echo $alreadyEnabled ? "ALREADY_ENABLED" : "SKIP";
+    }
+  ' "${CONFIG_FILE}" "${CENTRIFUGO_CONFIG}" "${CORS_ORIGIN}" "${CORS_WWW_ORIGIN}" 2>/dev/null || echo "SKIP")"
+
+  case "${RT_STATUS}" in
+    ENABLED)
+      echo "==> Enabled Centrifugo real-time push in ${CONFIG_FILE} (backup created)."
+      ;;
+    CORS_UPDATED)
+      echo "==> Added ${CORS_WWW_ORIGIN} to security.cors_allowed_origins in ${CONFIG_FILE}."
+      ;;
+    ALREADY_ENABLED)
+      echo "==> Centrifugo real-time push already enabled in ${CONFIG_FILE}."
+      ;;
+  esac
 fi
 
 mkdir -p "${TARGET_DIR}/backend/logs"
@@ -385,8 +550,14 @@ if is_centrifugo_present; then
     echo " Centrifugo is started (sudo systemctl start centrifugo)." >&2
     echo "========================================================================" >&2
   else
-    echo "==> Centrifugo reminder: ensure the shared /realtime/ Nginx location is configured once"
-    echo "    (see infra/system-setup/nginx-centrifugo.conf.example)."
+    if command -v nginx >/dev/null 2>&1 && grep -Rqs "/realtime/" /etc/nginx/sites-enabled/ /etc/nginx/conf.d/ 2>/dev/null; then
+      echo "==> Shared Nginx /realtime/ proxy detected: Centrifugo real-time push is ready."
+    else
+      echo "========================================================================" >&2
+      echo " [WARNING] Centrifugo is active, but no /realtime/ location was detected in Nginx." >&2
+      echo " Configure the shared /realtime/ Nginx proxy once (see infra/system-setup/nginx-centrifugo.conf.example)." >&2
+      echo "========================================================================" >&2
+    fi
   fi
 else
   echo "========================================================================" >&2

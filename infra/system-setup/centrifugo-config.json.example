@@ -4,7 +4,8 @@
       "hmac_secret_key": "REPLACE_WITH_64_HEX_RANDOM_SECRET"
     },
     "allowed_origins": [
-      "https://luigifiorelli.it"
+      "https://luigifiorelli.it",
+      "https://www.luigifiorelli.it"
     ]
   },
   "http_api": {
