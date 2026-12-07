@@ -66,6 +66,32 @@ final readonly class SessionController
     /**
      * @param array<string, string> $args
      */
+    public function realtimeToken(ServerRequestInterface $request, ResponseInterface $response, array $args): ResponseInterface
+    {
+        $sessionToken = $args['sessionToken'] ?? '';
+        $userToken = $this->requireUserToken($request);
+
+        $tokenPayload = $this->sessionService->issueRealtimeToken($sessionToken, $userToken);
+
+        return JsonResponder::ok($request, $response, $tokenPayload, 200);
+    }
+
+    /**
+     * @param array<string, string> $args
+     */
+    public function heartbeat(ServerRequestInterface $request, ResponseInterface $response, array $args): ResponseInterface
+    {
+        $sessionToken = $args['sessionToken'] ?? '';
+        $userToken = $this->requireUserToken($request);
+
+        $result = $this->sessionService->heartbeat($sessionToken, $userToken);
+
+        return JsonResponder::ok($request, $response, $result, 200);
+    }
+
+    /**
+     * @param array<string, string> $args
+     */
     public function ban(ServerRequestInterface $request, ResponseInterface $response, array $args): ResponseInterface
     {
         $sessionToken = $args['sessionToken'] ?? '';

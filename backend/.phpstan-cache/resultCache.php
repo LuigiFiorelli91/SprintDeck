@@ -1,7 +1,7 @@
 <?php declare(strict_types = 1);
 
 return [
-	'lastFullAnalysisTime' => 1796592714,
+	'lastFullAnalysisTime' => 1796655398,
 	'meta' => array (
   'cacheVersion' => 'v12-linesToIgnore',
   'phpstanVersion' => '1.12.34',
@@ -1085,21 +1085,400 @@ return [
 	'locallyIgnoredErrorsCallback' => static function (): array { return array (
 ); },
 	'linesToIgnore' => array (
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\AppFactory.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\ClockInterface.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\Database.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\Exception\\AppException.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\JsonResponder.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\LoggerFactory.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\Middleware\\CorsMiddleware.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\Middleware\\ErrorHandlerMiddleware.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\Middleware\\JsonBodyLimitMiddleware.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\Middleware\\RequestIdMiddleware.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\Middleware\\SecurityHeadersMiddleware.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\MigrationRunner.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\Security\\CsvSanitizer.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\Security\\DatabaseRateLimiter.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\Security\\InputSanitizer.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\Security\\RateLimiterInterface.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\SystemClock.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Config\\AppConfig.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Config\\VersionProvider.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Integrations\\Mail\\MailerInterface.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Integrations\\Mail\\PhpMailerAdapter.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Integrations\\Realtime\\CentrifugoPublisher.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Integrations\\Realtime\\CentrifugoTokenGenerator.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Integrations\\Realtime\\NullRealtimePublisher.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Integrations\\Realtime\\RealtimePublisherInterface.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Admin\\AdminAuthController.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Admin\\AdminAuthMiddleware.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Admin\\AdminAuthService.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Admin\\AdminDashboardController.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Admin\\AdminRepositoryInterface.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Admin\\AdminSessionRepositoryInterface.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Admin\\DatabaseAdminRepository.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Admin\\DatabaseAdminSessionRepository.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Audit\\AuditRepository.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Contact\\ContactController.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Contact\\ContactRepositoryInterface.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Contact\\ContactService.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Contact\\DatabaseContactRepository.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Deck\\DeckBuilder.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Deck\\DeckConfig.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Round\\RoundController.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Round\\RoundService.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Session\\DatabasePlanningPokerRepository.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Session\\ExportService.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Session\\PlanningPokerRepositoryInterface.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Session\\SessionController.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Session\\SessionService.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Stats\\RoundStatisticsCalculator.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\System\\ChangelogController.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\System\\HealthController.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\System\\PublicConfigController.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Support\\InMemoryPlanningPokerRepository.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\AdminAuthTest.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\AppConfigTest.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\ContactAndAdminApiTest.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\CsvSanitizerTest.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\DeckBuilderTest.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\InputSanitizerTest.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\MigrationSchemaTest.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\PlanningPokerApiTest.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\RealtimeCentrifugoTest.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\RoundStatisticsCalculatorTest.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\SystemEndpointsTest.php' => 
+  array (
+  ),
 ),
 	'unmatchedLineIgnores' => array (
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\AppFactory.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\ClockInterface.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\Database.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\Exception\\AppException.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\JsonResponder.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\LoggerFactory.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\Middleware\\CorsMiddleware.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\Middleware\\ErrorHandlerMiddleware.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\Middleware\\JsonBodyLimitMiddleware.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\Middleware\\RequestIdMiddleware.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\Middleware\\SecurityHeadersMiddleware.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\MigrationRunner.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\Security\\CsvSanitizer.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\Security\\DatabaseRateLimiter.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\Security\\InputSanitizer.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\Security\\RateLimiterInterface.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\SystemClock.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Config\\AppConfig.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Config\\VersionProvider.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Integrations\\Mail\\MailerInterface.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Integrations\\Mail\\PhpMailerAdapter.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Integrations\\Realtime\\CentrifugoPublisher.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Integrations\\Realtime\\CentrifugoTokenGenerator.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Integrations\\Realtime\\NullRealtimePublisher.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Integrations\\Realtime\\RealtimePublisherInterface.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Admin\\AdminAuthController.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Admin\\AdminAuthMiddleware.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Admin\\AdminAuthService.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Admin\\AdminDashboardController.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Admin\\AdminRepositoryInterface.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Admin\\AdminSessionRepositoryInterface.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Admin\\DatabaseAdminRepository.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Admin\\DatabaseAdminSessionRepository.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Audit\\AuditRepository.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Contact\\ContactController.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Contact\\ContactRepositoryInterface.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Contact\\ContactService.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Contact\\DatabaseContactRepository.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Deck\\DeckBuilder.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Deck\\DeckConfig.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Round\\RoundController.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Round\\RoundService.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Session\\DatabasePlanningPokerRepository.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Session\\ExportService.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Session\\PlanningPokerRepositoryInterface.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Session\\SessionController.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Session\\SessionService.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Stats\\RoundStatisticsCalculator.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\System\\ChangelogController.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\System\\HealthController.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\System\\PublicConfigController.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Support\\InMemoryPlanningPokerRepository.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\AdminAuthTest.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\AppConfigTest.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\ContactAndAdminApiTest.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\CsvSanitizerTest.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\DeckBuilderTest.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\InputSanitizerTest.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\MigrationSchemaTest.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\PlanningPokerApiTest.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\RealtimeCentrifugoTest.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\RoundStatisticsCalculatorTest.php' => 
+  array (
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\SystemEndpointsTest.php' => 
+  array (
+  ),
 ),
 	'collectedDataCallback' => static function (): array { return array (
 ); },
 	'dependencies' => array (
   'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\AppFactory.php' => 
   array (
-    'fileHash' => '1be67b196efab2ff6b34f5cc9beaa88c6e2e65c2',
+    'fileHash' => 'cc19d1da4c35d4f8a41849756f2e55776489f446',
     'dependentFiles' => 
     array (
       0 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\AdminAuthTest.php',
       1 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\ContactAndAdminApiTest.php',
       2 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\PlanningPokerApiTest.php',
-      3 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\SystemEndpointsTest.php',
+      3 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\RealtimeCentrifugoTest.php',
+      4 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\SystemEndpointsTest.php',
     ),
   ),
   'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\ClockInterface.php' => 
@@ -1117,6 +1496,7 @@ return [
       7 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\AdminAuthTest.php',
       8 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\ContactAndAdminApiTest.php',
       9 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\PlanningPokerApiTest.php',
+      10 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\RealtimeCentrifugoTest.php',
     ),
   ),
   'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\Database.php' => 
@@ -1290,7 +1670,7 @@ return [
   ),
   'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Config\\AppConfig.php' => 
   array (
-    'fileHash' => '82405253e10f1a83382ec2d74a330af956d034db',
+    'fileHash' => '92bfab18d77faa4be790062a0dd9a6cc4ce1be32',
     'dependentFiles' => 
     array (
       0 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\AppFactory.php',
@@ -1298,17 +1678,19 @@ return [
       2 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\Middleware\\CorsMiddleware.php',
       3 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\Middleware\\SecurityHeadersMiddleware.php',
       4 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Integrations\\Mail\\PhpMailerAdapter.php',
-      5 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Admin\\AdminAuthController.php',
-      6 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Admin\\AdminAuthService.php',
-      7 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Admin\\AdminDashboardController.php',
-      8 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Round\\RoundService.php',
-      9 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Session\\SessionService.php',
-      10 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\System\\PublicConfigController.php',
-      11 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\AdminAuthTest.php',
-      12 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\AppConfigTest.php',
-      13 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\ContactAndAdminApiTest.php',
-      14 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\PlanningPokerApiTest.php',
-      15 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\SystemEndpointsTest.php',
+      5 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Integrations\\Realtime\\CentrifugoPublisher.php',
+      6 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Admin\\AdminAuthController.php',
+      7 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Admin\\AdminAuthService.php',
+      8 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Admin\\AdminDashboardController.php',
+      9 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Round\\RoundService.php',
+      10 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Session\\SessionService.php',
+      11 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\System\\PublicConfigController.php',
+      12 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\AdminAuthTest.php',
+      13 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\AppConfigTest.php',
+      14 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\ContactAndAdminApiTest.php',
+      15 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\PlanningPokerApiTest.php',
+      16 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\RealtimeCentrifugoTest.php',
+      17 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\SystemEndpointsTest.php',
     ),
   ),
   'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Config\\VersionProvider.php' => 
@@ -1339,6 +1721,47 @@ return [
     'dependentFiles' => 
     array (
       0 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\AppFactory.php',
+    ),
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Integrations\\Realtime\\CentrifugoPublisher.php' => 
+  array (
+    'fileHash' => '2fad08651b4465916fe27c4aee12bae7210481b6',
+    'dependentFiles' => 
+    array (
+      0 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\AppFactory.php',
+      1 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\RealtimeCentrifugoTest.php',
+    ),
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Integrations\\Realtime\\CentrifugoTokenGenerator.php' => 
+  array (
+    'fileHash' => 'dc29dc95798056a9aeca3b6d7a107786cf66b76a',
+    'dependentFiles' => 
+    array (
+      0 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Session\\SessionService.php',
+      1 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\RealtimeCentrifugoTest.php',
+    ),
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Integrations\\Realtime\\NullRealtimePublisher.php' => 
+  array (
+    'fileHash' => '71663574ff42621525ca3f65cafb8bfeb09c9aaa',
+    'dependentFiles' => 
+    array (
+      0 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\AppFactory.php',
+      1 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Round\\RoundService.php',
+      2 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Session\\SessionService.php',
+    ),
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Integrations\\Realtime\\RealtimePublisherInterface.php' => 
+  array (
+    'fileHash' => '9f61012de2fe38fd892192e6a5d012b6e5ef6b44',
+    'dependentFiles' => 
+    array (
+      0 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\AppFactory.php',
+      1 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Integrations\\Realtime\\CentrifugoPublisher.php',
+      2 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Integrations\\Realtime\\NullRealtimePublisher.php',
+      3 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Round\\RoundService.php',
+      4 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Session\\SessionService.php',
+      5 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\RealtimeCentrifugoTest.php',
     ),
   ),
   'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Admin\\AdminAuthController.php' => 
@@ -1504,7 +1927,7 @@ return [
   ),
   'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Round\\RoundService.php' => 
   array (
-    'fileHash' => 'cdc978365253dc4977aff9062eee184d506bb05a',
+    'fileHash' => '4b6b9b112f3ab14ea552360870a79ca49dd476ff',
     'dependentFiles' => 
     array (
       0 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\AppFactory.php',
@@ -1540,11 +1963,12 @@ return [
       4 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Session\\SessionService.php',
       5 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Support\\InMemoryPlanningPokerRepository.php',
       6 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\PlanningPokerApiTest.php',
+      7 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\RealtimeCentrifugoTest.php',
     ),
   ),
   'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Session\\SessionController.php' => 
   array (
-    'fileHash' => '4eb07caa3b7eaa3766ca4dfbf7bf5fa1b9d5d866',
+    'fileHash' => '23edac34c8528713bfc94e857d2a448593f1861e',
     'dependentFiles' => 
     array (
       0 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\AppFactory.php',
@@ -1552,7 +1976,7 @@ return [
   ),
   'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Session\\SessionService.php' => 
   array (
-    'fileHash' => '3ff1dc3f8087208db8236453d2f7453319446a35',
+    'fileHash' => 'a27d22e58f3f3aff603937ed355cbd976241bf50',
     'dependentFiles' => 
     array (
       0 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\AppFactory.php',
@@ -1591,7 +2015,7 @@ return [
   ),
   'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\System\\PublicConfigController.php' => 
   array (
-    'fileHash' => '740ed3a749d98a766b62e5fc93a6fc005345a6e0',
+    'fileHash' => '4b2fcab79e49d8b591361dcfd754a2d415d65845',
     'dependentFiles' => 
     array (
       0 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\AppFactory.php',
@@ -1603,6 +2027,7 @@ return [
     'dependentFiles' => 
     array (
       0 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\PlanningPokerApiTest.php',
+      1 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\RealtimeCentrifugoTest.php',
     ),
   ),
   'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\AdminAuthTest.php' => 
@@ -1657,6 +2082,13 @@ return [
   'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\PlanningPokerApiTest.php' => 
   array (
     'fileHash' => '6aabc886661a4e05a1401691ba0a032630853cc3',
+    'dependentFiles' => 
+    array (
+    ),
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\RealtimeCentrifugoTest.php' => 
+  array (
+    'fileHash' => '145f488227d2374c26246f342ee1d1f0a8c59605',
     'dependentFiles' => 
     array (
     ),
@@ -1727,6 +2159,9 @@ return [
               'versionprovider' => 'SprintDeck\\Config\\VersionProvider',
               'mailerinterface' => 'SprintDeck\\Integrations\\Mail\\MailerInterface',
               'phpmaileradapter' => 'SprintDeck\\Integrations\\Mail\\PhpMailerAdapter',
+              'centrifugopublisher' => 'SprintDeck\\Integrations\\Realtime\\CentrifugoPublisher',
+              'nullrealtimepublisher' => 'SprintDeck\\Integrations\\Realtime\\NullRealtimePublisher',
+              'realtimepublisherinterface' => 'SprintDeck\\Integrations\\Realtime\\RealtimePublisherInterface',
               'adminauthcontroller' => 'SprintDeck\\Modules\\Admin\\AdminAuthController',
               'adminauthmiddleware' => 'SprintDeck\\Modules\\Admin\\AdminAuthMiddleware',
               'adminauthservice' => 'SprintDeck\\Modules\\Admin\\AdminAuthService',
@@ -1878,6 +2313,17 @@ return [
             \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
                'name' => 'mailer',
                'type' => '?SprintDeck\\Integrations\\Mail\\MailerInterface',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => true,
+               'attributes' => 
+              array (
+              ),
+            )),
+            11 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'realtime',
+               'type' => '?SprintDeck\\Integrations\\Realtime\\RealtimePublisherInterface',
                'byRef' => false,
                'variadic' => false,
                'hasDefault' => true,
@@ -4039,12 +4485,107 @@ return [
               array (
               ),
             )),
+            26 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'realtimeDriver',
+               'type' => 'string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => true,
+               'attributes' => 
+              array (
+              ),
+            )),
+            27 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'realtimeApiUrl',
+               'type' => 'string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => true,
+               'attributes' => 
+              array (
+              ),
+            )),
+            28 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'realtimeApiKey',
+               'type' => 'string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => true,
+               'attributes' => 
+              array (
+              ),
+            )),
+            29 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'realtimeTokenHmacSecret',
+               'type' => 'string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => true,
+               'attributes' => 
+              array (
+              ),
+            )),
+            30 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'realtimePublicWsUrl',
+               'type' => 'string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => true,
+               'attributes' => 
+              array (
+              ),
+            )),
+            31 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'realtimeChannelNamespace',
+               'type' => 'string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => true,
+               'attributes' => 
+              array (
+              ),
+            )),
+            32 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'realtimeTimeoutSeconds',
+               'type' => 'float',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => true,
+               'attributes' => 
+              array (
+              ),
+            )),
           ),
            'attributes' => 
           array (
           ),
         )),
         1 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => 'isRealtimeEnabled',
+           'phpDoc' => NULL,
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => 'bool',
+           'parameters' => 
+          array (
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+        2 => 
         \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
            'name' => 'fromFile',
            'phpDoc' => NULL,
@@ -4073,7 +4614,7 @@ return [
           array (
           ),
         )),
-        2 => 
+        3 => 
         \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
            'name' => 'fromArray',
            'phpDoc' => 
@@ -4477,6 +5018,544 @@ return [
       ),
        'attributes' => 
       array (
+      ),
+    )),
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Integrations\\Realtime\\CentrifugoPublisher.php' => 
+  array (
+    0 => 
+    \PHPStan\Dependency\ExportedNode\ExportedClassNode::__set_state(array(
+       'name' => 'SprintDeck\\Integrations\\Realtime\\CentrifugoPublisher',
+       'phpDoc' => NULL,
+       'abstract' => false,
+       'final' => true,
+       'extends' => NULL,
+       'implements' => 
+      array (
+        0 => 'SprintDeck\\Integrations\\Realtime\\RealtimePublisherInterface',
+      ),
+       'usedTraits' => 
+      array (
+      ),
+       'traitUseAdaptations' => 
+      array (
+      ),
+       'statements' => 
+      array (
+        0 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => '__construct',
+           'phpDoc' => 
+          \PHPStan\Dependency\ExportedNode\ExportedPhpDocNode::__set_state(array(
+             'phpDocString' => '/**
+     * @param null|callable(string, string, array<string, string>, float): array{status: int, body: string} $httpSender
+     */',
+             'namespace' => 'SprintDeck\\Integrations\\Realtime',
+             'uses' => 
+            array (
+              'loggerinterface' => 'Psr\\Log\\LoggerInterface',
+              'appconfig' => 'SprintDeck\\Config\\AppConfig',
+              'throwable' => 'Throwable',
+            ),
+             'constUses' => 
+            array (
+            ),
+          )),
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => NULL,
+           'parameters' => 
+          array (
+            0 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'config',
+               'type' => 'SprintDeck\\Config\\AppConfig',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            1 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'logger',
+               'type' => 'Psr\\Log\\LoggerInterface',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            2 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'httpSender',
+               'type' => '?callable',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => true,
+               'attributes' => 
+              array (
+              ),
+            )),
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+        1 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => 'channelForSession',
+           'phpDoc' => NULL,
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => 'string',
+           'parameters' => 
+          array (
+            0 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'sessionToken',
+               'type' => 'string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+        2 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => 'publishRoomChanged',
+           'phpDoc' => NULL,
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => 'void',
+           'parameters' => 
+          array (
+            0 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'sessionToken',
+               'type' => 'string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            1 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'reason',
+               'type' => 'string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+      ),
+       'attributes' => 
+      array (
+      ),
+    )),
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Integrations\\Realtime\\CentrifugoTokenGenerator.php' => 
+  array (
+    0 => 
+    \PHPStan\Dependency\ExportedNode\ExportedClassNode::__set_state(array(
+       'name' => 'SprintDeck\\Integrations\\Realtime\\CentrifugoTokenGenerator',
+       'phpDoc' => NULL,
+       'abstract' => false,
+       'final' => true,
+       'extends' => NULL,
+       'implements' => 
+      array (
+      ),
+       'usedTraits' => 
+      array (
+      ),
+       'traitUseAdaptations' => 
+      array (
+      ),
+       'statements' => 
+      array (
+        0 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => '__construct',
+           'phpDoc' => NULL,
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => NULL,
+           'parameters' => 
+          array (
+            0 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'hmacSecret',
+               'type' => 'string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+        1 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => 'generateConnectionToken',
+           'phpDoc' => NULL,
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => 'string',
+           'parameters' => 
+          array (
+            0 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'subject',
+               'type' => 'string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            1 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'nowUnix',
+               'type' => 'int',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            2 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'ttlSeconds',
+               'type' => 'int',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => true,
+               'attributes' => 
+              array (
+              ),
+            )),
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+        2 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => 'generateSubscriptionToken',
+           'phpDoc' => NULL,
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => 'string',
+           'parameters' => 
+          array (
+            0 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'subject',
+               'type' => 'string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            1 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'channel',
+               'type' => 'string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            2 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'nowUnix',
+               'type' => 'int',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            3 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'ttlSeconds',
+               'type' => 'int',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => true,
+               'attributes' => 
+              array (
+              ),
+            )),
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+      ),
+       'attributes' => 
+      array (
+      ),
+    )),
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Integrations\\Realtime\\NullRealtimePublisher.php' => 
+  array (
+    0 => 
+    \PHPStan\Dependency\ExportedNode\ExportedClassNode::__set_state(array(
+       'name' => 'SprintDeck\\Integrations\\Realtime\\NullRealtimePublisher',
+       'phpDoc' => NULL,
+       'abstract' => false,
+       'final' => true,
+       'extends' => NULL,
+       'implements' => 
+      array (
+        0 => 'SprintDeck\\Integrations\\Realtime\\RealtimePublisherInterface',
+      ),
+       'usedTraits' => 
+      array (
+      ),
+       'traitUseAdaptations' => 
+      array (
+      ),
+       'statements' => 
+      array (
+        0 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => '__construct',
+           'phpDoc' => NULL,
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => NULL,
+           'parameters' => 
+          array (
+            0 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'namespace',
+               'type' => 'string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => true,
+               'attributes' => 
+              array (
+              ),
+            )),
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+        1 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => 'channelForSession',
+           'phpDoc' => NULL,
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => 'string',
+           'parameters' => 
+          array (
+            0 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'sessionToken',
+               'type' => 'string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+        2 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => 'publishRoomChanged',
+           'phpDoc' => NULL,
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => 'void',
+           'parameters' => 
+          array (
+            0 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'sessionToken',
+               'type' => 'string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            1 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'reason',
+               'type' => 'string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+      ),
+       'attributes' => 
+      array (
+      ),
+    )),
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Integrations\\Realtime\\RealtimePublisherInterface.php' => 
+  array (
+    0 => 
+    \PHPStan\Dependency\ExportedNode\ExportedInterfaceNode::__set_state(array(
+       'name' => 'SprintDeck\\Integrations\\Realtime\\RealtimePublisherInterface',
+       'phpDoc' => NULL,
+       'extends' => 
+      array (
+      ),
+       'statements' => 
+      array (
+        0 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => 'channelForSession',
+           'phpDoc' => NULL,
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => 'string',
+           'parameters' => 
+          array (
+            0 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'sessionToken',
+               'type' => 'string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+        1 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => 'publishRoomChanged',
+           'phpDoc' => NULL,
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => 'void',
+           'parameters' => 
+          array (
+            0 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'sessionToken',
+               'type' => 'string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            1 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'reason',
+               'type' => 'string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
       ),
     )),
   ),
@@ -8706,6 +9785,17 @@ return [
               array (
               ),
             )),
+            5 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'realtime',
+               'type' => 'SprintDeck\\Integrations\\Realtime\\RealtimePublisherInterface',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => true,
+               'attributes' => 
+              array (
+              ),
+            )),
           ),
            'attributes' => 
           array (
@@ -8726,6 +9816,8 @@ return [
               'appexception' => 'SprintDeck\\Common\\Exception\\AppException',
               'inputsanitizer' => 'SprintDeck\\Common\\Security\\InputSanitizer',
               'appconfig' => 'SprintDeck\\Config\\AppConfig',
+              'nullrealtimepublisher' => 'SprintDeck\\Integrations\\Realtime\\NullRealtimePublisher',
+              'realtimepublisherinterface' => 'SprintDeck\\Integrations\\Realtime\\RealtimePublisherInterface',
               'auditrepository' => 'SprintDeck\\Modules\\Audit\\AuditRepository',
               'planningpokerrepositoryinterface' => 'SprintDeck\\Modules\\Session\\PlanningPokerRepositoryInterface',
               'sessionservice' => 'SprintDeck\\Modules\\Session\\SessionService',
@@ -8819,6 +9911,8 @@ return [
               'appexception' => 'SprintDeck\\Common\\Exception\\AppException',
               'inputsanitizer' => 'SprintDeck\\Common\\Security\\InputSanitizer',
               'appconfig' => 'SprintDeck\\Config\\AppConfig',
+              'nullrealtimepublisher' => 'SprintDeck\\Integrations\\Realtime\\NullRealtimePublisher',
+              'realtimepublisherinterface' => 'SprintDeck\\Integrations\\Realtime\\RealtimePublisherInterface',
               'auditrepository' => 'SprintDeck\\Modules\\Audit\\AuditRepository',
               'planningpokerrepositoryinterface' => 'SprintDeck\\Modules\\Session\\PlanningPokerRepositoryInterface',
               'sessionservice' => 'SprintDeck\\Modules\\Session\\SessionService',
@@ -8901,6 +9995,8 @@ return [
               'appexception' => 'SprintDeck\\Common\\Exception\\AppException',
               'inputsanitizer' => 'SprintDeck\\Common\\Security\\InputSanitizer',
               'appconfig' => 'SprintDeck\\Config\\AppConfig',
+              'nullrealtimepublisher' => 'SprintDeck\\Integrations\\Realtime\\NullRealtimePublisher',
+              'realtimepublisherinterface' => 'SprintDeck\\Integrations\\Realtime\\RealtimePublisherInterface',
               'auditrepository' => 'SprintDeck\\Modules\\Audit\\AuditRepository',
               'planningpokerrepositoryinterface' => 'SprintDeck\\Modules\\Session\\PlanningPokerRepositoryInterface',
               'sessionservice' => 'SprintDeck\\Modules\\Session\\SessionService',
@@ -8983,6 +10079,8 @@ return [
               'appexception' => 'SprintDeck\\Common\\Exception\\AppException',
               'inputsanitizer' => 'SprintDeck\\Common\\Security\\InputSanitizer',
               'appconfig' => 'SprintDeck\\Config\\AppConfig',
+              'nullrealtimepublisher' => 'SprintDeck\\Integrations\\Realtime\\NullRealtimePublisher',
+              'realtimepublisherinterface' => 'SprintDeck\\Integrations\\Realtime\\RealtimePublisherInterface',
               'auditrepository' => 'SprintDeck\\Modules\\Audit\\AuditRepository',
               'planningpokerrepositoryinterface' => 'SprintDeck\\Modules\\Session\\PlanningPokerRepositoryInterface',
               'sessionservice' => 'SprintDeck\\Modules\\Session\\SessionService',
@@ -9065,6 +10163,8 @@ return [
               'appexception' => 'SprintDeck\\Common\\Exception\\AppException',
               'inputsanitizer' => 'SprintDeck\\Common\\Security\\InputSanitizer',
               'appconfig' => 'SprintDeck\\Config\\AppConfig',
+              'nullrealtimepublisher' => 'SprintDeck\\Integrations\\Realtime\\NullRealtimePublisher',
+              'realtimepublisherinterface' => 'SprintDeck\\Integrations\\Realtime\\RealtimePublisherInterface',
               'auditrepository' => 'SprintDeck\\Modules\\Audit\\AuditRepository',
               'planningpokerrepositoryinterface' => 'SprintDeck\\Modules\\Session\\PlanningPokerRepositoryInterface',
               'sessionservice' => 'SprintDeck\\Modules\\Session\\SessionService',
@@ -9136,6 +10236,8 @@ return [
               'appexception' => 'SprintDeck\\Common\\Exception\\AppException',
               'inputsanitizer' => 'SprintDeck\\Common\\Security\\InputSanitizer',
               'appconfig' => 'SprintDeck\\Config\\AppConfig',
+              'nullrealtimepublisher' => 'SprintDeck\\Integrations\\Realtime\\NullRealtimePublisher',
+              'realtimepublisherinterface' => 'SprintDeck\\Integrations\\Realtime\\RealtimePublisherInterface',
               'auditrepository' => 'SprintDeck\\Modules\\Audit\\AuditRepository',
               'planningpokerrepositoryinterface' => 'SprintDeck\\Modules\\Session\\PlanningPokerRepositoryInterface',
               'sessionservice' => 'SprintDeck\\Modules\\Session\\SessionService',
@@ -11957,7 +13059,7 @@ return [
         )),
         4 => 
         \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
-           'name' => 'ban',
+           'name' => 'realtimeToken',
            'phpDoc' => 
           \PHPStan\Dependency\ExportedNode\ExportedPhpDocNode::__set_state(array(
              'phpDocString' => '/**
@@ -12024,6 +13126,142 @@ return [
           ),
         )),
         5 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => 'heartbeat',
+           'phpDoc' => 
+          \PHPStan\Dependency\ExportedNode\ExportedPhpDocNode::__set_state(array(
+             'phpDocString' => '/**
+     * @param array<string, string> $args
+     */',
+             'namespace' => 'SprintDeck\\Modules\\Session',
+             'uses' => 
+            array (
+              'responseinterface' => 'Psr\\Http\\Message\\ResponseInterface',
+              'serverrequestinterface' => 'Psr\\Http\\Message\\ServerRequestInterface',
+              'appexception' => 'SprintDeck\\Common\\Exception\\AppException',
+              'jsonresponder' => 'SprintDeck\\Common\\JsonResponder',
+              'inputsanitizer' => 'SprintDeck\\Common\\Security\\InputSanitizer',
+            ),
+             'constUses' => 
+            array (
+            ),
+          )),
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => 'Psr\\Http\\Message\\ResponseInterface',
+           'parameters' => 
+          array (
+            0 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'request',
+               'type' => 'Psr\\Http\\Message\\ServerRequestInterface',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            1 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'response',
+               'type' => 'Psr\\Http\\Message\\ResponseInterface',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            2 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'args',
+               'type' => 'array',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+        6 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => 'ban',
+           'phpDoc' => 
+          \PHPStan\Dependency\ExportedNode\ExportedPhpDocNode::__set_state(array(
+             'phpDocString' => '/**
+     * @param array<string, string> $args
+     */',
+             'namespace' => 'SprintDeck\\Modules\\Session',
+             'uses' => 
+            array (
+              'responseinterface' => 'Psr\\Http\\Message\\ResponseInterface',
+              'serverrequestinterface' => 'Psr\\Http\\Message\\ServerRequestInterface',
+              'appexception' => 'SprintDeck\\Common\\Exception\\AppException',
+              'jsonresponder' => 'SprintDeck\\Common\\JsonResponder',
+              'inputsanitizer' => 'SprintDeck\\Common\\Security\\InputSanitizer',
+            ),
+             'constUses' => 
+            array (
+            ),
+          )),
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => 'Psr\\Http\\Message\\ResponseInterface',
+           'parameters' => 
+          array (
+            0 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'request',
+               'type' => 'Psr\\Http\\Message\\ServerRequestInterface',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            1 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'response',
+               'type' => 'Psr\\Http\\Message\\ResponseInterface',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            2 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'args',
+               'type' => 'array',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+        7 => 
         \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
            'name' => 'export',
            'phpDoc' => 
@@ -12174,6 +13412,17 @@ return [
               array (
               ),
             )),
+            4 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'realtime',
+               'type' => 'SprintDeck\\Integrations\\Realtime\\RealtimePublisherInterface',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => true,
+               'attributes' => 
+              array (
+              ),
+            )),
           ),
            'attributes' => 
           array (
@@ -12199,6 +13448,9 @@ return [
               'appexception' => 'SprintDeck\\Common\\Exception\\AppException',
               'inputsanitizer' => 'SprintDeck\\Common\\Security\\InputSanitizer',
               'appconfig' => 'SprintDeck\\Config\\AppConfig',
+              'centrifugotokengenerator' => 'SprintDeck\\Integrations\\Realtime\\CentrifugoTokenGenerator',
+              'nullrealtimepublisher' => 'SprintDeck\\Integrations\\Realtime\\NullRealtimePublisher',
+              'realtimepublisherinterface' => 'SprintDeck\\Integrations\\Realtime\\RealtimePublisherInterface',
               'auditrepository' => 'SprintDeck\\Modules\\Audit\\AuditRepository',
               'deckbuilder' => 'SprintDeck\\Modules\\Deck\\DeckBuilder',
               'roundstatisticscalculator' => 'SprintDeck\\Modules\\Stats\\RoundStatisticsCalculator',
@@ -12273,6 +13525,9 @@ return [
               'appexception' => 'SprintDeck\\Common\\Exception\\AppException',
               'inputsanitizer' => 'SprintDeck\\Common\\Security\\InputSanitizer',
               'appconfig' => 'SprintDeck\\Config\\AppConfig',
+              'centrifugotokengenerator' => 'SprintDeck\\Integrations\\Realtime\\CentrifugoTokenGenerator',
+              'nullrealtimepublisher' => 'SprintDeck\\Integrations\\Realtime\\NullRealtimePublisher',
+              'realtimepublisherinterface' => 'SprintDeck\\Integrations\\Realtime\\RealtimePublisherInterface',
               'auditrepository' => 'SprintDeck\\Modules\\Audit\\AuditRepository',
               'deckbuilder' => 'SprintDeck\\Modules\\Deck\\DeckBuilder',
               'roundstatisticscalculator' => 'SprintDeck\\Modules\\Stats\\RoundStatisticsCalculator',
@@ -12358,6 +13613,9 @@ return [
               'appexception' => 'SprintDeck\\Common\\Exception\\AppException',
               'inputsanitizer' => 'SprintDeck\\Common\\Security\\InputSanitizer',
               'appconfig' => 'SprintDeck\\Config\\AppConfig',
+              'centrifugotokengenerator' => 'SprintDeck\\Integrations\\Realtime\\CentrifugoTokenGenerator',
+              'nullrealtimepublisher' => 'SprintDeck\\Integrations\\Realtime\\NullRealtimePublisher',
+              'realtimepublisherinterface' => 'SprintDeck\\Integrations\\Realtime\\RealtimePublisherInterface',
               'auditrepository' => 'SprintDeck\\Modules\\Audit\\AuditRepository',
               'deckbuilder' => 'SprintDeck\\Modules\\Deck\\DeckBuilder',
               'roundstatisticscalculator' => 'SprintDeck\\Modules\\Stats\\RoundStatisticsCalculator',
@@ -12421,6 +13679,9 @@ return [
               'appexception' => 'SprintDeck\\Common\\Exception\\AppException',
               'inputsanitizer' => 'SprintDeck\\Common\\Security\\InputSanitizer',
               'appconfig' => 'SprintDeck\\Config\\AppConfig',
+              'centrifugotokengenerator' => 'SprintDeck\\Integrations\\Realtime\\CentrifugoTokenGenerator',
+              'nullrealtimepublisher' => 'SprintDeck\\Integrations\\Realtime\\NullRealtimePublisher',
+              'realtimepublisherinterface' => 'SprintDeck\\Integrations\\Realtime\\RealtimePublisherInterface',
               'auditrepository' => 'SprintDeck\\Modules\\Audit\\AuditRepository',
               'deckbuilder' => 'SprintDeck\\Modules\\Deck\\DeckBuilder',
               'roundstatisticscalculator' => 'SprintDeck\\Modules\\Stats\\RoundStatisticsCalculator',
@@ -12489,6 +13750,138 @@ return [
         )),
         5 => 
         \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => 'issueRealtimeToken',
+           'phpDoc' => 
+          \PHPStan\Dependency\ExportedNode\ExportedPhpDocNode::__set_state(array(
+             'phpDocString' => '/**
+     * @return array<string, mixed>
+     */',
+             'namespace' => 'SprintDeck\\Modules\\Session',
+             'uses' => 
+            array (
+              'dateinterval' => 'DateInterval',
+              'datetimeimmutable' => 'DateTimeImmutable',
+              'datetimezone' => 'DateTimeZone',
+              'uuid' => 'Ramsey\\Uuid\\Uuid',
+              'clockinterface' => 'SprintDeck\\Common\\ClockInterface',
+              'appexception' => 'SprintDeck\\Common\\Exception\\AppException',
+              'inputsanitizer' => 'SprintDeck\\Common\\Security\\InputSanitizer',
+              'appconfig' => 'SprintDeck\\Config\\AppConfig',
+              'centrifugotokengenerator' => 'SprintDeck\\Integrations\\Realtime\\CentrifugoTokenGenerator',
+              'nullrealtimepublisher' => 'SprintDeck\\Integrations\\Realtime\\NullRealtimePublisher',
+              'realtimepublisherinterface' => 'SprintDeck\\Integrations\\Realtime\\RealtimePublisherInterface',
+              'auditrepository' => 'SprintDeck\\Modules\\Audit\\AuditRepository',
+              'deckbuilder' => 'SprintDeck\\Modules\\Deck\\DeckBuilder',
+              'roundstatisticscalculator' => 'SprintDeck\\Modules\\Stats\\RoundStatisticsCalculator',
+            ),
+             'constUses' => 
+            array (
+            ),
+          )),
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => 'array',
+           'parameters' => 
+          array (
+            0 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'sessionToken',
+               'type' => 'string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            1 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'userToken',
+               'type' => 'string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+        6 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => 'heartbeat',
+           'phpDoc' => 
+          \PHPStan\Dependency\ExportedNode\ExportedPhpDocNode::__set_state(array(
+             'phpDocString' => '/**
+     * @return array{ok: bool, serverTime: string}
+     */',
+             'namespace' => 'SprintDeck\\Modules\\Session',
+             'uses' => 
+            array (
+              'dateinterval' => 'DateInterval',
+              'datetimeimmutable' => 'DateTimeImmutable',
+              'datetimezone' => 'DateTimeZone',
+              'uuid' => 'Ramsey\\Uuid\\Uuid',
+              'clockinterface' => 'SprintDeck\\Common\\ClockInterface',
+              'appexception' => 'SprintDeck\\Common\\Exception\\AppException',
+              'inputsanitizer' => 'SprintDeck\\Common\\Security\\InputSanitizer',
+              'appconfig' => 'SprintDeck\\Config\\AppConfig',
+              'centrifugotokengenerator' => 'SprintDeck\\Integrations\\Realtime\\CentrifugoTokenGenerator',
+              'nullrealtimepublisher' => 'SprintDeck\\Integrations\\Realtime\\NullRealtimePublisher',
+              'realtimepublisherinterface' => 'SprintDeck\\Integrations\\Realtime\\RealtimePublisherInterface',
+              'auditrepository' => 'SprintDeck\\Modules\\Audit\\AuditRepository',
+              'deckbuilder' => 'SprintDeck\\Modules\\Deck\\DeckBuilder',
+              'roundstatisticscalculator' => 'SprintDeck\\Modules\\Stats\\RoundStatisticsCalculator',
+            ),
+             'constUses' => 
+            array (
+            ),
+          )),
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => 'array',
+           'parameters' => 
+          array (
+            0 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'sessionToken',
+               'type' => 'string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            1 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'userToken',
+               'type' => 'string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+        7 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
            'name' => 'requireActiveSession',
            'phpDoc' => 
           \PHPStan\Dependency\ExportedNode\ExportedPhpDocNode::__set_state(array(
@@ -12516,6 +13909,9 @@ return [
               'appexception' => 'SprintDeck\\Common\\Exception\\AppException',
               'inputsanitizer' => 'SprintDeck\\Common\\Security\\InputSanitizer',
               'appconfig' => 'SprintDeck\\Config\\AppConfig',
+              'centrifugotokengenerator' => 'SprintDeck\\Integrations\\Realtime\\CentrifugoTokenGenerator',
+              'nullrealtimepublisher' => 'SprintDeck\\Integrations\\Realtime\\NullRealtimePublisher',
+              'realtimepublisherinterface' => 'SprintDeck\\Integrations\\Realtime\\RealtimePublisherInterface',
               'auditrepository' => 'SprintDeck\\Modules\\Audit\\AuditRepository',
               'deckbuilder' => 'SprintDeck\\Modules\\Deck\\DeckBuilder',
               'roundstatisticscalculator' => 'SprintDeck\\Modules\\Stats\\RoundStatisticsCalculator',
@@ -12549,7 +13945,7 @@ return [
           array (
           ),
         )),
-        6 => 
+        8 => 
         \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
            'name' => 'requireModerator',
            'phpDoc' => 
@@ -12568,6 +13964,9 @@ return [
               'appexception' => 'SprintDeck\\Common\\Exception\\AppException',
               'inputsanitizer' => 'SprintDeck\\Common\\Security\\InputSanitizer',
               'appconfig' => 'SprintDeck\\Config\\AppConfig',
+              'centrifugotokengenerator' => 'SprintDeck\\Integrations\\Realtime\\CentrifugoTokenGenerator',
+              'nullrealtimepublisher' => 'SprintDeck\\Integrations\\Realtime\\NullRealtimePublisher',
+              'realtimepublisherinterface' => 'SprintDeck\\Integrations\\Realtime\\RealtimePublisherInterface',
               'auditrepository' => 'SprintDeck\\Modules\\Audit\\AuditRepository',
               'deckbuilder' => 'SprintDeck\\Modules\\Deck\\DeckBuilder',
               'roundstatisticscalculator' => 'SprintDeck\\Modules\\Stats\\RoundStatisticsCalculator',
@@ -12612,7 +14011,7 @@ return [
           array (
           ),
         )),
-        7 => 
+        9 => 
         \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
            'name' => 'requireJoinedParticipant',
            'phpDoc' => 
@@ -12631,6 +14030,9 @@ return [
               'appexception' => 'SprintDeck\\Common\\Exception\\AppException',
               'inputsanitizer' => 'SprintDeck\\Common\\Security\\InputSanitizer',
               'appconfig' => 'SprintDeck\\Config\\AppConfig',
+              'centrifugotokengenerator' => 'SprintDeck\\Integrations\\Realtime\\CentrifugoTokenGenerator',
+              'nullrealtimepublisher' => 'SprintDeck\\Integrations\\Realtime\\NullRealtimePublisher',
+              'realtimepublisherinterface' => 'SprintDeck\\Integrations\\Realtime\\RealtimePublisherInterface',
               'auditrepository' => 'SprintDeck\\Modules\\Audit\\AuditRepository',
               'deckbuilder' => 'SprintDeck\\Modules\\Deck\\DeckBuilder',
               'roundstatisticscalculator' => 'SprintDeck\\Modules\\Stats\\RoundStatisticsCalculator',
@@ -14796,6 +16198,122 @@ return [
         3 => 
         \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
            'name' => 'testCrossSessionIdorIsBlockedWith404',
+           'phpDoc' => NULL,
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => 'void',
+           'parameters' => 
+          array (
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+      ),
+       'attributes' => 
+      array (
+      ),
+    )),
+  ),
+  'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\RealtimeCentrifugoTest.php' => 
+  array (
+    0 => 
+    \PHPStan\Dependency\ExportedNode\ExportedClassNode::__set_state(array(
+       'name' => 'SprintDeck\\Tests\\Unit\\RealtimeCentrifugoTest',
+       'phpDoc' => NULL,
+       'abstract' => false,
+       'final' => true,
+       'extends' => 'PHPUnit\\Framework\\TestCase',
+       'implements' => 
+      array (
+      ),
+       'usedTraits' => 
+      array (
+      ),
+       'traitUseAdaptations' => 
+      array (
+      ),
+       'statements' => 
+      array (
+        0 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => 'setUp',
+           'phpDoc' => NULL,
+           'byRef' => false,
+           'public' => false,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => 'void',
+           'parameters' => 
+          array (
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+        1 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => 'testCentrifugoTokenGeneratorProducesValidHs256Jwts',
+           'phpDoc' => NULL,
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => 'void',
+           'parameters' => 
+          array (
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+        2 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => 'testCentrifugoPublisherSendsExpectedPayloadAndNeverThrowsOnFailure',
+           'phpDoc' => NULL,
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => 'void',
+           'parameters' => 
+          array (
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+        3 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => 'testPublicConfigExposesOnlySafeRealtimeFields',
+           'phpDoc' => NULL,
+           'byRef' => false,
+           'public' => true,
+           'private' => false,
+           'abstract' => false,
+           'final' => false,
+           'static' => false,
+           'returnType' => 'void',
+           'parameters' => 
+          array (
+          ),
+           'attributes' => 
+          array (
+          ),
+        )),
+        4 => 
+        \PHPStan\Dependency\ExportedNode\ExportedMethodNode::__set_state(array(
+           'name' => 'testRealtimeTokenHeartbeatAndMutationPublishing',
            'phpDoc' => NULL,
            'byRef' => false,
            'public' => true,

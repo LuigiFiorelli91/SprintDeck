@@ -246,5 +246,31 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
       array (
       ),
     ),
+    'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\RealtimeCentrifugoTest.php' => 
+    array (
+      0 => '145f488227d2374c26246f342ee1d1f0a8c59605',
+      1 => 
+      array (
+        0 => 'sprintdeck\\tests\\unit\\realtimecentrifugotest',
+      ),
+      2 => 
+      array (
+        0 => 'sprintdeck\\tests\\unit\\setup',
+        1 => 'sprintdeck\\tests\\unit\\__construct',
+        2 => 'sprintdeck\\tests\\unit\\now',
+        3 => 'sprintdeck\\tests\\unit\\__construct',
+        4 => 'sprintdeck\\tests\\unit\\channelforsession',
+        5 => 'sprintdeck\\tests\\unit\\publishroomchanged',
+        6 => 'sprintdeck\\tests\\unit\\buildconfig',
+        7 => 'sprintdeck\\tests\\unit\\call',
+        8 => 'sprintdeck\\tests\\unit\\testcentrifugotokengeneratorproducesvalidhs256jwts',
+        9 => 'sprintdeck\\tests\\unit\\testcentrifugopublishersendsexpectedpayloadandneverthrowsonfailure',
+        10 => 'sprintdeck\\tests\\unit\\testpublicconfigexposesonlysaferealtimefields',
+        11 => 'sprintdeck\\tests\\unit\\testrealtimetokenheartbeatandmutationpublishing',
+      ),
+      3 => 
+      array (
+      ),
+    ),
   ),
 ));

@@ -38,5 +38,14 @@
     "from_address": "noreply@example.com",
     "from_name": "SprintDeck",
     "contact_recipient": "admin@example.com"
+  },
+  "realtime": {
+    "driver": "none",
+    "api_url": "http://127.0.0.1:8000/api",
+    "api_key": "",
+    "token_hmac_secret": "",
+    "public_ws_url": "/realtime/connection/websocket",
+    "channel_namespace": "sprintdeck",
+    "timeout_seconds": 1.5
   }
 }

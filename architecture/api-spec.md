@@ -8,7 +8,7 @@
 
 ## 1. Panoramica e Protocolli
 
-- **Stile / Protocolli adottati:** `REST JSON` su HTTP/HTTPS (polling HTTP per la sincronizzazione stanza in v1 — vedi `ADR-005`).
+- **Stile / Protocolli adottati:** `REST JSON` su HTTP/HTTPS + **Push real-time opzionale via Centrifugo (WebSocket/SSE)** in modalità *Push-to-Invalidate* con fallback automatico al polling HTTP (`ADR-005`, `ADR-011`).
 - **Base URL (per ambiente):**
   - Locale: `http://localhost:8080/api/v1` (proxied da Vite su `http://localhost:5173/api/v1`)
   - Test / Staging: `https://<test-domain>/api/v1`
@@ -109,7 +109,7 @@
 #### Riepilogo rapido
 | Metodo | Path | Sommario | Auth / Ruoli | Requisito | Rate Limit |
 |---|---|---|---|---|---|
-| `GET` | `/api/v1/config/public` | Restituisce configurazione client-safe (intervallo polling, timeout offline, versione, mazzi preset) | `ROLE_PUBLIC` | `FR-001`, `FR-004`, `FR-010`, `FR-011` | `120/min` |
+| `GET` | `/api/v1/config/public` | Restituisce configurazione client-safe (intervallo polling, timeout offline, versione, mazzi preset, config pubblica `realtime`) | `ROLE_PUBLIC` | `FR-001`, `FR-004`, `FR-010`, `FR-011`, `FR-015` | `120/min` |
 | `GET` | `/api/v1/changelog` | Espone la cronologia strutturata da `changelog.json` | `ROLE_PUBLIC` | `FR-011` | `60/min` |
 | `POST` | `/api/v1/contact` | Valida, sanitizza, salva in DB e invia email SMTP | `ROLE_PUBLIC` | `FR-012` | `5/15min` per IP |
 
@@ -158,6 +158,8 @@
 | `POST` | `/api/v1/sessions` | Crea una nuova sessione (Semplificata o Completa) e assegna `ROLE_MODERATOR` | `ROLE_PUBLIC` | `FR-002` | `20/min` per IP |
 | `POST` | `/api/v1/sessions/{sessionToken}/join` | Registra/aggiorna il partecipante (o moderatore) e imposta il `displayName` | `ROLE_MODERATOR`, `ROLE_PARTICIPANT` (`X-User-Token`) | `FR-003` | `30/min` |
 | `GET` | `/api/v1/sessions/{sessionToken}/state` | Polling stato completo sessione + aggiornamento `last_seen_at` | `ROLE_MODERATOR`, `ROLE_PARTICIPANT` (`X-User-Token`) | `FR-004`, `FR-006` | `60/min` per token |
+| `GET` | `/api/v1/sessions/{sessionToken}/realtime-token` | Emette JWT HS256 scoped per connessione/sottoscrizione al canale Centrifugo della stanza | `ROLE_MODERATOR`, `ROLE_PARTICIPANT` (`X-User-Token`) | `FR-015` | `30/min` per token |
+| `POST` | `/api/v1/sessions/{sessionToken}/heartbeat` | Aggiorna `participants.last_seen_at` senza ricaricare l'intero stato stanza (usato in modalità push) | `ROLE_MODERATOR`, `ROLE_PARTICIPANT` (`X-User-Token`) | `FR-004`, `FR-015` | `60/min` per token |
 | `POST` | `/api/v1/sessions/{sessionToken}/participants/{participantId}/ban` | Banna un partecipante e rimuove il suo voto sul turno aperto | `ROLE_MODERATOR` | `FR-007` | `20/min` |
 | `GET` | `/api/v1/sessions/{sessionToken}/export` | Esporta risultati sessione `complete` (`?format=csv\|json`) | `ROLE_MODERATOR`, `ROLE_PARTICIPANT` | `FR-009` | `15/min` |
 

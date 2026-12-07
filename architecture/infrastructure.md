@@ -18,6 +18,8 @@ flowchart LR
     FPM --> Config["backend/config/config.json (fuori webroot, 0640)"]
     FPM --> DB[("MariaDB 10.11+ (localhost)")]
     FPM --> SMTP["Server Email / SMTP VPS"]
+    FPM -->|"HTTP POST localhost:8000 (Push-to-Invalidate)"| Centrifugo["Centrifugo Hub Condiviso Multi-App (127.0.0.1:8000)"]
+    TLS -->|"/realtime/* (WebSocket / SSE)"| Centrifugo
     FPM --> Logs["backend/logs/app.log (JSON)"]
 ```
 
@@ -91,6 +93,13 @@ flowchart LR
 | `mail.from_address` | `BE` | Sì | No | `noreply@example.com` | Indirizzo mittente email |
 | `mail.from_name` | `BE` | Sì | No | `SprintDeck` | Nome mittente email |
 | `mail.contact_recipient` | `BE` | Sì | No | `admin@example.com` | Destinatario messaggi pagina Contatti |
+| `realtime.driver` | `BE` | No | No | `none` (`none` \| `centrifugo`) | Driver push real-time (`none` = solo polling, retrocompatibile) |
+| `realtime.api_url` | `BE` | Cond. | No | `http://127.0.0.1:8000/api` | Endpoint HTTP API locale di Centrifugo (solo localhost) |
+| `realtime.api_key` | `BE` | Cond. | Sì | `""` | API key Centrifugo per pubblicazione eventi server-side |
+| `realtime.token_hmac_secret` | `BE` | Cond. | Sì | `""` | Chiave HS256 condivisa con Centrifugo per firmare i JWT client |
+| `realtime.public_ws_url` | `BE` | Cond. | No | `/realtime/connection/websocket` | URL pubblico (relativo o `wss://...`) esposto al FE per connettersi a Centrifugo |
+| `realtime.channel_namespace` | `BE` | No | No | `sprintdeck` | Namespace Centrifugo dedicato a SprintDeck per isolamento multi-app |
+| `realtime.timeout_seconds` | `BE` | No | No | `1.5` | Timeout chiamata HTTP best-effort verso Centrifugo |
 | `VITE_API_BASE_URL` | `FE` | No | No | `/api/v1` | Base URL API opzionale lato build Vite (default `<BASE_URL>api/v1`) |
 | `VITE_BASE_PATH` | `FE` | No | No | `/` (`"/app/sprintdeck/"` in prod) | Base path Vite per deploy in sottopercorso su `luigifiorelli.it` |
 
@@ -148,14 +157,15 @@ Il rilascio sul VPS è manuale e controllato dall'operatore trasferendo il conte
     5. Crea l'archivio compresso `dist/sprintdeck-<env>-v<version>.tar.gz` e **cancella tutti i file sciolti** da `dist/`.
     6. Copia lo script di installazione completo `scripts/install.sh` in `dist/install.sh`.
 - **Script di installazione in `dist/`:**
-  - Comando sul VPS: `./install.sh [--target /var/www/sprintdeck] [--skip-reload]`
+  - Comando sul VPS: `./install.sh [--target /var/www/sprintdeck] [--skip-centrifugo] [--skip-reload]`
   - Azioni:
     1. Verifica prerequisiti (`php`, `tar`, estensione `pdo_mysql`).
-    2. Scompatta l'archivio `sprintdeck-*.tar.gz` nella directory target (creando un backup automatico della release precedente per rollback rapido).
-    3. **Configurazione non distruttiva:** verifica se `<target>/backend/config/config.json` esiste già: se **non esiste**, lo crea da `config.template.json` generando una password admin casuale (hash Argon2id salvato in `config.json`, password stampata 1 sola volta); se **esiste già**, lo lascia **inalterato**.
-    4. Esegue `php <target>/backend/bin/migrate.php up` (solo se il DB è già raggiungibile/configurato, altrimenti informa l'operatore di completare le credenziali DB in `config.json` e rilanciare `migrate.php up`).
-    5. Esegue eventuale `reload` leggero di `nginx` / `php-fpm` solo se richiesto/consentito (`systemctl reload`), senza toccare alcun file di configurazione di sistema.
-  - **Confine rigoroso sui file di sistema:** `install.sh` **non modifica mai** `/etc/nginx/*`, `/etc/systemd/*`, `/etc/php/*` o `/etc/cron*`. I template di configurazione Nginx e cron per la prima messa in esercizio sono forniti separatamente in `infra/system-setup/` per esecuzione manuale consapevole.
+    2. **Installazione condizionale Centrifugo (se non già presente e senza `--skip-centrifugo`):** verifica se `centrifugo` è già presente sul sistema (binario / `centrifugo.service` / `/etc/centrifugo/config.json`). Se **già presente**, lo lascia completamente inalterato (proteggendo eventuali altri applicativi del VPS); se **assente**, scarica il binario ufficiale pinnato con verifica SHA256, crea utente dedicato `centrifugo`, genera `/etc/centrifugo/config.json` con chiavi CSPRNG + namespace `sprintdeck` e avvia `centrifugo.service` su `127.0.0.1:8000`.
+    3. Scompatta l'archivio `sprintdeck-*.tar.gz` nella directory target (creando un backup automatico della release precedente per rollback rapido).
+    4. **Configurazione non distruttiva:** verifica se `<target>/backend/config/config.json` esiste già: se **non esiste**, lo crea da `config.template.json` generando una password admin casuale (hash Argon2id salvato in `config.json`, password stampata 1 sola volta) e precompila `realtime.*` leggendo le chiavi da `/etc/centrifugo/config.json` (se leggibile); se **esiste già**, lo lascia **inalterato**.
+    5. Esegue `php <target>/backend/bin/migrate.php up` (solo se il DB è già raggiungibile/configurato, altrimenti informa l'operatore di completare le credenziali DB in `config.json` e rilanciare `migrate.php up`).
+    6. Esegue eventuale `reload` leggero di `nginx` / `php-fpm` solo se richiesto/consentito (`systemctl reload`), senza toccare alcun file di configurazione Nginx esistente.
+  - **Confine rigoroso sui file Nginx/PHP/Cron:** `install.sh` **non modifica mai** `/etc/nginx/*`, `/etc/php/*` o `/etc/cron*` (e non sovrascrive mai `/etc/centrifugo/config.json` se già esistente). I template manuali Nginx (`nginx-sprintdeck.conf.example`, `nginx-centrifugo.conf.example`), Centrifugo (`centrifugo-config.json.example`, `centrifugo.service.example`) e cron sono forniti in `infra/system-setup/`.
 
 ### 8.2 Rilascio, Migrazioni DB e Rollback
 - **Strategia di rilascio:** Estrazione atomica del pacchetto `dist/` sul VPS con conservazione del backup della release precedente in `<target>/.releases-backup/`.

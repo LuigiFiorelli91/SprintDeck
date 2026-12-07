@@ -45,6 +45,7 @@ flowchart TB
     Controllers --> Services["Domain Services (Sessions, Rounds, Stats, Contact, Admin)"]
     Services --> Repos["PDO Repositories (Parameterized SQL)"]
     Services --> MailAdapter["MailerPort (PHPMailer / Mock)"]
+    Services --> RealtimeAdapter["RealtimePublisherInterface (Centrifugo / Null)"]
     Repos --> DB[("MariaDB")]
 ```
 
@@ -101,7 +102,8 @@ backend/
 │   │   ├── Audit/               # AuditRepository
 │   │   └── System/              # HealthController, PublicConfigController, ChangelogController
 │   └── Integrations/
-│       └── Mail/                # MailerInterface, PhpMailerAdapter, NullMailerAdapter (test)
+│       ├── Mail/                # MailerInterface, PhpMailerAdapter, NullMailerAdapter (test)
+│       └── Realtime/            # RealtimePublisherInterface, CentrifugoPublisher, NullRealtimePublisher, CentrifugoTokenGenerator
 ├── tests/
 │   ├── Unit/                    # Deck, Stats, Advice, InputSanitizer, CsvSanitizer
 │   ├── Integration/             # API + MariaDB test (inclusi 401/403/IDOR/XSS/SQLi/CSV)

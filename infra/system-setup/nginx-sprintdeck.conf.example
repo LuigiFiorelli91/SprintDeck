@@ -3,8 +3,10 @@
 # MANUAL SETUP ONLY: Never applied automatically by dist/install.sh.
 #
 # HOW TO INTEGRATE IN /etc/nginx/sites-available/luigifiorelli.it:
-# Paste the block below INSIDE the HTTPS `server { ... }` block of luigifiorelli.it,
-# IMMEDIATELY BEFORE the existing `location ^~ /app/ { ... }` block!
+# 1. Paste the block below INSIDE the HTTPS `server { ... }` block of luigifiorelli.it,
+#    IMMEDIATELY BEFORE the existing `location ^~ /app/ { ... }` block!
+# 2. For Real-Time Push (Centrifugo), also add `nginx-centrifugo.conf.example` ONCE
+#    and ensure your Content-Security-Policy allows `connect-src 'self' wss:;`.
 # ==============================================================================
 
     # 1a. SprintDeck — Planning Poker (/var/www/luigifiorelli.it/app/sprintdeck)

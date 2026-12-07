@@ -8,6 +8,8 @@ use SprintDeck\Common\ClockInterface;
 use SprintDeck\Common\Exception\AppException;
 use SprintDeck\Common\Security\InputSanitizer;
 use SprintDeck\Config\AppConfig;
+use SprintDeck\Integrations\Realtime\NullRealtimePublisher;
+use SprintDeck\Integrations\Realtime\RealtimePublisherInterface;
 use SprintDeck\Modules\Audit\AuditRepository;
 use SprintDeck\Modules\Session\PlanningPokerRepositoryInterface;
 use SprintDeck\Modules\Session\SessionService;
@@ -23,6 +25,7 @@ final readonly class RoundService
         private AppConfig $config,
         private ClockInterface $clock,
         private ?AuditRepository $audit = null,
+        private RealtimePublisherInterface $realtime = new NullRealtimePublisher(),
     ) {
     }
 
@@ -54,6 +57,11 @@ final readonly class RoundService
             $this->audit?->record('round.revealed', 'system', 'auto', $session['id'], $ipAddress, ['roundId' => $roundId]);
         }
 
+        $this->realtime->publishRoomChanged(
+            $session['sessionToken'],
+            $result['autoRevealed'] ? 'round_auto_revealed' : 'vote_cast',
+        );
+
         return $this->sessionService->getState($sessionToken, $userToken);
     }
 
@@ -73,6 +81,7 @@ final readonly class RoundService
         if ($round['status'] === 'voting') {
             $this->repo->revealRound($session['id'], $roundId, $this->clock->now());
             $this->audit?->record('round.revealed', 'moderator', 'participant:' . $moderator['id'], $session['id'], $ipAddress, ['roundId' => $roundId]);
+            $this->realtime->publishRoomChanged($session['sessionToken'], 'round_revealed');
         }
 
         return $this->sessionService->getState($sessionToken, $userToken);
@@ -93,6 +102,7 @@ final readonly class RoundService
 
         $this->repo->resetRound($session['id'], $roundId, $this->clock->now());
         $this->audit?->record('round.reset', 'moderator', 'participant:' . $moderator['id'], $session['id'], $ipAddress, ['roundId' => $roundId]);
+        $this->realtime->publishRoomChanged($session['sessionToken'], 'round_reset');
 
         return $this->sessionService->getState($sessionToken, $userToken);
     }
@@ -121,6 +131,7 @@ final readonly class RoundService
         $description = $descRaw !== '' ? $descRaw : null;
 
         $this->repo->addRound($session['id'], $title, $description);
+        $this->realtime->publishRoomChanged($session['sessionToken'], 'round_created');
 
         return $this->sessionService->getState($sessionToken, $userToken);
     }
@@ -143,6 +154,7 @@ final readonly class RoundService
         }
 
         $this->repo->setActiveRound($session['id'], $roundId, $this->clock->now());
+        $this->realtime->publishRoomChanged($session['sessionToken'], 'round_activated');
 
         return $this->sessionService->getState($sessionToken, $userToken);
     }
@@ -182,6 +194,7 @@ final readonly class RoundService
             'roundId' => $roundId,
             'acceptedVote' => $acceptedVote,
         ]);
+        $this->realtime->publishRoomChanged($session['sessionToken'], 'round_accepted');
 
         return $this->sessionService->getState($sessionToken, $userToken);
     }

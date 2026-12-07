@@ -19,6 +19,7 @@ import { ApiError, apiGet, apiMutate, downloadRoomExport } from '../../lib/apiCl
 import { loadSavedDisplayName, saveDisplayName } from '../../lib/storage';
 import type { Participant, RoomState } from '../../types/api';
 import { PokerCard } from './PokerCard';
+import { useRoomRealtime } from './useRoomRealtime';
 
 const AVATAR_PALETTE = [
   'bg-indigo-600 text-white',
@@ -53,6 +54,7 @@ export function RoomPage() {
   const [newRoundTitle, setNewRoundTitle] = useState('');
   const [newRoundDesc, setNewRoundDesc] = useState('');
   const [resetNonce, setResetNonce] = useState(0);
+  const [realtimeActive, setRealtimeActive] = useState(false);
 
   const stateQuery = useQuery({
     queryKey: ['roomState', sessionToken],
@@ -69,6 +71,9 @@ export function RoomPage() {
       ) {
         return false;
       }
+      if (realtimeActive) {
+        return 60_000;
+      }
       const sec = query.state.data?.session.pollingIntervalSeconds ?? 3;
       return sec * 1000;
     },
@@ -82,6 +87,19 @@ export function RoomPage() {
   const room = stateQuery.data;
   const activeRound = room?.activeRound ?? null;
   const isModerator = room?.me.role === 'moderator';
+
+  const isTerminalRoomError =
+    stateQuery.error instanceof ApiError && [403, 404, 410].includes(stateQuery.error.status);
+
+  const { isRealtimeConnected } = useRoomRealtime({
+    sessionToken,
+    enabled: Boolean(sessionToken && room && !isTerminalRoomError),
+    offlineTimeoutSeconds: room?.session.offlineTimeoutSeconds ?? 15,
+  });
+
+  useEffect(() => {
+    setRealtimeActive(isRealtimeConnected);
+  }, [isRealtimeConnected]);
 
   useEffect(() => {
     if (room?.session.title) {

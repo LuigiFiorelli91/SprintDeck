@@ -23,6 +23,9 @@ use SprintDeck\Config\AppConfig;
 use SprintDeck\Config\VersionProvider;
 use SprintDeck\Integrations\Mail\MailerInterface;
 use SprintDeck\Integrations\Mail\PhpMailerAdapter;
+use SprintDeck\Integrations\Realtime\CentrifugoPublisher;
+use SprintDeck\Integrations\Realtime\NullRealtimePublisher;
+use SprintDeck\Integrations\Realtime\RealtimePublisherInterface;
 use SprintDeck\Modules\Admin\AdminAuthController;
 use SprintDeck\Modules\Admin\AdminAuthMiddleware;
 use SprintDeck\Modules\Admin\AdminAuthService;
@@ -64,6 +67,7 @@ final class AppFactory
         ?ContactRepositoryInterface $contactRepo = null,
         ?AdminRepositoryInterface $adminRepo = null,
         ?MailerInterface $mailer = null,
+        ?RealtimePublisherInterface $realtime = null,
     ): App {
         $app = SlimAppFactory::create();
         if ($config->basePath !== '') {
@@ -83,6 +87,9 @@ final class AppFactory
         $contacts = $contactRepo ?? new DatabaseContactRepository($db);
         $adminDataRepo = $adminRepo ?? new DatabaseAdminRepository($db);
         $mailAdapter = $mailer ?? new PhpMailerAdapter($config);
+        $realtimePublisher = $realtime ?? ($config->isRealtimeEnabled()
+            ? new CentrifugoPublisher($config, $logger)
+            : new NullRealtimePublisher($config->realtimeChannelNamespace));
 
         $usesInMemoryDoubles = $adminSessions !== null || $pokerRepo !== null || $contactRepo !== null || $adminRepo !== null;
         $audit = $auditRepository ?? ($usesInMemoryDoubles ? null : new AuditRepository($db));
@@ -91,11 +98,11 @@ final class AppFactory
         $publicConfigController = new PublicConfigController($config, $versionProvider);
         $changelogController = new ChangelogController($versionProvider);
 
-        $sessionService = new SessionService($ppRepo, $config, $clk, $audit);
+        $sessionService = new SessionService($ppRepo, $config, $clk, $audit, $realtimePublisher);
         $exportService = new ExportService($ppRepo, $sessionService);
         $sessionController = new SessionController($sessionService, $exportService);
 
-        $roundService = new RoundService($ppRepo, $sessionService, $config, $clk, $audit);
+        $roundService = new RoundService($ppRepo, $sessionService, $config, $clk, $audit, $realtimePublisher);
         $roundController = new RoundController($roundService);
 
         $contactService = new ContactService($contacts, $mailAdapter, $limiter, $logger, $audit);
@@ -117,6 +124,8 @@ final class AppFactory
         $app->post('/api/v1/sessions', [$sessionController, 'create']);
         $app->post('/api/v1/sessions/{sessionToken}/join', [$sessionController, 'join']);
         $app->get('/api/v1/sessions/{sessionToken}/state', [$sessionController, 'state']);
+        $app->get('/api/v1/sessions/{sessionToken}/realtime-token', [$sessionController, 'realtimeToken']);
+        $app->post('/api/v1/sessions/{sessionToken}/heartbeat', [$sessionController, 'heartbeat']);
         $app->post('/api/v1/sessions/{sessionToken}/participants/{participantId}/ban', [$sessionController, 'ban']);
         $app->get('/api/v1/sessions/{sessionToken}/export', [$sessionController, 'export']);
 

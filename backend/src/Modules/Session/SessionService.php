@@ -12,6 +12,9 @@ use SprintDeck\Common\ClockInterface;
 use SprintDeck\Common\Exception\AppException;
 use SprintDeck\Common\Security\InputSanitizer;
 use SprintDeck\Config\AppConfig;
+use SprintDeck\Integrations\Realtime\CentrifugoTokenGenerator;
+use SprintDeck\Integrations\Realtime\NullRealtimePublisher;
+use SprintDeck\Integrations\Realtime\RealtimePublisherInterface;
 use SprintDeck\Modules\Audit\AuditRepository;
 use SprintDeck\Modules\Deck\DeckBuilder;
 use SprintDeck\Modules\Stats\RoundStatisticsCalculator;
@@ -25,6 +28,7 @@ final readonly class SessionService
         private AppConfig $config,
         private ClockInterface $clock,
         private ?AuditRepository $audit = null,
+        private RealtimePublisherInterface $realtime = new NullRealtimePublisher(),
     ) {
     }
 
@@ -132,6 +136,8 @@ final readonly class SessionService
             $this->audit?->record('participant.joined', $participant['role'], 'participant:' . $participant['id'], $session['id'], $ipAddress, null);
         }
 
+        $this->realtime->publishRoomChanged($session['sessionToken'], 'participant_joined');
+
         return $this->getState($sessionToken, $userToken);
     }
 
@@ -174,6 +180,7 @@ final readonly class SessionService
                 $this->config->offlineTimeoutSeconds,
             );
             if ($autoRevealed) {
+                $this->realtime->publishRoomChanged($session['sessionToken'], 'round_auto_revealed');
                 $reloaded = $this->repo->findRound($session['id'], $activeRound['id']);
                 if ($reloaded !== null) {
                     $activeRound = $reloaded;
@@ -286,8 +293,90 @@ final readonly class SessionService
         $this->audit?->record('participant.banned', 'moderator', 'participant:' . $moderator['id'], $session['id'], $ipAddress, [
             'bannedParticipantId' => $targetParticipantId,
         ]);
+        $this->realtime->publishRoomChanged($session['sessionToken'], 'participant_banned');
 
         return $this->getState($sessionToken, $userToken);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function issueRealtimeToken(string $sessionToken, string $userToken): array
+    {
+        $session = $this->requireActiveSession($sessionToken);
+        $me = $this->repo->findParticipantByToken($session['id'], $userToken);
+
+        if ($me !== null && $me['isBanned']) {
+            throw new AppException(403, 'PARTICIPANT_BANNED', 'You have been removed from this session by the moderator.');
+        }
+
+        if (!$this->config->isRealtimeEnabled()) {
+            return [
+                'enabled' => false,
+                'wsUrl' => null,
+                'channel' => null,
+                'connectionToken' => null,
+                'subscriptionToken' => null,
+                'expiresAt' => null,
+            ];
+        }
+
+        $nowUnix = $this->clock->now()->getTimestamp();
+        $ttlSeconds = 3600;
+        $subject = $me !== null
+            ? 'p:' . $me['id']
+            : 'anon:' . substr(hash('sha256', strtolower(trim($userToken))), 0, 16);
+        $channel = $this->realtime->channelForSession($session['sessionToken']);
+
+        $generator = new CentrifugoTokenGenerator($this->config->realtimeTokenHmacSecret);
+
+        return [
+            'enabled' => true,
+            'wsUrl' => $this->config->realtimePublicWsUrl,
+            'channel' => $channel,
+            'connectionToken' => $generator->generateConnectionToken($subject, $nowUnix, $ttlSeconds),
+            'subscriptionToken' => $generator->generateSubscriptionToken($subject, $channel, $nowUnix, $ttlSeconds),
+            'expiresAt' => gmdate('Y-m-d\TH:i:s\Z', $nowUnix + $ttlSeconds),
+        ];
+    }
+
+    /**
+     * @return array{ok: bool, serverTime: string}
+     */
+    public function heartbeat(string $sessionToken, string $userToken): array
+    {
+        $session = $this->requireActiveSession($sessionToken);
+        $now = $this->clock->now();
+        $me = $this->repo->findParticipantByToken($session['id'], $userToken);
+
+        if ($me !== null && $me['isBanned']) {
+            throw new AppException(403, 'PARTICIPANT_BANNED', 'You have been removed from this session by the moderator.');
+        }
+
+        if ($me !== null) {
+            $this->repo->touchParticipant($me['id'], $now);
+            $this->repo->touchSessionActivity($session['id'], $now);
+        }
+
+        if ($session['activeRoundId'] !== null) {
+            $activeRound = $this->repo->findRound($session['id'], $session['activeRoundId']);
+            if ($activeRound !== null && $activeRound['status'] === 'voting') {
+                $autoRevealed = $this->repo->checkAutoRevealOnPolling(
+                    $session['id'],
+                    $activeRound['id'],
+                    $now,
+                    $this->config->offlineTimeoutSeconds,
+                );
+                if ($autoRevealed) {
+                    $this->realtime->publishRoomChanged($session['sessionToken'], 'round_auto_revealed');
+                }
+            }
+        }
+
+        return [
+            'ok' => true,
+            'serverTime' => $now->setTimezone(new DateTimeZone('UTC'))->format('Y-m-d\TH:i:s\Z'),
+        ];
     }
 
     /**

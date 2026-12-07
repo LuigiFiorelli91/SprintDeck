@@ -25,6 +25,10 @@ final readonly class PublicConfigController
             'pollingIntervalSeconds' => $this->config->pollingIntervalSeconds,
             'offlineTimeoutSeconds' => $this->config->offlineTimeoutSeconds,
             'sessionExpirationDays' => $this->config->sessionExpirationDays,
+            'realtime' => [
+                'enabled' => $this->config->isRealtimeEnabled(),
+                'wsUrl' => $this->config->isRealtimeEnabled() ? $this->config->realtimePublicWsUrl : null,
+            ],
             'supportedLanguages' => ['it', 'en', 'es', 'fr'],
             'deckPresets' => [
                 'modified_fibonacci' => ['0', '0.5', '1', '2', '3', '5', '8', '13', '20', '40', '100'],

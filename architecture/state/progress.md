@@ -5,7 +5,7 @@
 ## 1. Stato Corrente
 
 - **Progetto:** `SprintDeck — Planning Poker`
-- **Versione applicazione corrente:** `1.3.0`
+- **Versione applicazione corrente:** `1.4.1`
 - **Fase attiva:** `FASE_3_MANUTENZIONE`
 - **Profilo Harness:** `STANDARD`
 - **Milestone corrente:** `M5`
@@ -44,6 +44,8 @@
 
 | Data | Ruolo / Agente | Milestone / CR | Sintesi svolta | Esito Gate / Commit |
 |---|---|---|---|---|
+| `2026-12-07` | `Implementer` | `CHG-005` | Warning esplicito `[WARNING]` in `scripts/install.sh` e fallback automatico al polling HTTP (non bloccante) se Centrifugo non è installato o non è attivo, build `v1.4.1` | `PASS — v1.4.1` |
+| `2026-12-07` | `Implementer` | `CR-004` | Notifiche push real-time via Centrifugo self-hosted multi-app (Push-to-Invalidate + JWT HS256 scoped + heartbeat + fallback polling + installazione condizionale in `install.sh` + template infra + README), build `v1.4.0` | `PASS — v1.4.0` |
 | `2026-12-07` | `Implementer` | `CR-003` | Animazioni UI leggere 100% CSS (ingresso partecipanti, carte votate, flip 3D reveal con micro-stagger, nuovo gioco/turno/reset, modali, toast, Home e wizard), build `v1.3.0` | `PASS — v1.3.0` |
 | `2026-12-07` | `Implementer` | `CR-002` | Potenziamento Dashboard Admin (KPI, breakdown, filtri) + Modale Dettagli Sessione (IP, partecipanti, turni) + migrazione `000002`, build `v1.2.0` | `PASS — v1.2.0` |
 | `2026-12-07` | `Implementer` | `CHG-004` | Crediti autore Luigi Fiorelli (`luigifiorelli.it`) nel footer e pagina Contatti; rimossa licenza MIT dal footer | `PASS — v1.1.2` |

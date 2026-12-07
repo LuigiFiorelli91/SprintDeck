@@ -256,6 +256,18 @@
 - **Regole di validazione e limiti:** Paginazione obbligatoria (`pageSize` default 20, max 100); eliminazione messaggi/sessioni richiede conferma in dialog distruttivo.
 - **Edge case noti:** Nessuna sessione scaduta alla pulizia → risponde `200 OK` con `deletedCount: 0`.
 
+#### `FR-015` — Sincronizzazione real-time push via Centrifugo (multi-app) con fallback automatico al polling
+- **Priorità:** `POST-MVP` *(attivata in `CR-004`)*
+- **Attore/i:** `ROLE_MODERATOR`, `ROLE_PARTICIPANT`
+- **User Story:** Come partecipante o moderatore in una stanza live, voglio ricevere istantaneamente gli aggiornamenti (voti, svelamento, reset, cambi turno, ingressi/ban) tramite push WebSocket/SSE senza polling continuo ogni 3 secondi, con fallback trasparente al polling se l'hub non è attivo.
+- **Precondizioni:** `realtime.driver = "centrifugo"` in `backend/config/config.json` e Hub Centrifugo raggiungibile (altrimenti fallback automatico a `FR-004`).
+- **Criteri di accettazione (verificabili):**
+  - **Dato** una stanza attiva con `realtime.driver = "centrifugo"` **Quando** un partecipante vota o il moderatore esegue reveal/reset/cambio turno/ban **Allora** il backend pubblica in modo best-effort un evento anonimo `state_changed` sul canale `sprintdeck:room_<sha256(sessionToken)>` e i client connessi invalidano subito la query di stato senza polling ogni 3s.
+  - **Dato** una stanza con Centrifugo disabilitato o temporaneamente irraggiungibile **Quando** i client operano nella stanza **Allora** il frontend torna automaticamente al polling HTTP ogni `pollingIntervalSeconds` (default `3s`) e le mutazioni REST continuano a funzionare senza errori.
+  - **Dato** un partecipante connesso in modalità real-time **Quando** la tab è visibile **Allora** il client invia un heartbeat leggero (`POST /api/v1/sessions/{sessionToken}/heartbeat`) per mantenere accurato lo stato `isOnline` (`15s`).
+- **Regole di validazione e limiti:** Nessun voto né PII transita su Centrifugo (pattern Push-to-Invalidate); i JWT client sono firmati HS256 e vincolati esclusivamente al canale della stanza corrente.
+- **Edge case noti:** Partecipante bannato o sessione scaduta che richiede `/realtime-token` → rifiuto `403 PARTICIPANT_BANNED` / `410 SESSION_EXPIRED`.
+
 ---
 
 ## 5. Flussi Critici End-to-End
@@ -394,6 +406,7 @@ stateDiagram-v2
 | Evento trigger | Destinatario | Canale | Contenuto chiave / Template | Sincrono o Asincrono |
 |---|---|---|---|---|
 | Invio form Contatti (`FR-012`) | Indirizzo email configurato in `backend/config/config.json` | Email (SMTP / `mail()` VPS) | Mittente, email, oggetto, corpo sanitizzato in testo puro + link Dashboard Admin | Sincrono con timeout corto (`10s`) e graceful fallback (salvataggio DB garantito) |
+| Mutazione stato stanza (`FR-015`) | Tutti i client connessi al canale `sprintdeck:room_<hash>` | Centrifugo Push (WebSocket / SSE) | Segnale anonimo `{ type: "state_changed", reason, ts }` (zero voti/PII) per invalidazione TanStack Query | Best-effort con timeout breve (`1.5s`) e fallback automatico al polling HTTP |
 
 ---
 

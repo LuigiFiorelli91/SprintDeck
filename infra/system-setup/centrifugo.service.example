@@ -1,0 +1,29 @@
+# ==============================================================================
+# Systemd unit for Centrifugo Shared Real-Time Hub (Multi-App VPS)
+# Reference file: /etc/systemd/system/centrifugo.service
+# Installed automatically by dist/install.sh ONLY if Centrifugo is not already present.
+# Reload config without dropping connections: sudo systemctl reload centrifugo
+# ==============================================================================
+
+[Unit]
+Description=Centrifugo Shared Real-Time Messaging Hub
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=centrifugo
+Group=centrifugo
+ExecStart=/usr/local/bin/centrifugo --config=/etc/centrifugo/config.json
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=3
+LimitNOFILE=65536
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=/etc/centrifugo
+
+[Install]
+WantedBy=multi-user.target

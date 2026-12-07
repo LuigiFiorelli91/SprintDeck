@@ -290,6 +290,28 @@
         "lastVerifiedAt": "2026-12-06",
         "reviewerStatus": "pending"
       }
+    },
+    {
+      "id": "FR-015",
+      "title": "Sincronizzazione real-time push via Centrifugo self-hosted multi-app con fallback automatico al polling",
+      "priority": "POST-MVP",
+      "milestone": "CR-004",
+      "status": "verified",
+      "businessRules": ["BR-001", "BR-002"],
+      "acceptanceCriteria": [
+        "Dato realtime.driver = centrifugo Quando avviene una mutazione stanza Allora il BE pubblica un segnale anonimo state_changed su Centrifugo e il FE invalida la query senza polling continuo 3s.",
+        "Dato Centrifugo spento/disabilitato o connessione caduta Quando si usa la stanza Allora il FE attiva automaticamente il fallback al polling HTTP 3s senza errori."
+      ],
+      "verificationEvidence": {
+        "tests": [
+          "backend/tests/Unit/RealtimeCentrifugoTest.php",
+          "frontend/src/features/room/useRoomRealtime.test.tsx"
+        ],
+        "runtimeCheck": "PHPUnit 36/36 (305 assertions), PHP-CS-Fixer 0/63, ESLint + tsc + Prettier OK, Vitest 7/7 OK",
+        "lastVerifiedCommit": "working-tree-cr-004",
+        "lastVerifiedAt": "2026-12-07",
+        "reviewerStatus": "pending"
+      }
     }
   ]
 }

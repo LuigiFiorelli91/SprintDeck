@@ -23,6 +23,7 @@
 | Styling | `tailwindcss` + `@tailwindcss/vite` | `^4.0` | Utility CSS mappata sui token di `design-spec.md` |
 | Icone | `lucide-react` | `^0.468` | Set icone accessibili |
 | Server State & Polling | `@tanstack/react-query` | `^5.62` | Polling stanza (`refetchInterval`), cache, mutazioni, retry |
+| Real-Time Push | `centrifuge` | `^5.2` | Client WebSocket/SSE leggero verso Centrifugo (Push-to-Invalidate + fallback automatico al polling) |
 | Form & Validazione | `react-hook-form` + `zod` + `@hookform/resolvers` | `^7.54` / `^3.24` / `^3.9` | Validazione tipizzata form creazione, nome, contatti, login |
 | Internazionalizzazione | `i18next` + `react-i18next` | `^24.0` / `^15.2` | Multilingua `IT`, `EN`, `ES`, `FR` |
 | Grafici Dashboard | `recharts` | `^2.15` | Grafico trend 30 gg in Dashboard Admin (lazy loaded) |
@@ -139,7 +140,7 @@ Ogni schermata implementa: `Skeleton` al caricamento iniziale, `EmptyState` chia
 - **Client HTTP (`src/lib/apiClient.ts`):** Wrapper tipizzato su `fetch` nativo con `credentials: 'same-origin'`, invio automatico di `X-User-Token` / `X-Session-Token` sulle chiamate stanza, `X-CSRF-Token` sulle mutazioni admin, `Accept-Language` corrente e parsing uniforme dell'envelope `data` / `error`.
 - **Condivisione tipi:** Interfacce TypeScript rigorose in `src/features/*/types/` allineate 1:1 ai contratti JSON di `api-spec.md`.
 - **Optimistic UI:** Evidenziazione immediata della carta cliccata nella mano con riconciliazione/rollback sulla risposta del server; tutte le statistiche e lo svelamento arrivano sempre come fonte di verità dal BE.
-- **Real-Time:** Polling HTTP via TanStack Query (`ADR-005`).
+- **Real-Time:** Push-to-Invalidate via **Centrifugo** (`useRoomRealtime.ts`, `ADR-011`) quando abilitato (`GET /api/v1/config/public`), con disattivazione del polling 3s a connessione attiva, heartbeat leggero ogni 10s (`POST .../heartbeat`) e fallback automatico al polling HTTP TanStack Query (`ADR-005`) se Centrifugo è spento o disconnesso.
 
 ---
 

@@ -1,0 +1,36 @@
+{
+  "client": {
+    "token": {
+      "hmac_secret_key": "REPLACE_WITH_64_HEX_RANDOM_SECRET"
+    },
+    "allowed_origins": [
+      "https://luigifiorelli.it"
+    ]
+  },
+  "http_api": {
+    "key": "REPLACE_WITH_64_HEX_RANDOM_API_KEY"
+  },
+  "http_server": {
+    "address": "127.0.0.1",
+    "port": "8000"
+  },
+  "channel": {
+    "without_namespace": {
+      "allow_subscribe_for_client": false
+    },
+    "namespaces": [
+      {
+        "name": "sprintdeck",
+        "allow_subscribe_for_client": false
+      },
+      {
+        "name": "other_app_example",
+        "allow_subscribe_for_client": false,
+        "presence": false,
+        "history_size": 20,
+        "history_ttl": "300s",
+        "history_recover": true
+      }
+    ]
+  }
+}

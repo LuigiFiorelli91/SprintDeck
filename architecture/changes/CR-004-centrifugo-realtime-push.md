@@ -2,9 +2,9 @@
 
 - **ID:** `CR-004`
 - **Track:** `COMPLEX` *(motivo: multi-modulo Backend + Frontend + Infrastruttura VPS, nuovi endpoint API `/realtime-token` e `/heartbeat`, nuovi segreti/parametri `realtime.*` in `config.json`, nuova dipendenza FE `centrifuge`, installazione condizionale Centrifugo in `install.sh`, impatto sicurezza JWT/CSP e nuovo ADR)*
-- **Stato:** `PROPOSTA`
+- **Stato:** `COMPLETATA`
 - **Data creazione:** `2026-12-07`
-- **Data completamento:** `—`
+- **Data completamento:** `2026-12-07`
 - **Tipo bump versione previsto:** `MINOR` (`1.3.0` → `1.4.0`)
 
 ---
@@ -75,9 +75,9 @@
 
 ## 3. Piano di Implementazione e Verifica
 
-- [ ] **Step 1 — Aggiornamento specifiche SSOT:**
+- [x] **Step 1 — Aggiornamento specifiche SSOT:**
   - Aggiornare `functional-spec.md`, `api-spec.md`, `security.md`, `architecture-backend.md`, `architecture-frontend.md`, `infrastructure.md`, `implementation-plan.md` (`ADR-011`) e `architecture/state/features.json`.
-- [ ] **Step 2 — Backend Config & Modulo Real-Time:**
+- [x] **Step 2 — Backend Config & Modulo Real-Time:**
   - Aggiungere la sezione `realtime` (`driver`, `api_url`, `api_key`, `token_hmac_secret`, `public_ws_url`, `channel_namespace`, `timeout_seconds`) in `backend/config/config.template.json` e `AppConfig.php` (retrocompatibile se la chiave `realtime` manca in vecchi `config.json` → default `driver: "none"`).
   - Implementare `backend/src/Integrations/Realtime/`:
     - `RealtimePublisherInterface`
@@ -88,20 +88,20 @@
   - Aggiornare `PublicConfigController` per esporre `realtime.enabled` e `realtime.wsUrl` (mai esporre `api_key` né `token_hmac_secret`).
   - Pubblicare `state_changed` in `SessionService` (`join`, `ban`) e `RoundService` (`vote`, `reveal`, `reset`, `createRound`, `activateRound`, `acceptRound`).
   - Aggiornare `SecurityHeadersMiddleware` (CSP `connect-src 'self' wss: ws:` in dev / `wss:` in prod quando realtime è abilitato).
-- [ ] **Step 3 — Frontend Real-Time & Fallback:**
+- [x] **Step 3 — Frontend Real-Time & Fallback:**
   - Installare `centrifuge` in `frontend/package.json`.
   - Aggiornare tipi API in `frontend/src/types/api.ts` e metodi in `frontend/src/lib/apiClient.ts` (`getRealtimeToken`, `sendHeartbeat`).
   - Creare `frontend/src/features/room/useRoomRealtime.ts` (connessione WebSocket/SSE con refresh automatico token, `invalidateQueries` su `state_changed`, stato `isRealtimeConnected`, heartbeat leggero ogni 10s su tab visibile).
   - Integrare `useRoomRealtime` in `RoomPage.tsx`: polling `3s` solo quando `!isRealtimeConnected`, safety-net `60s` quando connesso.
-- [ ] **Step 4 — Installer `scripts/install.sh` & Packaging:**
+- [x] **Step 4 — Installer `scripts/install.sh` & Packaging:**
   - Aggiungere in `scripts/install.sh` la logica idempotente di controllo/installazione di Centrifugo (rilevamento binario/servizio/config esistente, download pinnato con verifica SHA256 solo se assente, creazione utente/config/systemd, flag `--skip-centrifugo`, auto-configurazione `realtime.*` solo su prima installazione di `config.json`, promemoria snippet Nginx).
   - Verificare `build.sh` / `build.ps1` affinché il pacchetto `dist/` continui a essere pulito e completo.
-- [ ] **Step 5 — Template Infrastrutturali & Documentazione:**
+- [x] **Step 5 — Template Infrastrutturali & Documentazione:**
   - Creare `infra/system-setup/centrifugo-config.json.example`, `infra/system-setup/centrifugo.service.example`, `infra/system-setup/nginx-centrifugo.conf.example`.
   - Aggiornare `infra/system-setup/nginx-sprintdeck.conf.example` e `README.md` con tutte le istruzioni su Centrifugo, convivenza multi-app sul VPS, `install.sh` e avvio locale.
-- [ ] **Step 6 — Test & Verifica Meccanica:**
+- [x] **Step 6 — Test & Verifica Meccanica:**
   - Scrivere unit test PHPUnit per `CentrifugoTokenGenerator` (verifica firma HS256, `exp`, `channel`), `CentrifugoPublisher` / `NullRealtimePublisher`, e integration/security test per `/realtime-token` (`200`, `401`, `403` bannato, `410` scaduta) e `/heartbeat`.
   - Scrivere test Vitest per `useRoomRealtime` (connesso → invalidazione query senza polling 3s; disconnesso/disabilitato → fallback polling 3s).
   - Eseguire `composer run lint`, `composer run typecheck`, `composer run test:unit`, `npm run lint`, `npm run typecheck`, `npm run test:unit`, `npm run build` e `python harness/scripts/validate_harness.py --mode all --require-approved`.
-- [ ] **Step 7 — Chiusura & Versioning:**
+- [x] **Step 7 — Chiusura & Versioning:**
   - Bump versione a `1.4.0` (`VERSION`, `changelog.json`, `frontend/package.json`), aggiornare `architecture/state/progress.md`, marcare questo piano `COMPLETATA` e registrare la voce in `architecture/changes/HISTORY.md`.

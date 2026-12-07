@@ -80,8 +80,26 @@ export interface PublicConfig {
   pollingIntervalSeconds: number;
   offlineTimeoutSeconds: number;
   sessionExpirationDays: number;
+  realtime?: {
+    enabled: boolean;
+    wsUrl: string | null;
+  };
   supportedLanguages: string[];
   deckPresets: Record<DeckType, string[]>;
+}
+
+export interface RealtimeTokenResponse {
+  enabled: boolean;
+  wsUrl: string | null;
+  channel: string | null;
+  connectionToken: string | null;
+  subscriptionToken: string | null;
+  expiresAt: string | null;
+}
+
+export interface HeartbeatResponse {
+  ok: boolean;
+  serverTime: string;
 }
 
 export interface ChangelogEntry {

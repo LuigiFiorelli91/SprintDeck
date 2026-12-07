@@ -64,7 +64,7 @@
 | **Pubblico** | Landing page, guida Planning Poker, `changelog.json`, configurazione pubblica (`pollingIntervalSeconds`, preset mazzi) | Integrità, disponibilità, cache headers |
 | **Interno** | Titoli/descrizioni sessioni e turni, nickname (`display_name`), voti, statistiche aggregate | Isolamento via `session_token` GUID (128 bit), sanitizzazione anti-XSS, scadenza 60 gg |
 | **Confidenziale (PII)** | `sender_name`, `sender_email`, `subject`, `message_body` in `contact_messages`; `ip_address` in `participants`/`audit_logs`/`admin_sessions` | TLS obbligatorio, accesso esclusivo `ROLE_ADMIN`, zero PII nei log applicativi, cancellazione GDPR (`CASCADE` 60 gg su `participants`) |
-| **Riservato / Critico** | `user_token` (per stanza), hash Argon2id password admin, credenziali DB/SMTP in `config.json`, `token_hash` sessione admin | Fuori webroot pubblica, permessi file `0640`, mai loggati, mai esposti in API ad altri utenti |
+| **Riservato / Critico** | `user_token` (per stanza), hash Argon2id password admin, credenziali DB/SMTP e segreti Centrifugo (`realtime.api_key`, `realtime.token_hmac_secret`) in `config.json`, `token_hash` sessione admin | Fuori webroot pubblica, permessi file `0640`, mai loggati, mai esposti in API ad altri utenti |
 
 ---
 
@@ -102,7 +102,7 @@
 | Config pubblica, Changelog, Health | `Sì` | `Sì` | `Sì` | `Sì` | Pubblico con rate limit |
 | Invio messaggio Contatti (`POST /contact`) | `Sì` | `Sì` | `Sì` | `Sì` | Rate limit `5/15min` + honeypot |
 | Creazione sessione (`POST /sessions`) | `Sì` | `Sì` | `Sì` | `Sì` | Crea nuova sessione e assegna `ROLE_MODERATOR` |
-| Ingresso e polling stanza (`join`, `state`) | `No` | `Sì` (non bannato) | `Sì` | `No` (usa API admin) | `session_token` + `user_token` nella stessa sessione |
+| Ingresso, polling, heartbeat e token real-time (`join`, `state`, `heartbeat`, `realtime-token`) | `No` | `Sì` (non bannato) | `Sì` | `No` (usa API admin) | `session_token` + `user_token` nella stessa sessione; JWT Centrifugo vincolato al solo canale `sprintdeck:room_<hash>` |
 | Voto sul turno attivo (`PUT .../vote`) | `No` | `Proprio` | `Proprio` | `No` | Turno `voting`, non bannato, carta nel mazzo |
 | Export sessione `complete` (`GET .../export`) | `No` | `Sì` (sola lettura) | `Sì` | `No` | Solo `mode = complete`, `session_token` valido |
 | Moderazione (`reveal`, `reset`, `ban`, gestione/accettazione turni) | `No` | `No` (`403`) | `Propria sessione` | `No` | `participants.role = 'moderator'` sulla sessione |
@@ -147,7 +147,7 @@
   - `X-Frame-Options: DENY`
   - `Referrer-Policy: strict-origin-when-cross-origin`
   - `Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()`
-  - `Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'`
+  - `Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' wss:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'` *(in `development` è consentito anche `ws:` per Centrifugo locale)*
 - **CORS:** Allowlist esplicita configurata in `backend/config/config.json` (`security.cors_allowed_origins`); in produzione FE e API sono serviti sullo stesso origin dietro Nginx (nessun `*` con `credentials: true`).
 - **Rate Limiting & Payload Size Limits:** Limite massimo body JSON `64 KB` su tutte le API (rifiuto `413 Payload Too Large`); rate limiting applicativo su MariaDB (`rate_limits`) per login admin, contatti, creazione sessioni e polling anomalo.
 

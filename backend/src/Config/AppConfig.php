@@ -38,7 +38,23 @@ final readonly class AppConfig
         public string $mailFromAddress,
         public string $mailFromName,
         public string $mailContactRecipient,
+        public string $realtimeDriver = 'none',
+        public string $realtimeApiUrl = 'http://127.0.0.1:8000/api',
+        public string $realtimeApiKey = '',
+        public string $realtimeTokenHmacSecret = '',
+        public string $realtimePublicWsUrl = '/realtime/connection/websocket',
+        public string $realtimeChannelNamespace = 'sprintdeck',
+        public float $realtimeTimeoutSeconds = 1.5,
     ) {
+    }
+
+    public function isRealtimeEnabled(): bool
+    {
+        return $this->realtimeDriver === 'centrifugo'
+            && $this->realtimeApiUrl !== ''
+            && $this->realtimeApiKey !== ''
+            && $this->realtimeTokenHmacSecret !== ''
+            && $this->realtimePublicWsUrl !== '';
     }
 
     public static function fromFile(string $path): self
@@ -119,6 +135,33 @@ final readonly class AppConfig
             ? ''
             : '/' . trim($rawBasePath, '/');
 
+        $realtime = is_array($data['realtime'] ?? null) ? $data['realtime'] : [];
+        $realtimeDriver = trim(self::optionalString($realtime, 'driver', 'none'));
+        if (!in_array($realtimeDriver, ['none', 'centrifugo'], true)) {
+            throw new RuntimeException('Invalid realtime.driver; expected none or centrifugo.');
+        }
+
+        $realtimeApiUrl = rtrim(trim(self::optionalString($realtime, 'api_url', 'http://127.0.0.1:8000/api')), '/');
+        $realtimeApiKey = trim(self::optionalString($realtime, 'api_key', ''));
+        $realtimeTokenHmacSecret = trim(self::optionalString($realtime, 'token_hmac_secret', ''));
+        $realtimePublicWsUrl = trim(self::optionalString($realtime, 'public_ws_url', '/realtime/connection/websocket'));
+        $realtimeChannelNamespace = trim(self::optionalString($realtime, 'channel_namespace', 'sprintdeck'));
+        if ($realtimeChannelNamespace === '' || preg_match('/^[a-z0-9_-]{1,32}$/', $realtimeChannelNamespace) !== 1) {
+            throw new RuntimeException('Invalid realtime.channel_namespace; expected 1-32 lowercase alphanumeric, _ or - characters.');
+        }
+
+        $rawTimeout = $realtime['timeout_seconds'] ?? 1.5;
+        if ((!is_int($rawTimeout) && !is_float($rawTimeout)) || (float) $rawTimeout < 0.2 || (float) $rawTimeout > 10.0) {
+            throw new RuntimeException('Configuration number realtime.timeout_seconds must be between 0.2 and 10.0.');
+        }
+        $realtimeTimeoutSeconds = (float) $rawTimeout;
+
+        if ($realtimeDriver === 'centrifugo') {
+            if ($realtimeApiUrl === '' || $realtimeApiKey === '' || $realtimeTokenHmacSecret === '' || $realtimePublicWsUrl === '') {
+                throw new RuntimeException('When realtime.driver is centrifugo, api_url, api_key, token_hmac_secret, and public_ws_url are required.');
+            }
+        }
+
         return new self(
             env: $env,
             basePath: $basePath,
@@ -146,6 +189,13 @@ final readonly class AppConfig
             mailFromAddress: self::requireString($mail, 'from_address', 'mail.from_address'),
             mailFromName: self::requireString($mail, 'from_name', 'mail.from_name'),
             mailContactRecipient: self::requireString($mail, 'contact_recipient', 'mail.contact_recipient'),
+            realtimeDriver: $realtimeDriver,
+            realtimeApiUrl: $realtimeApiUrl,
+            realtimeApiKey: $realtimeApiKey,
+            realtimeTokenHmacSecret: $realtimeTokenHmacSecret,
+            realtimePublicWsUrl: $realtimePublicWsUrl,
+            realtimeChannelNamespace: $realtimeChannelNamespace,
+            realtimeTimeoutSeconds: $realtimeTimeoutSeconds,
         );
     }
 

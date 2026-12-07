@@ -1,5 +1,26 @@
 [
   {
+    "version": "1.4.1",
+    "date": "2026-12-07",
+    "title": "Warning esplicito in install.sh e fallback garantito al polling se Centrifugo non e installato",
+    "changes": [
+      "Resi interamente non bloccanti tutti i passaggi di installazione di Centrifugo in scripts/install.sh (estrazione, installazione binario, download, permessi o --skip-centrifugo).",
+      "Aggiunto banner [WARNING] esplicito a fine installazione quando Centrifugo non e installato o il servizio non e attivo, confermando il funzionamento automatico in fallback HTTP polling (realtime.driver = \"none\")."
+    ]
+  },
+  {
+    "version": "1.4.0",
+    "date": "2026-12-07",
+    "title": "CR-004 — Notifiche Push Real-Time con Centrifugo Self-Hosted Multi-App",
+    "changes": [
+      "Aggiunto supporto push real-time opzionale via Centrifugo (WebSocket/SSE) con pattern Push-to-Invalidate (zero voti e zero PII sull'hub) e fallback automatico al polling HTTP 3s.",
+      "Aggiunti endpoint backend GET /api/v1/sessions/{sessionToken}/realtime-token (JWT HS256 scoped per singola stanza) e POST /api/v1/sessions/{sessionToken}/heartbeat per presenza online leggera, oltre alla sezione realtime in config.template.json e /api/v1/config/public.",
+      "Integrato il client centrifuge nel frontend con hook useRoomRealtime: disattivazione polling continuo quando connesso, aggiornamento istantaneo su state_changed e ripristino automatico del polling in caso di disconnessione.",
+      "Aggiornato scripts/install.sh per verificare se Centrifugo e gia presente sul VPS e installarlo automaticamente (binario verificato SHA256 + systemd + config multi-app) solo se assente, senza mai sovrascrivere configurazioni esistenti.",
+      "Aggiunti template infrastrutturali multi-app in infra/system-setup/ (centrifugo-config.json.example, centrifugo.service.example, nginx-centrifugo.conf.example) e documentazione completa in README.md."
+    ]
+  },
+  {
     "version": "1.3.0",
     "date": "2026-12-07",
     "title": "CR-003 — Animazioni UI leggere (Partecipanti, Votazioni, Reveal 3D e Transizioni)",

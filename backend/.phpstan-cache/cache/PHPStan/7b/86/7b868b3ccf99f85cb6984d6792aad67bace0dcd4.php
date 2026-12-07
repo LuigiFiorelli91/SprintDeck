@@ -7,7 +7,7 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
   array (
     'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\AppFactory.php' => 
     array (
-      0 => '1be67b196efab2ff6b34f5cc9beaa88c6e2e65c2',
+      0 => 'cc19d1da4c35d4f8a41849756f2e55776489f446',
       1 => 
       array (
         0 => 'sprintdeck\\appfactory',
@@ -169,7 +169,7 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
     ),
     'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Config\\AppConfig.php' => 
     array (
-      0 => '82405253e10f1a83382ec2d74a330af956d034db',
+      0 => '92bfab18d77faa4be790062a0dd9a6cc4ce1be32',
       1 => 
       array (
         0 => 'sprintdeck\\config\\appconfig',
@@ -177,12 +177,13 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
       2 => 
       array (
         0 => 'sprintdeck\\config\\__construct',
-        1 => 'sprintdeck\\config\\fromfile',
-        2 => 'sprintdeck\\config\\fromarray',
-        3 => 'sprintdeck\\config\\requiresection',
-        4 => 'sprintdeck\\config\\requirestring',
-        5 => 'sprintdeck\\config\\optionalstring',
-        6 => 'sprintdeck\\config\\requireint',
+        1 => 'sprintdeck\\config\\isrealtimeenabled',
+        2 => 'sprintdeck\\config\\fromfile',
+        3 => 'sprintdeck\\config\\fromarray',
+        4 => 'sprintdeck\\config\\requiresection',
+        5 => 'sprintdeck\\config\\requirestring',
+        6 => 'sprintdeck\\config\\optionalstring',
+        7 => 'sprintdeck\\config\\requireint',
       ),
       3 => 
       array (
@@ -240,7 +241,7 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
     ),
     'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\System\\PublicConfigController.php' => 
     array (
-      0 => '740ed3a749d98a766b62e5fc93a6fc005345a6e0',
+      0 => '4b2fcab79e49d8b591361dcfd754a2d415d65845',
       1 => 
       array (
         0 => 'sprintdeck\\modules\\system\\publicconfigcontroller',
@@ -545,7 +546,7 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
     ),
     'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Round\\RoundService.php' => 
     array (
-      0 => 'cdc978365253dc4977aff9062eee184d506bb05a',
+      0 => '4b6b9b112f3ab14ea552360870a79ca49dd476ff',
       1 => 
       array (
         0 => 'sprintdeck\\modules\\round\\roundservice',
@@ -656,7 +657,7 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
     ),
     'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Session\\SessionController.php' => 
     array (
-      0 => '4eb07caa3b7eaa3766ca4dfbf7bf5fa1b9d5d866',
+      0 => '23edac34c8528713bfc94e857d2a448593f1861e',
       1 => 
       array (
         0 => 'sprintdeck\\modules\\session\\sessioncontroller',
@@ -667,12 +668,14 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
         1 => 'sprintdeck\\modules\\session\\create',
         2 => 'sprintdeck\\modules\\session\\join',
         3 => 'sprintdeck\\modules\\session\\state',
-        4 => 'sprintdeck\\modules\\session\\ban',
-        5 => 'sprintdeck\\modules\\session\\export',
-        6 => 'sprintdeck\\modules\\session\\requireusertoken',
-        7 => 'sprintdeck\\modules\\session\\requirepositiveint',
-        8 => 'sprintdeck\\modules\\session\\parsejsonbody',
-        9 => 'sprintdeck\\modules\\session\\clientip',
+        4 => 'sprintdeck\\modules\\session\\realtimetoken',
+        5 => 'sprintdeck\\modules\\session\\heartbeat',
+        6 => 'sprintdeck\\modules\\session\\ban',
+        7 => 'sprintdeck\\modules\\session\\export',
+        8 => 'sprintdeck\\modules\\session\\requireusertoken',
+        9 => 'sprintdeck\\modules\\session\\requirepositiveint',
+        10 => 'sprintdeck\\modules\\session\\parsejsonbody',
+        11 => 'sprintdeck\\modules\\session\\clientip',
       ),
       3 => 
       array (
@@ -680,7 +683,7 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
     ),
     'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Modules\\Session\\SessionService.php' => 
     array (
-      0 => '3ff1dc3f8087208db8236453d2f7453319446a35',
+      0 => 'a27d22e58f3f3aff603937ed355cbd976241bf50',
       1 => 
       array (
         0 => 'sprintdeck\\modules\\session\\sessionservice',
@@ -692,10 +695,12 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
         2 => 'sprintdeck\\modules\\session\\joinsession',
         3 => 'sprintdeck\\modules\\session\\getstate',
         4 => 'sprintdeck\\modules\\session\\banparticipant',
-        5 => 'sprintdeck\\modules\\session\\requireactivesession',
-        6 => 'sprintdeck\\modules\\session\\requiremoderator',
-        7 => 'sprintdeck\\modules\\session\\requirejoinedparticipant',
-        8 => 'sprintdeck\\modules\\session\\parseutc',
+        5 => 'sprintdeck\\modules\\session\\issuerealtimetoken',
+        6 => 'sprintdeck\\modules\\session\\heartbeat',
+        7 => 'sprintdeck\\modules\\session\\requireactivesession',
+        8 => 'sprintdeck\\modules\\session\\requiremoderator',
+        9 => 'sprintdeck\\modules\\session\\requirejoinedparticipant',
+        10 => 'sprintdeck\\modules\\session\\parseutc',
       ),
       3 => 
       array (
@@ -885,6 +890,76 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
         3 => 'sprintdeck\\modules\\contact\\paginate',
         4 => 'sprintdeck\\modules\\contact\\updatestatus',
         5 => 'sprintdeck\\modules\\contact\\delete',
+      ),
+      3 => 
+      array (
+      ),
+    ),
+    'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Integrations\\Realtime\\CentrifugoPublisher.php' => 
+    array (
+      0 => '2fad08651b4465916fe27c4aee12bae7210481b6',
+      1 => 
+      array (
+        0 => 'sprintdeck\\integrations\\realtime\\centrifugopublisher',
+      ),
+      2 => 
+      array (
+        0 => 'sprintdeck\\integrations\\realtime\\__construct',
+        1 => 'sprintdeck\\integrations\\realtime\\channelforsession',
+        2 => 'sprintdeck\\integrations\\realtime\\publishroomchanged',
+        3 => 'sprintdeck\\integrations\\realtime\\sendhttppost',
+      ),
+      3 => 
+      array (
+      ),
+    ),
+    'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Integrations\\Realtime\\CentrifugoTokenGenerator.php' => 
+    array (
+      0 => 'dc29dc95798056a9aeca3b6d7a107786cf66b76a',
+      1 => 
+      array (
+        0 => 'sprintdeck\\integrations\\realtime\\centrifugotokengenerator',
+      ),
+      2 => 
+      array (
+        0 => 'sprintdeck\\integrations\\realtime\\__construct',
+        1 => 'sprintdeck\\integrations\\realtime\\generateconnectiontoken',
+        2 => 'sprintdeck\\integrations\\realtime\\generatesubscriptiontoken',
+        3 => 'sprintdeck\\integrations\\realtime\\signjwt',
+        4 => 'sprintdeck\\integrations\\realtime\\base64urlencode',
+      ),
+      3 => 
+      array (
+      ),
+    ),
+    'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Integrations\\Realtime\\NullRealtimePublisher.php' => 
+    array (
+      0 => '71663574ff42621525ca3f65cafb8bfeb09c9aaa',
+      1 => 
+      array (
+        0 => 'sprintdeck\\integrations\\realtime\\nullrealtimepublisher',
+      ),
+      2 => 
+      array (
+        0 => 'sprintdeck\\integrations\\realtime\\__construct',
+        1 => 'sprintdeck\\integrations\\realtime\\channelforsession',
+        2 => 'sprintdeck\\integrations\\realtime\\publishroomchanged',
+      ),
+      3 => 
+      array (
+      ),
+    ),
+    'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Integrations\\Realtime\\RealtimePublisherInterface.php' => 
+    array (
+      0 => '9f61012de2fe38fd892192e6a5d012b6e5ef6b44',
+      1 => 
+      array (
+        0 => 'sprintdeck\\integrations\\realtime\\realtimepublisherinterface',
+      ),
+      2 => 
+      array (
+        0 => 'sprintdeck\\integrations\\realtime\\channelforsession',
+        1 => 'sprintdeck\\integrations\\realtime\\publishroomchanged',
       ),
       3 => 
       array (
