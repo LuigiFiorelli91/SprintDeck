@@ -1230,7 +1230,7 @@ return [
   ),
   'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\MigrationRunner.php' => 
   array (
-    'fileHash' => '51877853004d3c63dd0be4c680184cbe2a5471ed',
+    'fileHash' => '50957517da63e1dae696ad7200dca6ae2cf3ff2a',
     'dependentFiles' => 
     array (
       0 => 'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\MigrationSchemaTest.php',
@@ -1647,7 +1647,7 @@ return [
   ),
   'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\MigrationSchemaTest.php' => 
   array (
-    'fileHash' => 'c12bd7093facc71925b717f6ce46a368e6c4a117',
+    'fileHash' => 'a6802bf77db3b6698b004cdfebaea1017ccf08c2',
     'dependentFiles' => 
     array (
     ),
@@ -2932,6 +2932,17 @@ return [
                'byRef' => false,
                'variadic' => false,
                'hasDefault' => false,
+               'attributes' => 
+              array (
+              ),
+            )),
+            2 => 
+            \PHPStan\Dependency\ExportedNode\ExportedParameterNode::__set_state(array(
+               'name' => 'databaseName',
+               'type' => '?string',
+               'byRef' => false,
+               'variadic' => false,
+               'hasDefault' => true,
                'attributes' => 
               array (
               ),

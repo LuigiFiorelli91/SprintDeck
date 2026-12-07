@@ -5,7 +5,7 @@
 ## 1. Stato Corrente
 
 - **Progetto:** `SprintDeck — Planning Poker`
-- **Versione applicazione corrente:** `1.1.0`
+- **Versione applicazione corrente:** `1.1.1`
 - **Fase attiva:** `FASE_3_MANUTENZIONE`
 - **Profilo Harness:** `STANDARD`
 - **Milestone corrente:** `M5`
@@ -44,6 +44,7 @@
 
 | Data | Ruolo / Agente | Milestone / CR | Sintesi svolta | Esito Gate / Commit |
 |---|---|---|---|---|
+| `2026-12-07` | `Implementer` | `CHG-003` | Aggiunta creazione database nella migrazione `000001_init_schema.up.sql` e bootstrap DB in `migrate.php` | `PASS — v1.1.1` |
 | `2026-12-07` | `Implementer` | `CR-001` | Supporto deploy in sottopercorso `/app/sprintdeck` su `luigifiorelli.it`, CSP `script-src 'self'`, build `v1.1.0` | `PASS — v1.1.0` |
 | `2026-12-07` | `Implementer` | `CHG-002` | Etichetta box consigli semplificata ("Consiglio") e nascosta su consenso unanime o quasi | `PASS — v1.0.2` |
 | `2026-12-06` | `Implementer` | `CHG-001` | Default sistema di voto aggiornato a Fibonacci classico con limite 21 (FE + BE + test + spec) | `PASS — v1.0.1` |

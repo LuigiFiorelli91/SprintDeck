@@ -25,9 +25,26 @@ for ($i = 2; $i < $argc; $i++) {
 
 try {
     $config = AppConfig::fromFile($configPath);
+
+    // Ensure target database exists before opening DB-scoped PDO connection
+    if (preg_match('/^[A-Za-z0-9_]+$/', $config->dbName) === 1) {
+        try {
+            $serverDsn = sprintf('mysql:host=%s;port=%d;charset=utf8mb4', $config->dbHost, $config->dbPort);
+            $serverPdo = new PDO($serverDsn, $config->dbUser, $config->dbPassword, [
+                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            ]);
+            $serverPdo->exec(sprintf(
+                'CREATE DATABASE IF NOT EXISTS `%s` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci',
+                $config->dbName,
+            ));
+        } catch (\Throwable) {
+            // If user lacks global CREATE privilege and DB already exists, fall through to DB connection
+        }
+    }
+
     $db = new Database($config);
     $migrationsDir = dirname(__DIR__, 2) . '/migrations';
-    $runner = new MigrationRunner($db->pdo(), $migrationsDir);
+    $runner = new MigrationRunner($db->pdo(), $migrationsDir, $config->dbName);
 
     switch ($command) {
         case 'up':

@@ -1,5 +1,14 @@
 [
   {
+    "version": "1.1.1",
+    "date": "2026-12-07",
+    "title": "Creazione automatica database nella prima migrazione",
+    "changes": [
+      "Aggiunte istruzioni CREATE DATABASE IF NOT EXISTS e USE in migrations/000001_init_schema.up.sql.",
+      "Aggiornati backend/bin/migrate.php e MigrationRunner per creare automaticamente il database configurato in config.json prima di applicare le migrazioni."
+    ]
+  },
+  {
     "version": "1.1.0",
     "date": "2026-12-07",
     "title": "CR-001 — Supporto deploy in sottopercorso /app/sprintdeck su luigifiorelli.it",

@@ -26,10 +26,13 @@ final class MigrationSchemaTest extends TestCase
         $upStatements = MigrationRunner::splitSqlStatements($upSql);
         $downStatements = MigrationRunner::splitSqlStatements($downSql);
 
-        self::assertCount(8, $upStatements);
+        self::assertCount(10, $upStatements);
         self::assertCount(8, $downStatements);
 
-        foreach ($upStatements as $stmt) {
+        self::assertStringContainsString('CREATE DATABASE IF NOT EXISTS `sprintdeck`', $upStatements[0]);
+        self::assertStringContainsString('USE `sprintdeck`', $upStatements[1]);
+
+        foreach (array_slice($upStatements, 2) as $stmt) {
             self::assertStringContainsString('CREATE TABLE IF NOT EXISTS', $stmt);
             self::assertStringContainsString('id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT', $stmt);
             self::assertStringContainsString('created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6)', $stmt);

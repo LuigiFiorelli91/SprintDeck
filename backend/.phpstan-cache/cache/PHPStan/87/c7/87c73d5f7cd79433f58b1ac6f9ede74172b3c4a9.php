@@ -107,7 +107,7 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
     ),
     'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\tests\\Unit\\MigrationSchemaTest.php' => 
     array (
-      0 => 'c12bd7093facc71925b717f6ce46a368e6c4a117',
+      0 => 'a6802bf77db3b6698b004cdfebaea1017ccf08c2',
       1 => 
       array (
         0 => 'sprintdeck\\tests\\unit\\migrationschematest',

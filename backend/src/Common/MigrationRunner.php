@@ -14,6 +14,7 @@ final readonly class MigrationRunner
     public function __construct(
         private PDO $pdo,
         private string $migrationsDir,
+        private ?string $databaseName = null,
     ) {
     }
 
@@ -195,6 +196,13 @@ final readonly class MigrationRunner
 
         $statements = self::splitSqlStatements($sql);
         foreach ($statements as $statement) {
+            if ($this->databaseName !== null && preg_match('/^[A-Za-z0-9_]+$/', $this->databaseName) === 1) {
+                $statement = (string) preg_replace(
+                    '/^(CREATE\s+DATABASE\s+IF\s+NOT\s+EXISTS|USE)\s+`sprintdeck`/i',
+                    '$1 `' . $this->databaseName . '`',
+                    $statement,
+                );
+            }
             $this->pdo->exec($statement);
         }
     }

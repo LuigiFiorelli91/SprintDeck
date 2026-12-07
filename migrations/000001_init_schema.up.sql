@@ -2,6 +2,12 @@
 -- Initial MariaDB schema for SprintDeck — Planning Poker
 -- Standards: BIGINT UNSIGNED AUTO_INCREMENT PK, automatic UTC created_at & updated_at on every table.
 
+CREATE DATABASE IF NOT EXISTS `sprintdeck`
+    CHARACTER SET utf8mb4
+    COLLATE utf8mb4_unicode_ci;
+
+USE `sprintdeck`;
+
 CREATE TABLE IF NOT EXISTS sessions (
     id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
     session_token CHAR(36) NOT NULL,

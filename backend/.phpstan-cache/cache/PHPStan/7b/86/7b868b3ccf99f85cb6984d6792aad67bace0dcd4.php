@@ -271,7 +271,7 @@ return \PHPStan\Cache\CacheItem::__set_state(array(
     ),
     'C:\\Users\\luigi\\Documents\\Lavoro\\Progetti\\PlanningPoker\\backend\\src\\Common\\MigrationRunner.php' => 
     array (
-      0 => '51877853004d3c63dd0be4c680184cbe2a5471ed',
+      0 => '50957517da63e1dae696ad7200dca6ae2cf3ff2a',
       1 => 
       array (
         0 => 'sprintdeck\\common\\migrationrunner',
